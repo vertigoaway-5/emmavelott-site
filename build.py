@@ -131,6 +131,9 @@ if ALL_BUNDLE and HOLLY:
 # 3. Buy links get wanted=true, which skips Gumroad's product page and opens
 #    the payment form straight away (one less click before paying).
 # 4. InitiateCheckout carries the book's ID, name and price.
+# 5. Buy links also carry ga_cid / ga_sid (the reader's GA4 visitor and visit IDs).
+#    Gumroad Ping hands them to the gumroad-ga4 Cloudflare Worker, which records
+#    the sale in GA4 as part of that same visit, so it is credited to the right ad.
 TRACKING = """<script>
 (function(){
 var P=__PRODUCTS__,K=['utm_source','utm_medium','utm_campaign','utm_content'],S='ev_utm',DAY=864e5,t=null;
@@ -146,8 +149,13 @@ if(n){n.at=Date.now();t=n;try{localStorage.setItem(S,JSON.stringify(t));}catch(e
 if(!t)t={utm_source:'emmavelott.com',utm_medium:'website'};
 var page=location.pathname.replace(/^\\/|\\/$|\\.html$/g,'')||'home';
 function prod(a){var m=a.href.match(/gumroad\\.com\\/l\\/([^/?#]+)/);return m?P[m[1]]:null;}
+function ck(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?m[1]:'';}
+function ga(){var c=ck('_ga').split('.'),s=ck('_ga_BKEVHFKZTW'),o={};
+if(c.length>=4)o.ga_cid=c[2]+'.'+c[3];
+var m=s.match(/^GS2\\.\\d\\.s(\\d+)/)||s.match(/^GS1\\.\\d\\.(\\d+)/);if(m)o.ga_sid=m[1];return o;}
 function tag(a){try{var u=new URL(a.href);K.forEach(function(k){if(t[k]&&!u.searchParams.get(k))u.searchParams.set(k,t[k]);});
-u.searchParams.set('utm_term',page.slice(0,100));if(/\\/l\\//.test(u.pathname))u.searchParams.set('wanted','true');a.href=u.toString();}catch(e){}}
+u.searchParams.set('utm_term',page.slice(0,100));if(/\\/l\\//.test(u.pathname))u.searchParams.set('wanted','true');
+var g=ga();for(var k in g)u.searchParams.set(k,g[k]);a.href=u.toString();}catch(e){}}
 function tagAll(){document.querySelectorAll('a[href*="gumroad.com"]').forEach(tag);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tagAll);else tagAll();
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="gumroad.com"]');if(!a)return;tag(a);
