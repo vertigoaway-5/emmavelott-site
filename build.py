@@ -1285,6 +1285,33 @@ GUIDE_CSS = """<style>
 .ghub h2{font-size:26px;margin:0 0 8px}
 .ghub h2 a{text-decoration:none;color:inherit}
 @media (max-width:760px){.ghub{grid-template-columns:1fr}}
+.glead2{font-size:18px!important;color:var(--ink-soft)}
+.gjump{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:26px 0 4px;font-size:15px}
+.gjump span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-right:4px}
+.gjump a{color:var(--claret);border:1px solid #d8bd85;border-radius:999px;padding:5px 14px;text-decoration:none;background:#fbf6ea}
+.gjump a:hover{background:#f3e7cb}
+.ogroup{margin:40px 0 8px;overflow:hidden}
+.ogroup h3{font-size:25px;margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid #e6d6b0}
+.oimg{float:right;width:210px;margin:18px 0 18px 30px}
+.oimg img{width:100%;height:auto;border-radius:8px;box-shadow:0 8px 24px rgba(60,30,30,.16)}
+.oimg figcaption{font-size:14px;line-height:1.45;margin-top:8px;color:var(--ink-soft);font-style:italic}
+.oimg figcaption a{color:var(--claret)}
+.obooks{padding-left:2.1em;margin:14px 0 0}
+.obooks li{margin:0 0 22px;padding-left:4px}
+.obooks li::marker{font-family:var(--display);font-weight:600;color:var(--claret);font-size:20px}
+.obooks h4{font-family:var(--display);font-size:21px;margin:0 0 4px;line-height:1.3}
+.obooks h4 a{color:var(--ink);text-decoration:none;border-bottom:1px solid #d8bd85}
+.obooks h4 a:hover{color:var(--claret)}
+.obooks .by{font-size:16px;font-weight:400;font-style:italic;color:var(--ink-soft)}
+.obooks p{margin:0 0 6px}
+.obooks .heat{font-size:14px!important;letter-spacing:.04em;color:var(--claret);margin:0}
+@media (max-width:640px){.oimg{float:none;width:62%;margin:16px auto 6px}}
+.gtable{overflow-x:auto;margin:22px 0 10px}
+.gtable table{width:100%;border-collapse:collapse;font-size:16px;background:var(--card);border-radius:8px;overflow:hidden}
+.gtable caption{text-align:left;font-size:14px;color:var(--ink-soft);padding:0 0 8px;font-style:italic}
+.gtable th,.gtable td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #eadfc6}
+.gtable thead th{font-family:var(--display);font-size:17px;background:#f3e7cb}
+.gtable tbody th{font-family:var(--display);font-size:17px;white-space:nowrap}
 .quiz{background:var(--card);border-radius:10px;padding:30px 32px;margin:48px 0}
 .quiz fieldset{border:0;padding:0;margin:0 0 22px}
 .quiz legend{font-family:var(--display);font-size:21px;font-weight:600;margin-bottom:8px}
@@ -1349,7 +1376,15 @@ def build_guide(g):
     quotes = list(g.get("quotes", []))
     for i, sec in enumerate(g["sections"]):
         paras = "\n".join(f"      <p>{esc(p)}</p>" for p in sec["paras"])
-        sections.append(f"      <h2>{esc(sec['h2'])}</h2>\n{paras}")
+        sid = f' id="{sec["id"]}"' if sec.get("id") else ""
+        sections.append(f"      <h2{sid}>{esc(sec['h2'])}</h2>\n{paras}")
+        if sec.get("table"):
+            t = sec["table"]
+            head = "".join(f"<th scope=\"col\">{esc(c)}</th>" for c in t["head"])
+            rows = "".join("<tr>" + "".join(
+                (f"<th scope=\"row\">{esc(c)}</th>" if j == 0 else f"<td>{esc(c)}</td>") for j, c in enumerate(r)) + "</tr>"
+                for r in t["rows"])
+            sections.append(f"""      <div class="gtable"><table><caption>{esc(t['caption'])}</caption><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>""")
         if i in (0, 2) and quotes:
             sections.append(_quote_html(quotes.pop(0)))
         if i == 1 and g.get("checklist"):
@@ -1385,6 +1420,49 @@ def build_guide(g):
     other_links = "".join(f'<li><a href="../{o["slug"]}/">{esc(o["h1"])}</a></li>' for o in others)
     other_links += f'<li><a href="../{DUKE_SLUG}/">Clean Duke Romance Books</a></li><li><a href="../{XMAS_SLUG}/">Clean Christmas Regency Romance</a></li>'
 
+    # Books by other authors, grouped by mood, each group with an optional picture
+    from urllib.parse import quote_plus as _qp
+    more = g.get("others")
+    more_html, more_items = "", []
+    if more:
+        groups, n = [], 0
+        for grp in more["groups"]:
+            fig = ""
+            if grp.get("img"):
+                cap = esc(grp.get("img_caption", ""))
+                if grp.get("img_link"):
+                    cap = f'<a href="{grp["img_link"]}">{cap}</a>'
+                fig = f"""        <figure class="oimg"><img src="../{grp['img']}" width="1000" height="1500" loading="lazy" alt="{esc(grp['img_alt'])}"><figcaption>{cap}</figcaption></figure>"""
+            items = []
+            start = n + 1
+            for ob in grp["books"]:
+                n += 1
+                gr = "https://www.goodreads.com/search?q=" + _qp(ob["title"] + " " + ob["author"])
+                more_items.append({"@type": "ListItem", "position": n, "item": {
+                    "@type": "Book", "name": ob["title"], "author": {"@type": "Person", "name": ob["author"]}}})
+                items.append(f"""          <li><h4><a href="{gr}" target="_blank" rel="noopener">{esc(ob['title'])}</a> <span class="by">by {esc(ob['author'])}</span></h4>
+            <p>{esc(ob['take'])}</p>
+            <p class="heat">Heat level: {esc(ob['heat'])}</p></li>""")
+            groups.append(f"""      <div class="ogroup">
+        <h3>{esc(grp['h3'])}</h3>
+{fig}
+        <ol class="obooks" start="{start}">
+{chr(10).join(items)}
+        </ol>
+      </div>""")
+        more_html = f"""  <section class="section" aria-labelledby="others-title">
+    <div class="wrap narrow gbody">
+      <h2 id="others-title">{esc(more['heading'])}</h2>
+      <p>{esc(more['intro'])}</p>
+{chr(10).join(groups)}
+    </div>
+  </section>"""
+    lead_more = "\n".join(f'      <p class="glead2">{esc(p)}</p>' for p in g.get("lead_more", []))
+    jump = ""
+    if g.get("jump"):
+        jump = '      <nav class="gjump" aria-label="On this page"><span>On this page</span>' + "".join(
+            f'<a href="#{j[0]}">{esc(j[1])}</a>' for j in g["jump"]) + "</nav>"
+
     ld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -1401,7 +1479,7 @@ def build_guide(g):
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": "Reading Guides", "item": f"{SITE}/{GUIDES_SLUG}/"},
                 {"@type": "ListItem", "position": 3, "name": g["h1"], "item": url}]},
-        ],
+        ] + ([{"@type": "ItemList", "name": g["others"]["heading"], "itemListElement": more_items}] if more_items else []),
     }
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -1439,20 +1517,23 @@ def build_guide(g):
         </div>
       </div>
       <p class="glead" style="margin-top:22px">{esc(g['lead'])}</p>
+{lead_more}
+{jump}
 {gossip}
     </div>
   </section>
   <section class="section tinted" aria-labelledby="picks-title">
     <div class="wrap">
-      <div class="section-head"><h2 id="picks-title">{esc(g['books_heading'])}</h2></div>
+      <div class="section-head"><h2 id="picks-title">{esc(g['books_heading'])}</h2>{('<p>' + esc(g['books_intro']) + '</p>') if g.get('books_intro') else ''}</div>
 {chr(10).join(card(b, why) for b, why in picks)}
     </div>
   </section>
+{more_html}
   <section class="section">
     <div class="wrap narrow gbody">
 {chr(10).join(sections)}
       <div class="faq">
-        <h2>Questions readers ask</h2>
+        <h2 id="faq">Questions readers ask</h2>
 {faq}
       </div>
     </div>

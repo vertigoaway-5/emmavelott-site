@@ -343,29 +343,212 @@
   },
   {
     "slug": "sweet-historical-romance-books",
-    "nav": "Sweet historical romance",
+    "nav": "Clean historical romance",
     "icon": "quill",
-    "title": "Sweet Historical Romance Books: Clean Regency Picks",
-    "h1": "Sweet Historical Romance Books",
-    "kicker": "A reading guide for the delicately inclined",
-    "desc": "What sweet and clean historical romance means, how it differs from closed-door and steamy, and the best clean Regency books to start with.",
-    "lead": "Sweet, clean, closed-door, fade-to-black. Readers and booksellers bandy these words about with the confidence of chaperones, and they do not always mean quite the same thing. What follows is a plain guide to what each one means in historical romance, offered in the spirit of a kindly aunt who would rather you did not open the wrong book on the omnibus.",
-    "gossip": "A lady of our acquaintance reports that she once purchased a novel described as “sweet” and was obliged to read chapter fourteen with a cushion over the page. She has since become a devoted student of the heat-level label and urges all her friends to do likewise. We share her guidance below, in the hope of sparing other ladies the cushion.",
-    "books_heading": "Clean Regency romances by Emma Velott",
+    "title": "Clean Historical Romance Books: 20 Sweet Regency Reads",
+    "h1": "Clean Historical Romance Books",
+    "kicker": "20 sweet Regency reads, with strong opinions",
+    "desc": "Looking for clean historical romance books? 20 sweet Regency reads, from scarred dukes to Christmas in Yorkshire, sorted by trope and heat level.",
+    "lead": "Clean historical romance books are for readers who want every bit of the yearning, the candlelit ballrooms and the gentleman who quite forgets how to breathe when she walks in, while the bedroom door stays firmly, primly shut. Every book on this page stops at kisses or closes that door and leaves the rest to your imagination, which, let's be honest, is usually the naughtiest thing in the room anyway.",
+    "lead_more": [
+      "My to-be-read pile has grown large enough to need its own footman, so think of this list as the survivors. There are six of my own clean Regency romances first, because I'm an author and shamelessness is an occupational hazard, then fourteen sweet historical romance novels by other writers that I'd happily press on a stranger in a lending library. Every one comes with a heat level and my honest opinion, cushion-throwing moments included."
+    ],
+    "jump": [
+      [
+        "picks-title",
+        "Emma's books"
+      ],
+      [
+        "others-title",
+        "14 more clean reads"
+      ],
+      [
+        "what-clean-means",
+        "Heat levels explained"
+      ],
+      [
+        "faq",
+        "Questions"
+      ]
+    ],
+    "gossip": "This column has it on good authority that a certain lady bought a novel labelled sweet, opened it on the omnibus, and spent chapter fourteen hiding it beneath a cushion. She now checks the heat level of every book before purchase, and so, dear reader, should you. Each title below wears its heat level on its sleeve, so your cushions may stay where they belong.",
+    "books_heading": "Clean Regency romance books by Emma Velott",
+    "books_intro": "Wounded hearts, quiet longing and happily-ever-afters that have to be properly earned. Every book has a free sample, in case you'd like a peek before you commit.",
     "books": [
       {
         "slug": "a-jilted-bride-for-the-battle-scarred-duke",
-        "why": "A slow-burn, emotional romance with a scarred duke. Longing, kisses, a great deal of tension, and nothing that requires a cushion."
+        "why": "She was left at the altar in front of half of London, he came home from war with the scars, and neither of them is in the mood for romance, which is precisely why I had to write it. A slow burn for anyone who likes a gruff hero hopelessly undone by one stubborn woman. Clean, kisses only."
       },
       {
         "slug": "a-fiery-widow-for-the-cold-duke",
-        "why": "A grumpy duke, a widow, a marriage of convenience and a good deal of sparring. Closed-door."
+        "why": "A widow with a temper marries a duke who was quite sure he'd frozen over for good. They argue over breakfast, over the servants and over very nearly everything else, and I had far too much fun writing every quarrel. A marriage of convenience, closed door."
       },
       {
         "slug": "the-rakish-viscounts-pretend-wife",
-        "why": "A light, funny novella about a fake marriage at a snowbound inn. They share a bed and keep, more or less, to their own sides of it."
+        "why": "A charming rake needs a wife for a few weeks, a snowstorm traps them at an inn with exactly one bed, and the lady he picks has no intention whatsoever of being charmed. A short, fizzy fake marriage you can finish in an evening. Clean, kisses only."
+      },
+      {
+        "slug": "twelve-days-to-keep-an-earl",
+        "why": "A full-figured heroine and an earl who was only meant to stay in Hollybourne for the holidays. Snow, mince pies and a man who cannot stop looking at her across the drawing room. A clean Christmas Regency novella, closed door."
+      },
+      {
+        "slug": "twelve-nights-to-trust-a-duke",
+        "why": "A bluestocking and a duke spend twelve nights disagreeing about everything, books included, and I'm afraid I sided with her every single time. A clean Christmas Regency novella, closed door."
+      },
+      {
+        "slug": "twelve-days-to-teach-a-marquess",
+        "why": "A frightfully superior governess takes on a marquess in desperate need of a lesson. He gets several, and deserves most of them. A clean Christmas Regency novella, closed door."
       }
     ],
+    "others": {
+      "heading": "14 more clean historical romance novels I'd lend you",
+      "intro": "Sorted by mood, with a heat level on every one. Each title links to Goodreads, where you can read far more reviews than any sensible person needs.",
+      "groups": [
+        {
+          "h3": "Grumpy dukes and marriages of convenience",
+          "img": "pins/05-grumpy-duke.jpg",
+          "img_alt": "Grumpy duke romance pin showing the cover of A Fiery Widow for the Cold Duke",
+          "img_caption": "Fond of a grump? Mine is the Duke of Wrenwick.",
+          "img_link": "../a-fiery-widow-for-the-cold-duke/",
+          "books": [
+            {
+              "title": "Seeking Persephone",
+              "author": "Sarah M. Eden",
+              "heat": "Kisses only",
+              "take": "Beauty and the Beast in Northumberland, 1805. The ill-tempered Duke of Kielder proposes in the least romantic manner imaginable, Persephone refuses him and then, being a sensible girl with a family to save, reconsiders. I adore a duke who growls at the entire county and melts for exactly one woman, and Kielder is the gold standard. It comes from a Christian publisher, though it never once preaches, so don't let that put you off."
+            },
+            {
+              "title": "Snapdragons",
+              "author": "Sarah M. Eden",
+              "heat": "Kisses only",
+              "take": "Niles Greenberry bolts to Yorkshire to hide from his own arranged bride. She follows him, because she needs that marriage to fund the horse-breeding farm of her dreams. A heroine who chases a runaway groom across England for the sake of horses? I'd have married her myself. It belongs to The Gents series and the earlier couples keep wandering in to supervise, so it's sweetest once you've met them."
+            },
+            {
+              "title": "A Confirmed Rake",
+              "author": "Martha Keyes",
+              "heat": "Clean",
+              "take": "Valentine Donovan gambles, flirts and cannot be relied upon for anything, which naturally makes him irresistible. Rebecca Russell has only just escaped her reclusive grandfather's house for her first taste of Society, and he is the very last man she ought to trust. A few readers grumble that the plot is familiar, and they have a point, though I'll take a familiar rake done this well any day of the week. It reads perfectly well as a standalone."
+            }
+          ]
+        },
+        {
+          "h3": "Sparring partners and very good banter",
+          "img": "pins/christmas/32-meme-pretense.jpg",
+          "img_alt": "Regency romance meme about a hero who insists it is only a pretense",
+          "img_caption": "Every fake courtship, ever. If that's your weakness, meet my rakish viscount.",
+          "img_link": "../the-rakish-viscounts-pretend-wife/",
+          "books": [
+            {
+              "title": "Friends and Foes",
+              "author": "Sarah M. Eden",
+              "heat": "Kisses only",
+              "take": "Philip Jonquil spends his days hunting French spies while pretending to be the silliest peacock in London. Sorrel finds him unbearable, so the pair declare war on each other at a house party, and you can imagine how well that goes for everyone's dignity. The funniest book on this list, and the first of the Jonquil Brothers. Meet all seven of them and you will lose a month."
+            },
+            {
+              "title": "A Conspiratorial Courting",
+              "author": "Martha Keyes",
+              "heat": "Clean",
+              "take": "Much Ado About Nothing in a bonnet. A confirmed bachelor and an heiress who would sooner eat her gloves than marry discover their friends have been meddling, so they stage a fake courtship purely for revenge. Anyone who loves Beatrice and Benedick tends to adore it, and the insults have real teeth."
+            },
+            {
+              "title": "Lakeshire Park",
+              "author": "Megan Walker",
+              "heat": "Kisses only",
+              "take": "Brighton, 1820. Amelia needs her sister safely married to their host before the family is left without a penny, and the insufferable Mr. Peter Wood is angling for the same gentleman on his own sister's behalf. Their rivalry begins over a pair of gloves he snatches first, which is the most Regency way a feud has ever started. Very Pride and Prejudice, and I giggled all the way through."
+            }
+          ]
+        },
+        {
+          "h3": "Second chances and a little Shakespeare",
+          "img": "pins/09-books-for-jane-austen-lovers.jpg",
+          "img_alt": "Books for Jane Austen lovers pin with Emma Velott's covers",
+          "img_caption": "More for Austen devotees in my Jane Austen reading guide.",
+          "img_link": "../books-for-jane-austen-lovers/",
+          "books": [
+            {
+              "title": "Redeeming Miss Marcotte",
+              "author": "Martha Keyes",
+              "heat": "Clean",
+              "take": "A Midsummer Night's Dream, Regency style. Mercy jilted Solomon when his fortunes fell apart, and now she wants him back, while he would cheerfully marry anyone else in England. There is a love potion involved, and a hero far too sensible to believe in it, right up until he isn't."
+            },
+            {
+              "title": "Persuasion",
+              "author": "Jane Austen",
+              "heat": "Clean",
+              "take": "Eight years, one broken engagement and the finest love letter ever written in English. If you have somehow never read it, I give you full permission to close this page and go."
+            }
+          ]
+        },
+        {
+          "h3": "Governesses, maids and secrets below stairs",
+          "img": "pins/christmas/03-mb-marquess-1.jpg",
+          "img_alt": "Moodboard for Twelve Days to Teach a Marquess with a grand staircase, pearls and a pink gown",
+          "img_caption": "My own governess has rather a lot to say for herself.",
+          "img_link": "../twelve-days-to-teach-a-marquess/",
+          "books": [
+            {
+              "title": "The Silent Governess",
+              "author": "Julie Klassen",
+              "heat": "Clean, with faith elements",
+              "take": "Olivia Keene runs from home, overhears a secret that was never meant for her, and ends up as a governess in a great house with every reason to keep her mouth shut. Reviewers call it Austen crossed with Jane Eyre, which is exactly the right amount of gloom for a rainy afternoon. It won the Christy Award for historical romance."
+            },
+            {
+              "title": "The Maid of Fairbourne Hall",
+              "author": "Julie Klassen",
+              "heat": "Clean, with faith elements",
+              "take": "A pampered heiress escapes a dreadful match by disguising herself as a housemaid, then lands in the household of the man whose proposal she once turned down. Watching her scrub his floors is wickedly satisfying. Think Austen with a dash of Downton Abbey, with the faith woven in gently."
+            },
+            {
+              "title": "Lady of Milkweed Manor",
+              "author": "Julie Klassen",
+              "heat": "Clean, with faith elements",
+              "take": "A vicar's daughter, an unplanned pregnancy and a London house for unwed mothers, where the doctor turns out to be the young man her father once sent packing. It's the most serious book here, so keep a handkerchief close."
+            }
+          ]
+        },
+        {
+          "h3": "Clean Christmas historical romance",
+          "img": "pins/christmas/01-mb-earl-1.jpg",
+          "img_alt": "Christmas moodboard for Twelve Days to Keep an Earl with a snowy village, mince pies and holly",
+          "img_caption": "Christmas in a Yorkshire dale, if you'd like a cosy one.",
+          "img_link": "../twelve-days-to-keep-an-earl/",
+          "books": [
+            {
+              "title": "The Best-Kept Secrets",
+              "author": "Sarah M. Eden",
+              "heat": "Kisses only",
+              "take": "Eve O'Doyle is relentlessly cheerful, and she is hiding something enormous so her sister can enjoy one last happy Christmas with their friends. Gathering greenery, festive teas, and an emotional wallop I was not prepared for. It hits hardest if you've read the earlier Huntresses books first."
+            }
+          ]
+        },
+        {
+          "h3": "A taster, if you're short on candles",
+          "books": [
+            {
+              "title": "The Best-Laid Plans",
+              "author": "Sarah M. Eden",
+              "heat": "Kisses only",
+              "take": "A short prequel to The Huntresses about Newton Hughes, a wealthy young gentleman who only wants to practise law. Read it in one evening, decide whether you like the crowd, and then go and buy the whole series. You will."
+            }
+          ]
+        },
+        {
+          "h3": "Where clean Regency romance began",
+          "img": "pins/08-books-like-georgette-heyer.jpg",
+          "img_alt": "Books like Georgette Heyer pin with three Emma Velott covers",
+          "img_caption": "Heyer fan? My Georgette Heyer reading guide is this way.",
+          "img_link": "../books-like-georgette-heyer/",
+          "books": [
+            {
+              "title": "Frederica",
+              "author": "Georgette Heyer",
+              "heat": "Clean",
+              "take": "The Marquis of Alverstoke is rich, handsome and bored nearly to death, until Frederica descends on him with a beautiful sister to launch and a pack of chaotic younger brothers in tow. Heyer devotees regularly name this the perfect first Heyer, and I couldn't agree more. One reader admitted it took fourteen chapters to win her over, so be patient with the opening."
+            }
+          ]
+        }
+      ]
+    },
     "quotes": [
       {
         "text": "Married four hours, and already she knows me better than my own mother.",
@@ -378,44 +561,90 @@
         "book": "the-rakish-viscounts-pretend-wife"
       }
     ],
-    "checklist_heading": "The heat-level guide, for the cautious reader",
+    "checklist_heading": "Are you a clean romance reader? A quick test",
     "checklist": [
-      "Sweet means kisses only, and the language would not alarm a curate",
-      "Clean means nothing explicit on the page, though married couples are permitted to be married",
-      "Closed-door means the story bows out at the bedroom door and returns the next morning",
-      "Fade-to-black means much the same as closed-door, with a more theatrical name",
-      "Steamy means you will want the cushion"
+      "You'd rather read about a glance across a ballroom than a bedroom scene",
+      "You have reread Pride and Prejudice more often than you'll admit in company",
+      "You want books you can lend your mother without a hurried warning",
+      "Two gloved hands touching in chapter twelve makes you gasp out loud",
+      "You'd follow a grumpy duke anywhere, provided there is a chaperone"
     ],
     "sections": [
       {
-        "h2": "Sweet, clean and closed-door, explained without blushing",
+        "id": "what-clean-means",
+        "h2": "What makes a historical romance clean?",
         "paras": [
-          "Sweet romance usually means kisses only, with no love scenes on or off the page and language mild enough for a vicarage tea. Clean romance is close cousin to sweet and is the word most readers search for. Closed-door means the couple may well have a wedding night, but the narrative retires at the bedroom door with perfect discretion and rejoins them at breakfast. Fade-to-black is simply closed-door in a more dramatic hat.",
-          "Emma's books are clean and closed-door. There is longing in abundance, there are kisses worth waiting for, and married couples are allowed to be married, but nothing explicit appears on the page and the language stays gentle enough to read aloud to an aunt."
+          "A clean historical romance keeps the love story on the page and the love scenes off it. You get the longing, the arguments and the kisses worth waiting three hundred pages for, with no explicit content and no language that would alarm a curate.",
+          "Publishers use the labels loosely, so here is what they mean on this page."
+        ],
+        "table": {
+          "caption": "Heat levels in clean and sweet historical romance",
+          "head": [
+            "Label",
+            "What you'll find"
+          ],
+          "rows": [
+            [
+              "Sweet",
+              "Kisses only, with gentle language throughout"
+            ],
+            [
+              "Clean",
+              "Nothing explicit on the page, though married couples are allowed to be married"
+            ],
+            [
+              "Closed door",
+              "The couple is clearly intimate, but the chapter ends at the bedroom door and picks up at breakfast"
+            ],
+            [
+              "Fade to black",
+              "Closed door in a more dramatic hat"
+            ],
+            [
+              "Clean, with faith elements",
+              "Clean, plus characters whose faith matters to the story"
+            ],
+            [
+              "Steamy",
+              "Love scenes on the page, so none of those are on this list"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Why readers love clean Regency romance",
+        "paras": [
+          "Some readers simply prefer it. Others want books they can share with mothers and daughters, read on the morning commute, or bring to a book club without a disclaimer. Plenty say the slow build is the whole point, because when there are so very few touches, every single one matters.",
+          "The Regency was made for it. Manners were strict to the point of comedy, a couple might manage five unchaperoned minutes in a month, and a waltz could carry the weight of a proposal. The period does half the work of building tension, and the author need only keep the aunts out of the way."
         ]
       },
       {
-        "h2": "Why so many readers choose clean historical romance",
+        "h2": "Where to start with clean historical romance",
         "paras": [
-          "Some readers simply prefer it. Others want books they can share with mothers and daughters, read on the morning commute, or recommend to a book club without a hurried disclaimer. A great many say the slow build of a clean romance is the more satisfying, since every touch matters enormously when there are so very few of them.",
-          "The Regency is especially well suited to the clean romance. Its manners were strict to the point of comedy, a couple might go weeks without five unchaperoned minutes together, and a waltz or a turn about the garden could carry the weight of a proposal. The period does half the work of building tension, and the author need only keep the aunts out of the way."
-        ]
-      },
-      {
-        "h2": "Beloved tropes in sweet historical romance",
-        "paras": [
-          "Marriage of convenience, fake engagement, the reformed rake, the wounded or grumpy duke, the governess or companion in a great house, enemies to lovers, and two people trapped together by weather are all perennial favourites. You will find a good many of them in Emma's books, and each has its own reading guide on this site, should you wish to indulge."
+          "Want the classic? Begin with Frederica. Want a scarred, growling duke? Seeking Persephone, or my own A Jilted Bride for the Battle-Scarred Duke. Want banter sharp enough to slice cake? Friends and Foes. And if it's December and you'd like something cosy, the Hollybourne Christmas novellas are three standalone romances you can finish one per evening."
         ]
       }
     ],
     "faq": [
       {
-        "q": "What is the difference between sweet and clean romance?",
-        "a": "The two overlap a great deal. Sweet romance usually means kisses only, while clean romance may include married intimacy as long as it happens off the page. Neither includes explicit scenes."
+        "q": "What is a clean historical romance?",
+        "a": "A love story set in the past, usually Regency or Victorian England, with no explicit scenes and no strong language. The tension lives in glances, letters and one very long dance, and the book always ends happily."
       },
       {
-        "q": "Are Emma Velott's books sweet or clean?",
-        "a": "Clean and closed-door. There are kisses and plenty of romantic tension, and anything more happens off the page."
+        "q": "Is clean romance the same as Christian romance?",
+        "a": "Sometimes, though plenty of clean romance books have no religious content at all. Julie Klassen writes for a Christian publisher, while Georgette Heyer and Emma Velott's books are simply clean."
+      },
+      {
+        "q": "What is the difference between sweet and clean romance?",
+        "a": "Most readers use the words interchangeably. Sweet usually means kisses only, while clean can stretch to a closed-door wedding night."
+      },
+      {
+        "q": "Are the Bridgerton books clean?",
+        "a": "No. The Bridgerton novels include open-door love scenes. If you loved the gossip, the families and the banter but would rather skip those scenes, try Sarah M. Eden's Jonquil Brothers or the Hollybourne Christmas novellas."
+      },
+      {
+        "q": "Are Emma Velott's books clean?",
+        "a": "Yes. They are clean and closed door, with plenty of longing and kisses, and anything more happens off the page."
       },
       {
         "q": "Where can I buy Emma Velott's books?",
