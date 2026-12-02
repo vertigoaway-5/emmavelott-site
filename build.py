@@ -54,6 +54,50 @@ for r in REVIEWS:
     assert r.get("book") in SLUGS, f"review for unknown book: {r.get('book')}"
 
 
+# ---------- Product structured data (Google merchant listings / free listings) ----------
+# Gumroad permalinks double as SKUs. Books keep theirs in books.json ("sku").
+BUNDLE_SLUG = "emma-velott-collection"
+SET_SKU = {BUNDLE_SLUG: "EV-NMTHWD", "hollybourne-christmas-novellas": "EV-JLCELU", "complete-emma-velott-collection": "EV-RDESRC"}
+AUTHOR = {"@type": "Person", "@id": SITE + "/#emma", "name": "Emma Velott", "url": SITE + "/"}
+_NO_DAYS = {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}
+# Ebooks are emailed instantly, so delivery is free with no handling or transit time.
+DIGITAL_DELIVERY = {
+    "@type": "OfferShippingDetails",
+    "shippingRate": {"@type": "MonetaryAmount", "value": "0.00", "currency": "USD"},
+    "shippingDestination": [{"@type": "DefinedRegion", "addressCountry": c} for c in ("US", "GB")],
+    "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": _NO_DAYS, "transitTime": _NO_DAYS},
+}
+
+
+def product_node(url, name, desc, images, sku, price, buy, preorder=False, **extra):
+    """One schema.org node typed as both Book and Product: Book makes author and
+    bookFormat valid, Product makes the page count as a product in Search Console."""
+    node = {
+        "@type": ["Book", "Product"],
+        "@id": url + "#product",
+        "name": name,
+        "url": url,
+        "image": images,
+        "description": desc,
+        "sku": sku,
+        "brand": {"@type": "Brand", "name": "Emma Velott"},
+        "author": AUTHOR,
+        "bookFormat": "https://schema.org/EBook",
+        "inLanguage": "en",
+    }
+    node.update(extra)
+    node["offers"] = {
+        "@type": "Offer",
+        "url": buy,
+        "price": f"{float(price):.2f}",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/" + ("PreOrder" if preorder else "InStock"),
+        "itemCondition": "https://schema.org/NewCondition",
+        "shippingDetails": DIGITAL_DELIVERY,
+    }
+    return node
+
+
 def esc(s):
     return html.escape(s, quote=True)
 
@@ -251,7 +295,7 @@ def bundle_feature():
 {items}
       </ul>
       <div class="evb-buy"><span class="evb-price"><s>${BUNDLE_FULL:.2f}</s>${BUNDLE_PRICE:.2f}</span><a class="btn-gold" href="{BUNDLE}">Get all three books</a></div>
-      <p class="evb-fine">EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly</p>
+      <p class="evb-fine">EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly &#183; <a href="{BUNDLE_SLUG}/">What's inside</a></p>
     </div>
   </div></div>
   </section>"""
@@ -626,25 +670,16 @@ def build_book(b):
     ld = {
         "@context": "https://schema.org",
         "@graph": [
-            {
-                "@type": "Book",
-                "@id": url + "#book",
-                "name": b["title"],
-                "alternativeHeadline": b["subtitle"],
-                "url": url,
-                "image": img,
-                "description": " ".join(b["blurb"]),
-                "author": {"@type": "Person", "@id": SITE + "/#emma", "name": "Emma Velott", "url": SITE + "/"},
-                "genre": ["Regency romance", "Historical romance", "Clean romance"],
-                "keywords": ", ".join(["clean Regency romance", "closed-door romance"] + [t.lower() for t in b["tropes"]]),
-                "inLanguage": "en",
-                "datePublished": b.get("date", "2026-08"),
-                "publisher": {"@type": "Person", "name": "Emma Velott"},
-                "bookFormat": "https://schema.org/EBook",
-                "sameAs": [b["kobo"]] if b.get("kobo") else [],
-                "offers": {"@type": "Offer", "price": b["price"], "priceCurrency": "USD",
-                           "availability": "https://schema.org/" + ("PreOrder" if b.get("preorder") else "InStock"), "url": b["buy"]},
-            },
+            product_node(
+                url, b["title"], " ".join(b["blurb"]), [img, f"{SITE}/thumbs/{b['slug']}.jpg"], b["sku"], b["price"], b["buy"],
+                preorder=b.get("preorder", False),
+                alternativeHeadline=b["subtitle"],
+                genre=["Regency romance", "Historical romance", "Clean romance"],
+                keywords=", ".join(["clean Regency romance", "closed-door romance"] + [t.lower() for t in b["tropes"]]),
+                datePublished=b.get("date", "2026-08"),
+                publisher={"@type": "Person", "name": "Emma Velott"},
+                **({"sameAs": [b["kobo"]]} if b.get("kobo") else {}),
+            ),
             {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
@@ -1027,7 +1062,6 @@ def build_holly_page():
     title = "The Hollybourne Christmas Novellas | Clean Regency Christmas Romance"
     desc = "Three clean Regency Christmas novellas by Emma Velott, set in one snowbound Yorkshire village. Read them in any order, or get all three together and save."
     by_slug = {b["slug"]: b for b in HOLLY}
-    avail = "https://schema.org/" + ("PreOrder" if HOLLY_PREORDER else "InStock")
     ld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -1035,9 +1069,10 @@ def build_holly_page():
              "author": {"@type": "Person", "@id": SITE + "/#emma", "name": "Emma Velott", "url": SITE + "/"},
              "genre": ["Regency romance", "Christmas romance", "Clean romance"],
              "hasPart": [{"@type": "Book", "name": b["title"], "url": f"{SITE}/{b['slug']}/"} for b in HOLLY]},
-            {"@type": "Product", "name": HOLLY_NAME + ": all three novellas", "description": desc,
-             "image": [f"{SITE}/covers/{b['slug']}.jpg" for b in HOLLY], "brand": {"@type": "Brand", "name": "Emma Velott"},
-             "offers": {"@type": "Offer", "price": f"{HOLLY_PRICE:.2f}", "priceCurrency": "USD", "availability": avail, "url": HOLLY_BUNDLE}},
+            product_node(url, HOLLY_NAME + ": all three novellas", desc,
+                         [f"{SITE}/thumbs/{HOLLY_SLUG}.jpg"] + [f"{SITE}/covers/{b['slug']}.jpg" for b in HOLLY],
+                         SET_SKU[HOLLY_SLUG], HOLLY_PRICE, HOLLY_BUNDLE, preorder=HOLLY_PREORDER,
+                         genre=["Regency romance", "Christmas romance", "Clean romance"]),
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": HOLLY_NAME, "item": url}]},
@@ -1124,27 +1159,33 @@ def build_holly_page():
 
 # ---------- The Complete Emma Velott Collection (all six books, ad landing page) ----------
 
-def build_all_page():
-    url = f"{SITE}/{ALL_SLUG}/"
-    title = "The Complete Emma Velott Collection | Six Clean Regency Romances"
-    desc = "All six clean Regency romances by Emma Velott in one set. Three dukes, an earl, a marquess and a rakish viscount, in EPUB and PDF."
+def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cover_slugs, item_slugs, price, full, save,
+                   bundle, cta, slogan, inside_lead, smaller, reviews_from):
+    """Landing page for a Gumroad bundle (the six-book set or the three-book Collection)."""
+    url = f"{SITE}/{slug}/"
     by_slug = {b["slug"]: b for b in BOOKS}
-    order = [by_slug[x] for x in ALL_COVER_ORDER if x in by_slug]
-    ld = {"@context": "https://schema.org", "@type": "Product", "name": ALL_NAME + ": all six clean Regency romances", "description": desc,
-          "image": f"{SITE}/thumbs/{ALL_SLUG}.jpg", "brand": {"@type": "Brand", "name": "Emma Velott"},
-          "offers": {"@type": "Offer", "price": f"{ALL_PRICE:.2f}", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": ALL_BUNDLE}}
+    order = [by_slug[x] for x in cover_slugs if x in by_slug]
+    ld = {"@context": "https://schema.org", "@graph": [
+        product_node(url, product_name, desc, [f"{SITE}/thumbs/{thumb}.jpg"] + [f"{SITE}/covers/{b['slug']}.jpg" for b in order],
+                     SET_SKU[slug], price, bundle, genre=["Regency romance", "Historical romance", "Clean romance"],
+                     hasPart=[{"@type": "Book", "name": b["title"], "url": f"{SITE}/{b['slug']}/"} for b in order]),
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": product_name.split(":")[0], "item": url}]},
+    ]}
     covers = "\n".join(f'        <img src="../covers/{b["slug"]}.jpg" width="500" height="800" alt="{cover_alt(b)}"{" " + PRIORITY.strip() if i < 3 else ""}>' for i, b in enumerate(order))
     buy = f"""<div class="all-buy">
-          <span class="all-price"><s>${ALL_FULL:.2f}</s>${ALL_PRICE:.2f}<b>Save {ALL_SAVE}%</b></span>
-          <a class="btn btn-primary all-cta" href="{ALL_BUNDLE}">Get all six books</a>
+          <span class="all-price"><s>${full:.2f}</s>${price:.2f}<b>Save {save}%</b></span>
+          <a class="btn btn-primary all-cta" href="{bundle}">{cta}</a>
         </div>
         <p class="all-fine">EPUB &amp; PDF &#183; DRM free &#183; emailed to you straight away</p>"""
     items = "\n".join(
         f"""        <a class="all-item" href="../{b['slug']}/">
           <img src="../covers/{b['slug']}.jpg" width="500" height="800" loading="lazy" alt="">
           <span><strong>{esc(b['title'])}</strong><em>{esc(b['hook'].strip(chr(8220) + chr(8221)))}</em><small>{esc(" &#183; ".join(b['tropes'][:3])).replace("&amp;#183;", "&#183;")}</small></span>
-        </a>""" for b in [by_slug[x] for x in ["a-jilted-bride-for-the-battle-scarred-duke", "a-fiery-widow-for-the-cold-duke", "the-rakish-viscounts-pretend-wife"] if x in by_slug] + HOLLY)
-    reviews = review_cards(REVIEWS[:6], show_book=True).replace(' about <a href="', ' about <a href="../')
+        </a>""" for b in [by_slug[x] for x in item_slugs if x in by_slug])
+    pool = [r for r in REVIEWS if r["book"] in reviews_from]
+    reviews = review_cards(pool[:6], show_book=True).replace(' about <a href="', ' about <a href="../')
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1158,7 +1199,7 @@ def build_all_page():
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/thumbs/{ALL_SLUG}.jpg">
+<meta property="og:image" content="{SITE}/thumbs/{thumb}.jpg">
 <meta name="twitter:card" content="summary_large_image">
 {head_assets('../')}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -1194,14 +1235,14 @@ def build_all_page():
 <main id="main">
   <section class="all-hero" aria-labelledby="all-title">
     <div class="wrap">
-      <span class="kicker">For lovers of Regency romance</span>
-      <h1 id="all-title">Six clean Regency romances. <em>One set.</em></h1>
-      <p class="all-lead">Three dukes, an earl, a marquess and one rakish viscount, each undone by a lady who will not be managed. Every Emma Velott romance, delivered together.</p>
+      <span class="kicker">{kicker}</span>
+      <h1 id="all-title">{h1}</h1>
+      <p class="all-lead">{lead}</p>
       <div class="all-covers">
 {covers}
       </div>
       {buy}
-      <p class="all-slogan">Six books for less than the price of four.</p>
+      {f'<p class="all-slogan">{slogan}</p>' if slogan else ""}
     </div>
   </section>
   <section class="section tinted" aria-labelledby="all-reviews-title">
@@ -1216,7 +1257,7 @@ def build_all_page():
     <div class="wrap">
       <div class="section-head">
         <h2 id="all-inside-title">What is in the set</h2>
-        <p>Three Regency romances and three Christmas novellas. Clean, closed-door, and every one ends happily.</p>
+        <p>{inside_lead}</p>
       </div>
       <div class="all-list">
 {items}
@@ -1224,14 +1265,14 @@ def build_all_page():
       <div style="text-align:center;margin-top:40px">
         {buy}
       </div>
-      <p class="all-smaller">Prefer a smaller set? The <a href="{BUNDLE}">three Regency romances</a> or the <a href="../{HOLLY_SLUG}/">three Christmas novellas</a> are ${BUNDLE_PRICE:.2f} each.</p>
+      <p class="all-smaller">{smaller}</p>
     </div>
   </section>
   <section class="section tinted" aria-labelledby="all-how-title">
     <div class="wrap narrow">
       <div class="section-head"><h2 id="all-how-title">How buying works</h2></div>
       <ol>
-        <li>Press "Get all six books" and pay at Gumroad's secure checkout. No account needed.</li>
+        <li>Press "{cta}" and pay at Gumroad's secure checkout. No account needed.</li>
         <li>Your download links arrive by email right away.</li>
         <li>Read the EPUBs on Kindle (with Send to Kindle), Kobo, Apple Books or your phone.</li>
       </ol>
@@ -1242,6 +1283,36 @@ def build_all_page():
 </body>
 </html>
 """
+
+def build_all_page():
+    return build_set_page(
+        ALL_SLUG, ALL_SLUG, ALL_NAME + ": all six clean Regency romances",
+        "The Complete Emma Velott Collection | Six Clean Regency Romances",
+        "All six clean Regency romances by Emma Velott in one set. Three dukes, an earl, a marquess and a rakish viscount, in EPUB and PDF.",
+        "For lovers of Regency romance", "Six clean Regency romances. <em>One set.</em>",
+        "Three dukes, an earl, a marquess and one rakish viscount, each undone by a lady who will not be managed. Every Emma Velott romance, delivered together.",
+        ALL_COVER_ORDER,
+        ["a-jilted-bride-for-the-battle-scarred-duke", "a-fiery-widow-for-the-cold-duke", "the-rakish-viscounts-pretend-wife"] + [b["slug"] for b in HOLLY],
+        ALL_PRICE, ALL_FULL, ALL_SAVE, ALL_BUNDLE, "Get all six books", "Six books for less than the price of four.",
+        "Three Regency romances and three Christmas novellas. Clean, closed-door, and every one ends happily.",
+        f'Prefer a smaller set? The <a href="../{BUNDLE_SLUG}/">three Regency romances</a> or the <a href="../{HOLLY_SLUG}/">three Christmas novellas</a> are ${BUNDLE_PRICE:.2f} each.',
+        SLUGS)
+
+
+def build_collection_page():
+    core = [b["slug"] for b in CORE]
+    return build_set_page(
+        BUNDLE_SLUG, "the-emma-velott-collection", "The Emma Velott Collection: all three clean Regency romances",
+        "The Emma Velott Collection | Three Clean Regency Romances",
+        "Two brooding dukes and one rakish viscount: all three of Emma Velott's clean Regency romances in one bundle, in EPUB and PDF.",
+        "The Emma Velott Collection", "Two brooding dukes, one rakish viscount. <em>One bundle.</em>",
+        "A scarred recluse, a cold duke with a fiery new housekeeper, and a rake snowed in with a governess who wants none of him. Every happily-ever-after, delivered together.",
+        BUNDLE_COVER_ORDER,
+        ["a-jilted-bride-for-the-battle-scarred-duke", "a-fiery-widow-for-the-cold-duke", "the-rakish-viscounts-pretend-wife"],
+        BUNDLE_PRICE, BUNDLE_FULL, BUNDLE_SAVE, BUNDLE, "Get all three books", "",
+        "Two full-length duke romances and one novella. Clean, closed-door, and every one ends happily.",
+        (f'Want the Christmas novellas too? <a href="../{ALL_SLUG}/">Get all six books</a> for ${ALL_PRICE:.2f}.' if ALL_BUNDLE and HOLLY else ""),
+        set(core))
 
 
 # ---------- reading guides ----------
@@ -1805,6 +1876,7 @@ def main():
         write(os.path.join(OUT, HOLLY_SLUG, "index.html"), build_holly_page())
     if ALL_BUNDLE and HOLLY:
         write(os.path.join(OUT, ALL_SLUG, "index.html"), build_all_page())
+    write(os.path.join(OUT, BUNDLE_SLUG, "index.html"), build_collection_page())
     for g in GUIDES:
         write(os.path.join(OUT, g["slug"], "index.html"), build_guide(g))
     if GUIDES:
@@ -1849,7 +1921,7 @@ def main():
     make_icons()
     if not os.environ.get("SKIP_COVERS"):
         make_thumbs()
-    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
+    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + [f"{SITE}/{BUNDLE_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)
     sm += "</urlset>\n"

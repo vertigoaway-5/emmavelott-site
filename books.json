@@ -7,6 +7,7 @@
     "kind": "novella",
     "price": "4.99",
     "buy": "https://emmavelott.gumroad.com/l/rakish-viscount-pretend-wife",
+    "sku": "EV-EVKWCC",
     "gumroad_cover_id": "bzmswl2icknk9bis5xjgzcuwaxtu",
     "tropes": [
       "Fake marriage",
@@ -37,6 +38,7 @@
     "kind": "novel",
     "price": "4.99",
     "buy": "https://emmavelott.gumroad.com/l/fiery-widow-cold-duke",
+    "sku": "EV-AFGMO",
     "gumroad_cover_id": "fbaagnog4okhgmo6adsfo31mhzhs",
     "tropes": [
       "Grumpy duke",
@@ -67,6 +69,7 @@
     "kind": "novel",
     "price": "4.99",
     "buy": "https://emmavelott.gumroad.com/l/jilted-bride-battle-scarred-duke",
+    "sku": "EV-EKPFAF",
     "gumroad_cover_id": "2hnzs26m8lghuwo40n556uyzwjct",
     "tropes": [
       "Scarred duke",
@@ -97,6 +100,7 @@
     "kind": "novella",
     "price": "4.99",
     "buy": "https://emmavelott.gumroad.com/l/twelve-days-to-keep-an-earl",
+    "sku": "EV-SJGCRBV",
     "tropes": [
       "Fake courtship",
       "Childhood friends",
@@ -127,6 +131,7 @@
     "kind": "novella",
     "price": "4.99",
     "buy": "https://emmavelott.gumroad.com/l/twelve-nights-to-trust-a-duke",
+    "sku": "EV-ZVZKHR",
     "tropes": [
       "Hidden identity",
       "Bluestocking heroine",
@@ -157,6 +162,7 @@
     "kind": "novella",
     "price": "4.99",
     "buy": "https://emmavelott.gumroad.com/l/twelve-days-to-teach-a-marquess",
+    "sku": "EV-ZZOLID",
     "tropes": [
       "Governess heroine",
       "Charming rake",
