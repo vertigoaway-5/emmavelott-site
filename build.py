@@ -336,6 +336,7 @@ def site_footer(home):
       <li><a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a></li>
       <li><a href="{PINTEREST}" target="_blank" rel="noopener">Pinterest</a></li>
       <li><a href="https://emmavelott.gumroad.com/" target="_blank" rel="noopener">Shop</a></li>
+      <li><a href="{home}{POLICY_SLUG}/">Refunds &amp; Contact</a></li>
     </ul>
     <small>&#169; {datetime.date.today().year} Emma Velott. Payments are handled securely by Gumroad, and your ebook is emailed to you right after purchase.</small>
   </div>
@@ -1790,6 +1791,48 @@ def build_simple(title, h1, body):
 """
 
 
+CONTACT_EMAIL = "connectwith.ea@gmail.com"
+POLICY_SLUG = "refund-policy"
+
+
+def build_policy_page():
+    """Refunds and contact page. Merchant Center links to it as the return policy URL."""
+    url = f"{SITE}/{POLICY_SLUG}/"
+    title = "Refunds and Contact | Emma Velott"
+    desc = "Emma Velott's refund policy for ebooks bought on emmavelott.com: full refunds within 14 days of purchase. How to get in touch."
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+{head_assets('../')}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{site_header('../')}
+<main id="main" class="section">
+  <div class="wrap narrow">
+    <h1 style="font-size:clamp(34px,4.4vw,46px);margin-bottom:14px">Refunds and contact</h1>
+    <h2>Refund policy</h2>
+    <p>Every book is an ebook in EPUB and PDF, emailed to you as soon as you pay. Nothing is posted, so there is no shipping charge and nothing to send back.</p>
+    <p>If you are not happy with a purchase, for any reason, you can ask for a full refund within 14 days of buying it. That covers single books and bundles alike.</p>
+    <p>To ask for one, email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> with the email address you bought with and the title of the book or bundle. You can also reply to your Gumroad receipt. Payments go through Gumroad, so the refund goes back to the card or PayPal account you paid with.</p>
+    <h2>Download trouble</h2>
+    <p>If your email hasn't arrived, look in your spam or promotions folder first, or use the "Already bought this? Get your download link" option on the book's Gumroad page. If that doesn't work, email me and I will send the files myself.</p>
+    <h2>Contact</h2>
+    <p>Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>, or send a message on <a href="https://www.instagram.com/emmavelott/" target="_blank" rel="noopener">Instagram</a>. I read everything and usually reply within a couple of days.</p>
+    <p style="margin-top:28px"><a class="btn btn-primary" href="../books/">Browse the books</a></p>
+  </div>
+</main>
+{site_footer('../')}
+</body>
+</html>
+"""
+
+
 def fetch_covers():
     os.makedirs(os.path.join(OUT, "covers"), exist_ok=True)
     for b in BOOKS:
@@ -1877,6 +1920,7 @@ def main():
     if ALL_BUNDLE and HOLLY:
         write(os.path.join(OUT, ALL_SLUG, "index.html"), build_all_page())
     write(os.path.join(OUT, BUNDLE_SLUG, "index.html"), build_collection_page())
+    write(os.path.join(OUT, POLICY_SLUG, "index.html"), build_policy_page())
     for g in GUIDES:
         write(os.path.join(OUT, g["slug"], "index.html"), build_guide(g))
     if GUIDES:
@@ -1921,7 +1965,7 @@ def main():
     make_icons()
     if not os.environ.get("SKIP_COVERS"):
         make_thumbs()
-    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + [f"{SITE}/{BUNDLE_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
+    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + [f"{SITE}/{BUNDLE_SLUG}/", f"{SITE}/{POLICY_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)
     sm += "</urlset>\n"
