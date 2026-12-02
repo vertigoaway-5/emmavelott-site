@@ -1833,6 +1833,24 @@ def build_policy_page():
 """
 
 
+def build_merchant_feed():
+    """Google Merchant Center product file, served at /merchant-feed.tsv and fetched daily.
+    Lists the six-book set, which Google's website scan missed."""
+    cols = ["id", "title", "description", "link", "image_link", "availability", "price",
+            "brand", "condition", "identifier_exists"]
+    rows = []
+    if ALL_BUNDLE and HOLLY:
+        rows.append([
+            SET_SKU[ALL_SLUG], ALL_NAME + ": All Six Clean Regency Romances",
+            "All six clean Regency romances by Emma Velott in one ebook set: A Jilted Bride for the Battle-Scarred Duke, "
+            "A Fiery Widow for the Cold Duke, The Rakish Viscount's Pretend Wife and the three Hollybourne Christmas Novellas. "
+            "Three dukes, an earl, a marquess and a rakish viscount. Clean, closed-door romance with a happily ever after "
+            "in every book. EPUB and PDF, DRM free, emailed instantly after purchase.",
+            f"{SITE}/{ALL_SLUG}/", f"{SITE}/thumbs/{ALL_SLUG}.jpg", "in_stock", f"{ALL_PRICE:.2f} USD",
+            "Emma Velott", "new", "no"])
+    return "\t".join(cols) + "\n" + "".join("\t".join(r) + "\n" for r in rows)
+
+
 def fetch_covers():
     os.makedirs(os.path.join(OUT, "covers"), exist_ok=True)
     for b in BOOKS:
@@ -1921,6 +1939,7 @@ def main():
         write(os.path.join(OUT, ALL_SLUG, "index.html"), build_all_page())
     write(os.path.join(OUT, BUNDLE_SLUG, "index.html"), build_collection_page())
     write(os.path.join(OUT, POLICY_SLUG, "index.html"), build_policy_page())
+    write(os.path.join(OUT, "merchant-feed.tsv"), build_merchant_feed())
     for g in GUIDES:
         write(os.path.join(OUT, g["slug"], "index.html"), build_guide(g))
     if GUIDES:
