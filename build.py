@@ -341,6 +341,7 @@ def site_footer(home):
       <li><a href="{PINTEREST}" target="_blank" rel="noopener">Pinterest</a></li>
       <li><a href="https://emmavelott.gumroad.com/" target="_blank" rel="noopener">Shop</a></li>
       <li><a href="{home}{POLICY_SLUG}/">Refunds &amp; Contact</a></li>
+      <li><a href="{home}{PRIVACY_SLUG}/">Privacy</a></li>
     </ul>
     <small>&#169; {datetime.date.today().year} Emma Velott. Payments are handled securely by Gumroad, and your ebook is emailed to you right after purchase.</small>
   </div>
@@ -1837,6 +1838,74 @@ def build_policy_page():
 """
 
 
+PRIVACY_SLUG = "privacy-policy"
+
+
+def build_privacy_page():
+    """Plain-English privacy policy, linked from every footer."""
+    url = f"{SITE}/{PRIVACY_SLUG}/"
+    title = "Privacy Policy | Emma Velott"
+    desc = "How emmavelott.com handles your information: newsletter sign-ups, ebook purchases through Gumroad, cookies, analytics and advertising tags."
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+{head_assets('../')}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{site_header('../')}
+<main id="main" class="section">
+  <div class="wrap narrow">
+    <h1 style="font-size:clamp(34px,4.4vw,46px);margin-bottom:14px">Privacy policy</h1>
+    <p><em>Last updated 2 December 2026</em></p>
+    <p>This website, emmavelott.com, belongs to the author Emma Velott. I sell my ebooks here as an individual writer, not as a company. This page explains what information the site collects, why, and what you can do about it. If anything here is unclear, email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> and I will answer you myself.</p>
+
+    <h2>If you join my newsletter</h2>
+    <p>When you sign up, I receive your first name and email address. They are stored with Kit, the email service I use to send the newsletter, and I use them only to send you news about my books, free extras like bonus epilogues, and the occasional offer. Every email has an unsubscribe link, and once you use it you won't hear from me again. Free downloads are delivered through BookFunnel, which may ask for your email address so it can send you the file.</p>
+
+    <h2>If you buy a book</h2>
+    <p>Checkout and payment are handled by Gumroad. I never see or store your card or PayPal details. Gumroad shares your name, email address, country and what you bought with me, so I can send your ebook, help if a download goes wrong and handle refunds. Gumroad's own <a href="https://gumroad.com/privacy" target="_blank" rel="noopener">privacy policy</a> covers how it treats your payment information.</p>
+    <p>To understand which of my adverts and pages actually lead to sales, the site adds a few tracking details to the buy button, such as which advert brought you here. When a sale goes through, a small private service I run passes the order details to Google Analytics and Meta so the sale can be credited to the right advert. Your email address is only ever passed on in scrambled (hashed) form, which advertising services use to match a sale without seeing the address itself.</p>
+
+    <h2>Cookies, analytics and advertising</h2>
+    <p>Like most websites, this one uses cookies and similar tools. They help me see how readers use the site and whether my adverts work.</p>
+    <ul>
+      <li><strong>Google Analytics</strong> counts visits and shows which pages are read most and where visitors come from. It does not tell me who you are.</li>
+      <li><strong>The Meta pixel</strong> (Facebook and Instagram) records visits, newsletter sign-ups and purchases, so I can measure my adverts on those apps and show them to readers likely to enjoy my books. With automatic advanced matching switched on, details you type into forms on this site, such as your email address, are scrambled (hashed) before they leave your browser and are used by Meta only for matching.</li>
+      <li>If I run adverts on other platforms, such as Microsoft (Bing) or Pinterest, their measuring tags may be used in the same way.</li>
+      <li>The site also remembers, on your own device, which advert or page brought you here for up to seven days, so a later purchase can be credited correctly.</li>
+    </ul>
+    <p>You can block or delete cookies in your browser settings, and the site will still work. You can also control how Meta and Google use your information for adverts in your <a href="https://accountscenter.facebook.com/ad_preferences" target="_blank" rel="noopener">Meta ad preferences</a> and <a href="https://myadcenter.google.com/" target="_blank" rel="noopener">Google My Ad Center</a>.</p>
+
+    <h2>Who else sees your information</h2>
+    <p>I don't sell your information, and I don't share it with anyone apart from the services named on this page, which help me run the site, send emails, take payments and measure adverts. Each of them handles your data under its own privacy policy.</p>
+
+    <h2>How long I keep it</h2>
+    <p>Newsletter details are kept until you unsubscribe or ask me to delete them. Purchase records are kept for as long as I need them for downloads, refunds and my own accounts.</p>
+
+    <h2>Your choices</h2>
+    <p>You can ask me what information I hold about you, ask me to correct it or ask me to delete it, at any time. Just email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>. Depending on where you live, for example in the UK, the EU or some US states, you may have further legal rights over your data, and I will honour them.</p>
+
+    <h2>Children</h2>
+    <p>This site and my books are meant for adult readers, and I don't knowingly collect information from anyone under 16.</p>
+
+    <h2>Changes</h2>
+    <p>If I change how the site handles information, I will update this page and the date at the top.</p>
+
+    <p style="margin-top:28px"><a class="btn btn-primary" href="../books/">Browse the books</a></p>
+  </div>
+</main>
+{site_footer('../')}
+</body>
+</html>
+"""
+
+
 def build_merchant_feed():
     """Google Merchant Center product file, served at /merchant-feed.tsv and fetched daily.
     Lists the six-book set, which Google's website scan missed."""
@@ -1943,6 +2012,7 @@ def main():
         write(os.path.join(OUT, ALL_SLUG, "index.html"), build_all_page())
     write(os.path.join(OUT, BUNDLE_SLUG, "index.html"), build_collection_page())
     write(os.path.join(OUT, POLICY_SLUG, "index.html"), build_policy_page())
+    write(os.path.join(OUT, PRIVACY_SLUG, "index.html"), build_privacy_page())
     write(os.path.join(OUT, "merchant-feed.tsv"), build_merchant_feed())
     for g in GUIDES:
         write(os.path.join(OUT, g["slug"], "index.html"), build_guide(g))
@@ -1988,7 +2058,7 @@ def main():
     make_icons()
     if not os.environ.get("SKIP_COVERS"):
         make_thumbs()
-    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + [f"{SITE}/{BUNDLE_SLUG}/", f"{SITE}/{POLICY_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
+    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + [f"{SITE}/{BUNDLE_SLUG}/", f"{SITE}/{POLICY_SLUG}/", f"{SITE}/{PRIVACY_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)
     sm += "</urlset>\n"
