@@ -183,6 +183,9 @@ if ALL_BUNDLE and HOLLY:
 #    the Purchase event it sends can be matched to the ad. Without this, the click
 #    ID stays behind on emmavelott.com and Meta often can't credit the sale.
 #    A later arrival from a non-Meta source clears it.
+# 7. Buy links also carry fbc (Meta click cookie) and fbp (Meta browser ID).
+#    Gumroad Ping passes them to the gumroad-meta Cloudflare Worker, which sends
+#    the sale to Meta's Conversions API so Meta can match it to the ad.
 TRACKING = """<script>
 (function(){
 var P=__PRODUCTS__,K=['utm_source','utm_medium','utm_campaign','utm_content'],S='ev_utm',DAY=864e5,t=null;
@@ -208,7 +211,8 @@ if(c.length>=4)o.ga_cid=c[2]+'.'+c[3];
 var m=s.match(/^GS2\\.\\d\\.s(\\d+)/)||s.match(/^GS1\\.\\d\\.(\\d+)/);if(m)o.ga_sid=m[1];return o;}
 function tag(a){try{var u=new URL(a.href);K.forEach(function(k){if(t[k]&&!u.searchParams.get(k))u.searchParams.set(k,t[k]);});
 u.searchParams.set('utm_term',page.slice(0,100));if(/\\/l\\//.test(u.pathname))u.searchParams.set('wanted','true');
-if(fc&&fc.id)u.searchParams.set('fbclid',fc.id);
+if(fc&&fc.id){u.searchParams.set('fbclid',fc.id);u.searchParams.set('fbc',ck('_fbc')||('fb.1.'+fc.at+'.'+fc.id));}
+var fp=ck('_fbp');if(fp)u.searchParams.set('fbp',fp);
 var g=ga();for(var k in g)u.searchParams.set(k,g[k]);a.href=u.toString();}catch(e){}}
 function tagAll(){document.querySelectorAll('a[href*="gumroad.com"]').forEach(tag);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tagAll);else tagAll();
