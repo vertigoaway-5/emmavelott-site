@@ -333,8 +333,8 @@ def all_feature():
     </div>
     <div>
       <p class="evb-kicker">{ALL_NAME}</p>
-      <h2 id="bundle-title">Three dukes, an earl, a marquess and one rakish viscount, <em>six happily-ever-afters</em> in one set.</h2>
-      <p class="evb-lead">Every book Emma has written, the three Regency romances and the three Hollybourne Christmas novellas, for less than the price of four.</p>
+      <h2 id="bundle-title">Every Emma Velott romance, <em>all six</em> in one set.</h2>
+      <p class="evb-lead">Three Regency romances and three Christmas novellas, for less than the price of four.</p>
       <ul class="evb-list">
 {items}
       </ul>

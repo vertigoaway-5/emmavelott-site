@@ -7,6 +7,7 @@
    another, because by then the bundle costs about the same or less than the singles.
    "No thanks, just this book" carries on to the original checkout, and only then does the
    site's tracking (InitiateCheckout / begin_checkout) fire for that book.
+   A reader who clicks a three-book set instead is offered all six books (once per session).
    The __PLACEHOLDERS__ are filled in by build.py from books.json and the BUNDLE settings. */
 (function () {
   // One entry per bundle: the Emma Velott Collection and the Hollybourne Christmas set.
@@ -160,6 +161,49 @@
     };
   }
 
+
+  // Someone buying a three-book set is offered one step up: all six books.
+  function upSeen() { try { return sessionStorage.getItem('ev_all_offer_seen') === '1'; } catch (e) { return false; } }
+  function openUpgrade(link, set) {
+    try { sessionStorage.setItem('ev_all_offer_seen', '1'); } catch (e) {}
+    if (!document.getElementById('evu-css')) {
+      var st = document.createElement('style'); st.id = 'evu-css'; st.textContent = css; document.head.appendChild(st);
+    }
+    var extra = money(parseFloat(ALL.price) - parseFloat(set.price)).replace(/\.00$/, '');
+    var back = document.createElement('div');
+    back.className = 'evu-back';
+    back.setAttribute('role', 'dialog');
+    back.setAttribute('aria-modal', 'true');
+    back.setAttribute('aria-labelledby', 'evu-title');
+    back.innerHTML =
+      '<div class="evu">' +
+        '<button type="button" class="evu-x" aria-label="Close">&times;</button>' +
+        '<div class="evu-covers evu-six" aria-hidden="true">' +
+          ALL.covers.map(function (c) { return '<img src="/covers/' + c + '.jpg" alt="">'; }).join('') +
+        '</div>' +
+        '<p class="evu-k">Before you go</p>' +
+        '<h3 id="evu-title">Get all six books for <em>just ' + extra + ' more.</em></h3>' +
+        '<p>Every Emma Velott romance in one set, the three in ' + set.name + ' included.</p>' +
+        '<div class="evu-price"><s>$' + ALL.full + '</s>$' + ALL.price + '<span>SAVE ' + ALL.save + '%</span></div>' +
+        '<a class="evu-yes" href="' + bundleUrl(link.href, ALL.bundle, 'upsell-3to6') + '">Yes, I want all six</a>' +
+        '<button type="button" class="evu-no">No thanks, just these three</button>' +
+      '</div>';
+    document.body.appendChild(back);
+    requestAnimationFrame(function () { back.classList.add('on'); });
+    back.querySelector('.evu-yes').focus();
+    function close() { back.remove(); document.removeEventListener('keydown', esc); link.focus(); }
+    function esc(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', esc);
+    back.querySelector('.evu-x').onclick = close;
+    back.addEventListener('click', function (e) { if (e.target === back) close(); });
+    back.querySelector('.evu-no').onclick = function () {
+      close();
+      passthrough = true;
+      link.click();          // goes to the three-book checkout and fires the normal tracking
+      passthrough = false;
+    };
+  }
+
   // Runs on window, before the site's own click tracking on document,
   // so a checkout is only recorded once the reader has actually chosen.
   // Books the reader already said "just this book" to on this visit, so we don't ask twice.
@@ -171,7 +215,13 @@
     if (!a || a.closest('.evu')) return;
     var here = perm(a.href), set = null, i;
     if (ALL && a.href.indexOf(ALL.bundle) === 0) { for (i = 0; i < SETS.length; i++) { use(SETS[i]); forget(); } return; }
-    for (i = 0; i < SETS.length; i++) { if (a.href.indexOf(SETS[i].bundle) === 0) { use(SETS[i]); forget(); return; } }
+    for (i = 0; i < SETS.length; i++) {
+      if (a.href.indexOf(SETS[i].bundle) === 0) {
+        use(SETS[i]); forget();
+        if (ALL && !passthrough && !e.defaultPrevented && !upSeen()) { e.preventDefault(); e.stopPropagation(); openUpgrade(a, SETS[i]); }
+        return;
+      }
+    }
     for (i = 0; i < SETS.length; i++) { if (here && SETS[i].books[here]) set = SETS[i]; }
     if (!set) return;   // not one of our single books: no offer
     use(set);
