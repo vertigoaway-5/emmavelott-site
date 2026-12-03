@@ -186,14 +186,8 @@ if ALL_BUNDLE and HOLLY:
 # 2. Every Gumroad link on the page gets those UTM tags added, plus
 #    utm_term = the page the buy button was on, so each Gumroad sale shows
 #    the ad/campaign that brought the reader and the page they bought from.
-# 3. Gumroad's overlay checkout (gumroad.js) is loaded once the page has finished
-#    loading, right after the links are tagged, so buy buttons open the Gumroad
-#    checkout in a pop-up over emmavelott.com and the reader never leaves the site.
-#    gumroad.js reads each link's URL when it loads, which is why the tagging
-#    (with the GA4 IDs) has to happen first. Links must NOT carry wanted=true
-#    while gumroad.js loads, because Gumroad treats wanted=true as "skip the
-#    overlay and go to the checkout page". A buy link clicked in the second or
-#    two before gumroad.js is ready still works as a normal link (with wanted=true).
+# 3. Buy links get wanted=true, which skips Gumroad's product page and opens
+#    the payment form straight away (one less click before paying).
 # 4. InitiateCheckout carries the book's ID, name and price.
 #    Book and bundle pages also send ViewContent (Meta) and view_item (GA4) on load.
 # 5. Buy links also carry ga_cid / ga_sid (the reader's GA4 visitor and visit IDs).
@@ -226,14 +220,12 @@ function ck(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));
 function ga(){var c=ck('_ga').split('.'),s=ck('_ga_BKEVHFKZTW'),o={};
 if(c.length>=4)o.ga_cid=c[2]+'.'+c[3];
 var m=s.match(/^GS2\\.\\d\\.s(\\d+)/)||s.match(/^GS1\\.\\d\\.(\\d+)/);if(m)o.ga_sid=m[1];return o;}
-function tag(a,click){try{var u=new URL(a.href);K.forEach(function(k){if(t[k]&&!u.searchParams.get(k))u.searchParams.set(k,t[k]);});
-u.searchParams.set('utm_term',page.slice(0,100));if(click&&/\\/l\\//.test(u.pathname)&&!a.querySelector('.logo-full'))u.searchParams.set('wanted','true');
+function tag(a){try{var u=new URL(a.href);K.forEach(function(k){if(t[k]&&!u.searchParams.get(k))u.searchParams.set(k,t[k]);});
+u.searchParams.set('utm_term',page.slice(0,100));if(/\\/l\\//.test(u.pathname))u.searchParams.set('wanted','true');
 var g=ga();for(var k in g)u.searchParams.set(k,g[k]);a.href=u.toString();}catch(e){}}
-function tagAll(){document.querySelectorAll('a[href*="gumroad.com"]').forEach(function(a){tag(a);});}
+function tagAll(){document.querySelectorAll('a[href*="gumroad.com"]').forEach(tag);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tagAll);else tagAll();
-function overlay(){tagAll();if(document.querySelector('script[src*="/js/gumroad.js"]'))return;var s=document.createElement('script');s.src='https://gumroad.com/js/gumroad.js';document.head.appendChild(s);}
-if(document.readyState==='complete')overlay();else window.addEventListener('load',overlay);
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="gumroad.com"]');if(!a)return;tag(a,1);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="gumroad.com"]');if(!a)return;tag(a);
 var p=prod(a);if(window.fbq)fbq('track','InitiateCheckout',p?{content_ids:[p.id],content_type:'product',content_name:p.name,value:p.value,currency:'USD',num_items:1}:{content_name:'gumroad_store'});
 if(window.gtag)gtag('event','begin_checkout',p?{currency:'USD',value:p.value,items:[{item_id:p.id,item_name:p.name,price:p.value}]}:{});},true);
 })();

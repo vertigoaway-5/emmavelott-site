@@ -290,5 +290,3 @@ footer small{display:block;color:#c3b9a6;font-size:14px}
 .evb-six .evb-list li{font-size:15px}
 @media (max-width:820px){.evb-six .evb-stack{height:auto;max-width:420px}.evb-six .evb-stack img,.evb-six .evb-stack img:nth-child(2){width:30%;height:auto;top:22%}}
 @media (max-width:480px){.evb-six .evb-stack{height:auto;max-width:340px}.evb-six .evb-stack img,.evb-six .evb-stack img:nth-child(2){width:30%;height:auto;top:22%}.evb-six .evb-stack img:nth-child(1){left:0;transform:rotate(-14deg) translateY(12%)}.evb-six .evb-stack img:nth-child(3){left:28%;right:auto;transform:rotate(-3deg) translateY(-2%)}}
-/* gumroad.js adds a Gumroad logo span inside every buy link; keep our own buttons as they are */
-a:not(.gumroad-button) > .logo-full { display: none !important; }
