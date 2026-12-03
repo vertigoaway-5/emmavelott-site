@@ -317,8 +317,36 @@ def bundle_feature():
   </section>"""
 
 
+def all_feature():
+    """Home-page feature for the six-book Complete Emma Velott Collection, straight under the hero."""
+    covers = "\n".join(f'      <img src="covers/{s}.jpg" width="500" height="800" alt="">' for s in ALL_COVER_ORDER)
+    by_slug = {x["slug"]: x for x in BOOKS}
+    order = [x["slug"] for x in CORE] + [x["slug"] for x in HOLLY]
+    items = "\n".join(
+        f'        <li><a href="{s}/">{esc(by_slug[s]["title"])}</a> <i>&#183; {esc(", ".join(t.lower() for t in by_slug[s]["tropes"][:2]))}</i></li>'
+        for s in order if s in by_slug)
+    return f"""  <section class="evb evb-six" id="bundle" aria-labelledby="bundle-title">
+  <div class="wrap"><div class="evb-card">
+    <div class="evb-stack" aria-hidden="true">
+{covers}
+      <div class="evb-seal"><small>Save</small><strong>{ALL_SAVE}%</strong></div>
+    </div>
+    <div>
+      <p class="evb-kicker">{ALL_NAME}</p>
+      <h2 id="bundle-title">Three dukes, an earl, a marquess and one rakish viscount, <em>six happily-ever-afters</em> in one set.</h2>
+      <p class="evb-lead">Every book Emma has written, the three Regency romances and the three Hollybourne Christmas novellas, for less than the price of four.</p>
+      <ul class="evb-list">
+{items}
+      </ul>
+      <div class="evb-buy"><span class="evb-price"><s>${ALL_FULL:.2f}</s>${ALL_PRICE:.2f}</span><a class="btn-gold" href="{ALL_BUNDLE}">Get all six books</a></div>
+      <p class="evb-fine">EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly &#183; <a href="{ALL_SLUG}/">What's inside</a></p>
+    </div>
+  </div></div>
+  </section>"""
+
+
 def site_header(home):
-    return f"""<div class="ev-ribbon"><a href="{BUNDLE}"><span class="long"><b>New</b> The Emma Velott Collection, all three Regency romances in one bundle, {BUNDLE_SAVE}% off</span><span class="short"><b>New</b> All three romances, {BUNDLE_SAVE}% off</span><span class="go">Get the bundle &#8594;</span></a></div>
+    return f"""<div class="ev-ribbon"><a href="{ALL_BUNDLE}"><span class="long"><b>New</b> The Complete Emma Velott Collection, all six books in one set, {ALL_SAVE}% off</span><span class="short"><b>New</b> All six books, {ALL_SAVE}% off</span><span class="go">Get the set &#8594;</span></a></div>
 <div class="strip"><a href="{home or './'}#newsletter">Get a free Christmas novella</a><span>&#183;</span>Ebooks delivered in moments<span>&#183;</span>Read on any device</div>
 <header class="masthead">
   <div class="wrap">
@@ -662,7 +690,7 @@ def build_home():
         "<!-- HERO_COVERS -->": covers,
         "<!-- BOOK_CARDS -->": cards,
         "<!-- REVIEWS -->": reviews,
-        "<!-- BUNDLE -->": bundle_feature() + "\n\n" + holly_feature(),
+        "<!-- BUNDLE -->": all_feature(),
         "<!-- NEWSLETTER -->": signup_box("home", "", extra_class="band"),
     }.items():
         assert marker in s, marker
