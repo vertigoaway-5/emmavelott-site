@@ -143,7 +143,7 @@ window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)
 gtag('js',new Date());
 </script>"""
 
-# Meta Pixel: PageView on every page, Lead on newsletter signup, InitiateCheckout on any Gumroad buy link.
+# Meta Pixel: PageView on every page, Lead on reader-list signup, InitiateCheckout on any Gumroad buy link.
 PIXEL = f"""<script>
 !function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;
@@ -151,7 +151,11 @@ n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','{META_PIXEL_ID}');fbq('track','PageView');
-document.addEventListener('submit',function(e){{if(e.target.classList&&e.target.classList.contains('signup'))fbq('track','Lead');}});
+document.addEventListener('submit',function(e){{var f=e.target;if(!(f.classList&&f.classList.contains('signup')))return;
+fbq('track','Lead');if(window.gtag)gtag('event','generate_lead',{{method:'reader_list'}});
+if(!window.fetch||!f.dataset.thanks)return;e.preventDefault();var b=f.querySelector('button');if(b)b.disabled=true;
+var go=function(){{location.href=f.dataset.thanks;}};
+fetch(f.action,{{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}}).then(go,go);setTimeout(go,4000);}});
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={META_PIXEL_ID}&ev=PageView&noscript=1"></noscript>
 {{TRACKING}}"""
@@ -165,6 +169,15 @@ if HOLLY:
 if ALL_BUNDLE and HOLLY:
     GUMROAD_PRODUCTS[ALL_BUNDLE.rsplit("/l/", 1)[1]] = {"id": ALL_SLUG, "name": ALL_NAME, "value": ALL_PRICE}
 
+# Which product each page on this site shows, keyed by the page's path.
+# Used for ViewContent (Meta) and view_item (GA4), with the same IDs as InitiateCheckout.
+PAGE_PRODUCTS = {b["slug"]: {"id": b["slug"], "name": b["title"], "value": float(b["price"])} for b in BOOKS}
+PAGE_PRODUCTS[BUNDLE_SLUG] = GUMROAD_PRODUCTS[BUNDLE.rsplit("/l/", 1)[1]]
+if HOLLY:
+    PAGE_PRODUCTS[HOLLY_SLUG] = GUMROAD_PRODUCTS[HOLLY_BUNDLE.rsplit("/l/", 1)[1]]
+if ALL_BUNDLE and HOLLY:
+    PAGE_PRODUCTS[ALL_SLUG] = GUMROAD_PRODUCTS[ALL_BUNDLE.rsplit("/l/", 1)[1]]
+
 # Sale attribution.
 # 1. When a visitor arrives with UTM tags (or a Meta/Bing/Pinterest click ID),
 #    remember where they came from for 7 days, matching Meta's 7-day click window.
@@ -175,13 +188,18 @@ if ALL_BUNDLE and HOLLY:
 # 3. Buy links get wanted=true, which skips Gumroad's product page and opens
 #    the payment form straight away (one less click before paying).
 # 4. InitiateCheckout carries the book's ID, name and price.
+#    Book and bundle pages also send ViewContent (Meta) and view_item (GA4) on load.
 # 5. Buy links also carry ga_cid / ga_sid (the reader's GA4 visitor and visit IDs).
 #    Gumroad Ping hands them to the gumroad-ga4 Cloudflare Worker, which records
 #    the sale in GA4 as part of that same visit, so it is credited to the right ad.
-# 6. Buy links do NOT carry Meta's click ID (fbclid) or fbc/fbp. Passing them
-#    (1-2 Dec 2026) coincided with Gumroad dropping the UTMs from every ad sale,
-#    so they were removed on 3 Dec 2026. Any fbclid saved by the old version is
-#    cleared from the visitor's browser.
+# 6. Buy links also carry the Meta click ID (fbclid) for 7 days after an ad click.
+#    The Meta pixel on Gumroad's checkout reads fbclid from the page address, so
+#    the Purchase event it sends can be matched to the ad. Without this, the click
+#    ID stays behind on emmavelott.com and Meta often can't credit the sale.
+#    A later arrival from a non-Meta source clears it.
+# 7. Buy links also carry fbc (Meta click cookie) and fbp (Meta browser ID).
+#    Gumroad Ping passes them to the gumroad-meta Cloudflare Worker, which sends
+#    the sale to Meta's Conversions API so Meta can match it to the ad.
 TRACKING = """<script>
 (function(){
 var P=__PRODUCTS__,K=['utm_source','utm_medium','utm_campaign','utm_content'],S='ev_utm',DAY=864e5,t=null;
@@ -194,9 +212,15 @@ else if(q.get('epik')){n={utm_source:'pinterest',utm_medium:'paid_social',utm_ca
 else if(!t&&document.referrer){var r='';try{r=new URL(document.referrer).hostname.replace(/^www\\./,'');}catch(e){}
 if(r&&r!==location.hostname){var s=/facebook|fb\\.|instagram|pinterest|pin\\.it/.test(r);n={utm_source:r,utm_medium:s?'social':'referral'};}}
 if(n){n.at=Date.now();t=n;try{localStorage.setItem(S,JSON.stringify(t));}catch(e){}}
-try{localStorage.removeItem('ev_fbclid');}catch(e){}
+var F='ev_fbclid',fb=q.get('fbclid'),fc=null;
+if(fb){fc={id:fb.slice(0,500),at:Date.now()};try{localStorage.setItem(F,JSON.stringify(fc));}catch(e){}}
+else if(n){try{localStorage.removeItem(F);}catch(e){}}
+else{try{fc=JSON.parse(localStorage.getItem(F)||'null');if(fc&&Date.now()-fc.at>7*DAY)fc=null;}catch(e){}}
 if(!t)t={utm_source:'emmavelott.com',utm_medium:'website'};
 var page=location.pathname.replace(/^\\/|\\/$|\\.html$/g,'')||'home';
+var vp=__VIEW__[page];
+if(vp){if(window.fbq)fbq('track','ViewContent',{content_ids:[vp.id],content_type:'product',content_name:vp.name,value:vp.value,currency:'USD'});
+if(window.gtag)gtag('event','view_item',{currency:'USD',value:vp.value,items:[{item_id:vp.id,item_name:vp.name,price:vp.value}]});}
 function prod(a){var m=a.href.match(/gumroad\\.com\\/l\\/([^/?#]+)/);return m?P[m[1]]:null;}
 function ck(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?m[1]:'';}
 function ga(){var c=ck('_ga').split('.'),s=ck('_ga_BKEVHFKZTW'),o={};
@@ -204,6 +228,8 @@ if(c.length>=4)o.ga_cid=c[2]+'.'+c[3];
 var m=s.match(/^GS2\\.\\d\\.s(\\d+)/)||s.match(/^GS1\\.\\d\\.(\\d+)/);if(m)o.ga_sid=m[1];return o;}
 function tag(a){try{var u=new URL(a.href);K.forEach(function(k){if(t[k]&&!u.searchParams.get(k))u.searchParams.set(k,t[k]);});
 u.searchParams.set('utm_term',page.slice(0,100));if(/\\/l\\//.test(u.pathname))u.searchParams.set('wanted','true');
+if(fc&&fc.id){u.searchParams.set('fbclid',fc.id);u.searchParams.set('fbc',ck('_fbc')||('fb.1.'+fc.at+'.'+fc.id));}
+var fp=ck('_fbp');if(fp)u.searchParams.set('fbp',fp);
 var g=ga();for(var k in g)u.searchParams.set(k,g[k]);a.href=u.toString();}catch(e){}}
 function tagAll(){document.querySelectorAll('a[href*="gumroad.com"]').forEach(tag);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tagAll);else tagAll();
@@ -211,7 +237,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 var p=prod(a);if(window.fbq)fbq('track','InitiateCheckout',p?{content_ids:[p.id],content_type:'product',content_name:p.name,value:p.value,currency:'USD',num_items:1}:{content_name:'gumroad_store'});
 if(window.gtag)gtag('event','begin_checkout',p?{currency:'USD',value:p.value,items:[{item_id:p.id,item_name:p.name,price:p.value}]}:{});},true);
 })();
-</script>""".replace("__PRODUCTS__", json.dumps(GUMROAD_PRODUCTS, separators=(",", ":")))
+</script>""".replace("__PRODUCTS__", json.dumps(GUMROAD_PRODUCTS, separators=(",", ":"))).replace("__VIEW__", json.dumps(PAGE_PRODUCTS, separators=(",", ":")))
 PIXEL = PIXEL.replace("{TRACKING}", TRACKING)
 
 
@@ -240,27 +266,30 @@ def head_assets(prefix):
 {PIXEL}"""
 
 
-KIT_FORM_ID = "10194085"
-KIT_ACTION = f"https://app.kit.com/forms/{KIT_FORM_ID}/subscriptions"
+# Reader list: Gumroad's subscribe form (subscribers live in Gumroad > Emails > Subscribers).
+# The form posts in the background, then the reader lands on /thanks/ with the free book.
+# Without JavaScript it posts straight to Gumroad, which still subscribes them.
+GUMROAD_SELLER_ID = "7274186814213"
+SUBSCRIBE_ACTION = "https://gumroad.com/follow_from_embed_form"
+FREE_BOOK_TITLE = "Twelve Days to Teach a Marquess"
+FREE_BOOK_URL = "https://emmavelott.gumroad.com/l/twelve-days-to-teach-a-marquess/ARCMARQUESS"
 
 
 def signup_form(uid):
-    """Plain HTML Kit form. Kit redirects to /thanks/ after submit, /welcome/ after confirming."""
-    return f"""<form class="signup" action="{KIT_ACTION}" method="post">
-          <label class="sr" for="fn-{uid}">First name</label>
-          <input id="fn-{uid}" name="fields[first_name]" type="text" autocomplete="given-name" placeholder="First name">
+    return f"""<form class="signup" action="{SUBSCRIBE_ACTION}" method="post" data-thanks="/thanks/">
+          <input type="hidden" name="seller_id" value="{GUMROAD_SELLER_ID}">
           <label class="sr" for="em-{uid}">Email address</label>
-          <input id="em-{uid}" name="email_address" type="email" autocomplete="email" placeholder="Email address" required>
-          <button class="btn btn-primary" type="submit">Get my free epilogue</button>
+          <input id="em-{uid}" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
+          <button class="btn btn-primary" type="submit">Get my free book</button>
         </form>
         <p class="signup-note">Free. No spam, and you can unsubscribe with one click.</p>"""
 
 
-def signup_box(uid, home, heading="Get free bonus epilogues and reader gifts", extra_class=""):
+def signup_box(uid, home, heading=f"Get <em>{FREE_BOOK_TITLE}</em> free", extra_class=""):
     return f"""<div class="newsletter is-live {extra_class}" id="newsletter{'' if uid == 'home' else '-' + uid}">
         <span class="kicker">Free for Emma's readers</span>
         <h3>{heading}</h3>
-        <p>Join the reader list for bonus epilogues, free reader gifts, new releases and sales. Already read <a href="{home}a-jilted-bride-for-the-battle-scarred-duke/"><em>A Jilted Bride for the Battle-Scarred Duke</em></a>? Your free Christmas epilogue, <em>Twelfth Night at Penwythe</em>, is waiting the moment you confirm.</p>
+        <p>Join Emma's reader list and get <a href="{home}twelve-days-to-teach-a-marquess/"><em>{FREE_BOOK_TITLE}</em></a>, a clean Regency Christmas novella, as a free gift. You'll also hear first about new books and sales.</p>
         {signup_form(uid)}
       </div>"""
 
@@ -298,7 +327,7 @@ def bundle_feature():
 
 def site_header(home):
     return f"""<div class="ev-ribbon"><a href="{BUNDLE}"><span class="long"><b>New</b> The Emma Velott Collection, all three Regency romances in one bundle, {BUNDLE_SAVE}% off</span><span class="short"><b>New</b> All three romances, {BUNDLE_SAVE}% off</span><span class="go">Get the bundle &#8594;</span></a></div>
-<div class="strip"><a href="{home or './'}#newsletter">Get free bonus epilogues and reader gifts</a><span>&#183;</span>Ebooks delivered in moments<span>&#183;</span>Read on any device</div>
+<div class="strip"><a href="{home or './'}#newsletter">Get a free Christmas novella</a><span>&#183;</span>Ebooks delivered in moments<span>&#183;</span>Read on any device</div>
 <header class="masthead">
   <div class="wrap">
     <p class="tag">Clean Regency Romance</p>
@@ -1857,7 +1886,7 @@ def build_privacy_page():
     <p>This website, emmavelott.com, belongs to the author Emma Velott. I sell my ebooks here as an individual writer, not as a company. This page explains what information the site collects, why, and what you can do about it. If anything here is unclear, email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> and I will answer you myself.</p>
 
     <h2>If you join my newsletter</h2>
-    <p>When you sign up, I receive your first name and email address. They are stored with Kit, the email service I use to send the newsletter, and I use them only to send you news about my books, free extras like bonus epilogues, and the occasional offer. Every email has an unsubscribe link, and once you use it you won't hear from me again. Free downloads are delivered through BookFunnel, which may ask for your email address so it can send you the file.</p>
+    <p>When you sign up, I receive your email address. It is stored with Gumroad, which I use to sell my books and send my reader emails, and I use it only to send you news about my books, free reader gifts and the occasional offer. Every email has an unsubscribe link, and once you use it you won't hear from me again.</p>
 
     <h2>If you buy a book</h2>
     <p>Checkout and payment are handled by Gumroad. I never see or store your card or PayPal details. Gumroad shares your name, email address, country and what you bought with me, so I can send your ebook, help if a download goes wrong and handle refunds. Gumroad's own <a href="https://gumroad.com/privacy" target="_blank" rel="noopener">privacy policy</a> covers how it treats your payment information.</p>
@@ -2010,17 +2039,13 @@ def main():
     if GUIDES:
         write(os.path.join(OUT, GUIDES_SLUG, "index.html"), build_guides_hub())
     write(os.path.join(OUT, "404.html"), build_404())
-    write(os.path.join(OUT, "thanks", "index.html"), build_simple(
-        "Check your inbox", "One last step",
-        "    <p>Emma has just sent you a short email. Tap the button inside it to confirm, and you're on the list.</p>\n"
-        "    <p>Can't see it? Have a look in your Promotions or Spam folder.</p>"))
-    write(os.path.join(OUT, "welcome", "index.html"), build_simple(
-        "Welcome", "You're on the list",
-        "    <p>Thank you for joining Emma's readers.</p>\n"
-        "    <p>If you've read <em>A Jilted Bride for the Battle-Scarred Duke</em>, here is your Christmas gift, one more snowbound night at Penwythe with Ronan and Ariana.</p>\n"
-        "    <p><a class=\"btn btn-primary\" href=\"https://dl.bookfunnel.com/hrc14ff4jz\">Download your free epilogue</a></p>\n"
-        "    <p style=\"margin-top:28px\">Haven't met them yet? The epilogue takes place after the book ends, so start with the story first.</p>\n"
-        "    <p><a class=\"btn\" href=\"../a-jilted-bride-for-the-battle-scarred-duke/\">Get A Jilted Bride for the Battle-Scarred Duke</a></p>"))
+    thanks_body = (
+        "    <p>Thank you for joining Emma's readers. Here is your free book.</p>\n"
+        f"    <p><a class=\"btn btn-primary\" href=\"{FREE_BOOK_URL}\">Get {FREE_BOOK_TITLE} free</a></p>\n"
+        "    <p>The price shows as $0 at checkout. Gumroad emails you the EPUB and PDF straight away.</p>\n"
+        "    <p style=\"margin-top:22px\">You'll also get a short email from Gumroad asking you to confirm you want Emma's news. Tap confirm and you're on the list. Can't see it? Have a look in your Promotions or Spam folder.</p>")
+    write(os.path.join(OUT, "thanks", "index.html"), build_simple("Your free book", "Your free book is ready", thanks_body))
+    write(os.path.join(OUT, "welcome", "index.html"), build_simple("Your free book", "Your free book is ready", thanks_body))
     if os.path.isdir("pins"):  # Pinterest pin images, served at /pins/
         shutil.copytree("pins", os.path.join(OUT, "pins"), dirs_exist_ok=True)
     shutil.copy("styles.css", OUT)

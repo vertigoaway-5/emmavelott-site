@@ -156,7 +156,7 @@ em.flourish{font-style:italic;font-weight:500;color:var(--green)}
 .newsletter.is-live{display:block}
 .newsletter h3{font-size:clamp(26px,3vw,32px);margin:4px 0 8px}
 .newsletter p{color:var(--ink-soft);margin:0 0 18px}
-.signup{display:grid;grid-template-columns:1fr 1.4fr auto;gap:10px}
+.signup{display:grid;grid-template-columns:1fr auto;gap:10px}
 .signup input{font:inherit;font-size:16px;padding:11px 14px;min-height:48px;border:1px solid #cdbfa6;border-radius:6px;background:#fffdf8;color:var(--ink);width:100%;box-sizing:border-box}
 .signup input:focus{outline:2px solid var(--green);outline-offset:1px}
 .newsletter .signup-note{font-size:14px;margin:12px 0 0}
