@@ -5,7 +5,7 @@
    novella). Shown once per browser session, and shown again when a
    reader who already picked a different book (it is sitting in their Gumroad cart) picks
    another, because by then the bundle costs about the same or less than the singles.
-   "No thanks, just this book" carries on to the original checkout, and only then does the
+   "No thanks, just this book" carries on to the original checkout (Gumroad's pop-up), and only then does the
    site's tracking (InitiateCheckout / begin_checkout) fire for that book.
    The __PLACEHOLDERS__ are filled in by build.py from books.json and the BUNDLE settings. */
 (function () {
@@ -42,7 +42,7 @@
   function bundleUrl(fromHref, base, mark) {
     var u = new URL(base), ad = '';
     try {
-      new URL(fromHref).searchParams.forEach(function (v, k) { if (/^utm_/.test(k)) u.searchParams.set(k, v); });
+      new URL(fromHref).searchParams.forEach(function (v, k) { if (/^(utm_|ga_)/.test(k)) u.searchParams.set(k, v); });
       ad = u.searchParams.get('utm_content') || '';
     } catch (e) {}
     u.searchParams.set('utm_content', (ad ? ad.slice(0, 80) + '--' : '') + mark);
@@ -150,7 +150,10 @@
     document.addEventListener('keydown', esc);
     back.querySelector('.evu-x').onclick = close;
     back.addEventListener('click', function (e) { if (e.target === back) close(); });
-    Array.prototype.forEach.call(back.querySelectorAll('.evu-opt,.evu-yes'), function (y) { y.addEventListener('click', forget); });
+    // Picking a bundle opens Gumroad's checkout pop-up over the page, so close this offer behind it.
+    Array.prototype.forEach.call(back.querySelectorAll('.evu-opt,.evu-yes'), function (y) {
+      y.addEventListener('click', function () { forget(); setTimeout(close, 0); });
+    });
     back.querySelector('.evu-no').onclick = function () {
       close();
       if (others.length) markOffered(here);
