@@ -153,9 +153,10 @@ document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','{META_PIXEL_ID}');fbq('track','PageView');
 document.addEventListener('submit',function(e){{var f=e.target;if(!(f.classList&&f.classList.contains('signup')))return;
 fbq('track','Lead');if(window.gtag)gtag('event','generate_lead',{{method:'reader_list'}});
-if(!window.fetch||!f.dataset.thanks)return;e.preventDefault();var b=f.querySelector('button');if(b)b.disabled=true;
-var go=function(){{location.href=f.dataset.thanks;}};
-fetch(f.action,{{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}}).then(go,go);setTimeout(go,4000);}});
+if(!f.dataset.thanks)return;var fr=document.getElementById('gr-sub');
+if(!fr){{fr=document.createElement('iframe');fr.id=fr.name='gr-sub';fr.title='signup';fr.style.display='none';document.body.appendChild(fr);}}
+f.target='gr-sub';var done=0,go=function(){{if(!done){{done=1;location.href=f.dataset.thanks;}}}};
+fr.onload=go;setTimeout(go,6000);setTimeout(function(){{var b=f.querySelector('button');if(b)b.disabled=true;}},0);}});
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={META_PIXEL_ID}&ev=PageView&noscript=1"></noscript>
 {{TRACKING}}"""
@@ -258,7 +259,7 @@ def head_assets(prefix):
 
 
 # Reader list: Gumroad's subscribe form (subscribers live in Gumroad > Emails > Subscribers).
-# The form posts in the background, then the reader lands on /thanks/ with the free book.
+# The form posts into a hidden frame (Gumroad rejects background fetches), then the reader lands on /thanks/ with the free book.
 # Without JavaScript it posts straight to Gumroad, which still subscribes them.
 GUMROAD_SELLER_ID = "7274186814213"
 SUBSCRIBE_ACTION = "https://gumroad.com/follow_from_embed_form"
