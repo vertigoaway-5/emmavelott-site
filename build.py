@@ -192,14 +192,10 @@ if ALL_BUNDLE and HOLLY:
 # 5. Buy links also carry ga_cid / ga_sid (the reader's GA4 visitor and visit IDs).
 #    Gumroad Ping hands them to the gumroad-ga4 Cloudflare Worker, which records
 #    the sale in GA4 as part of that same visit, so it is credited to the right ad.
-# 6. Buy links also carry the Meta click ID (fbclid) for 7 days after an ad click.
-#    The Meta pixel on Gumroad's checkout reads fbclid from the page address, so
-#    the Purchase event it sends can be matched to the ad. Without this, the click
-#    ID stays behind on emmavelott.com and Meta often can't credit the sale.
-#    A later arrival from a non-Meta source clears it.
-# 7. Buy links also carry fbc (Meta click cookie) and fbp (Meta browser ID).
-#    Gumroad Ping passes them to the gumroad-meta Cloudflare Worker, which sends
-#    the sale to Meta's Conversions API so Meta can match it to the ad.
+# 6. Buy links do NOT carry Meta's click ID (fbclid) or fbc/fbp. Passing them
+#    (1-2 Dec 2026) coincided with Gumroad dropping the UTMs from every ad sale,
+#    so they were removed on 3 Dec 2026. Any fbclid saved by the old version is
+#    cleared from the visitor's browser.
 TRACKING = """<script>
 (function(){
 var P=__PRODUCTS__,K=['utm_source','utm_medium','utm_campaign','utm_content'],S='ev_utm',DAY=864e5,t=null;
@@ -212,10 +208,7 @@ else if(q.get('epik')){n={utm_source:'pinterest',utm_medium:'paid_social',utm_ca
 else if(!t&&document.referrer){var r='';try{r=new URL(document.referrer).hostname.replace(/^www\\./,'');}catch(e){}
 if(r&&r!==location.hostname){var s=/facebook|fb\\.|instagram|pinterest|pin\\.it/.test(r);n={utm_source:r,utm_medium:s?'social':'referral'};}}
 if(n){n.at=Date.now();t=n;try{localStorage.setItem(S,JSON.stringify(t));}catch(e){}}
-var F='ev_fbclid',fb=q.get('fbclid'),fc=null;
-if(fb){fc={id:fb.slice(0,500),at:Date.now()};try{localStorage.setItem(F,JSON.stringify(fc));}catch(e){}}
-else if(n){try{localStorage.removeItem(F);}catch(e){}}
-else{try{fc=JSON.parse(localStorage.getItem(F)||'null');if(fc&&Date.now()-fc.at>7*DAY)fc=null;}catch(e){}}
+try{localStorage.removeItem('ev_fbclid');}catch(e){}
 if(!t)t={utm_source:'emmavelott.com',utm_medium:'website'};
 var page=location.pathname.replace(/^\\/|\\/$|\\.html$/g,'')||'home';
 var vp=__VIEW__[page];
@@ -228,8 +221,6 @@ if(c.length>=4)o.ga_cid=c[2]+'.'+c[3];
 var m=s.match(/^GS2\\.\\d\\.s(\\d+)/)||s.match(/^GS1\\.\\d\\.(\\d+)/);if(m)o.ga_sid=m[1];return o;}
 function tag(a){try{var u=new URL(a.href);K.forEach(function(k){if(t[k]&&!u.searchParams.get(k))u.searchParams.set(k,t[k]);});
 u.searchParams.set('utm_term',page.slice(0,100));if(/\\/l\\//.test(u.pathname))u.searchParams.set('wanted','true');
-if(fc&&fc.id){u.searchParams.set('fbclid',fc.id);u.searchParams.set('fbc',ck('_fbc')||('fb.1.'+fc.at+'.'+fc.id));}
-var fp=ck('_fbp');if(fp)u.searchParams.set('fbp',fp);
 var g=ga();for(var k in g)u.searchParams.set(k,g[k]);a.href=u.toString();}catch(e){}}
 function tagAll(){document.querySelectorAll('a[href*="gumroad.com"]').forEach(tag);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tagAll);else tagAll();
