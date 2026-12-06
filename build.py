@@ -43,9 +43,9 @@ HOLLY = [b for b in BOOKS if b.get("series") == "hollybourne"]
 HOLLY_SLUG = "hollybourne-christmas-novellas"
 HOLLY_NAME = "The Hollybourne Christmas Novellas"
 HOLLY_BUNDLE = "https://emmavelott.gumroad.com/l/hollybourne-christmas-novellas"
-HOLLY_PRICE = 9.99
+HOLLY_PRICE = 12.99
 HOLLY_FULL = round(sum(float(x["price"]) for x in HOLLY), 2)
-HOLLY_SAVE = round(100 * (1 - HOLLY_PRICE / HOLLY_FULL)) if HOLLY else 0
+HOLLY_SAVE = int(100 * (1 - HOLLY_PRICE / HOLLY_FULL)) if HOLLY else 0
 # While a book has "preorder": true in books.json its buttons say "Pre-order" and
 # the page says when it arrives. Remove the flag (or set it false) on release day.
 HOLLY_PREORDER = any(b.get("preorder") for b in HOLLY)
@@ -118,7 +118,7 @@ META_PIXEL_ID = "1181112837681717"
 FACEBOOK = "https://www.facebook.com/profile.php?id=61596411127455"
 PINTEREST = "https://www.pinterest.com/emmavelott/"
 BUNDLE = "https://emmavelott.gumroad.com/l/emma-velott-collection"
-BUNDLE_PRICE = 9.99
+BUNDLE_PRICE = 12.99
 # Order of the fanned covers in the bundle feature and checkout offer (middle one is the big one).
 BUNDLE_COVER_ORDER = ["the-rakish-viscounts-pretend-wife", "a-fiery-widow-for-the-cold-duke",
                       "a-jilted-bride-for-the-battle-scarred-duke"]
@@ -127,9 +127,9 @@ BUNDLE_COVER_ORDER = ["the-rakish-viscounts-pretend-wife", "a-fiery-widow-for-th
 ALL_BUNDLE = "https://emmavelott.gumroad.com/l/complete-emma-velott-collection"
 ALL_NAME = "The Complete Emma Velott Collection"
 ALL_SLUG = "complete-emma-velott-collection"
-ALL_PRICE = 17.99
+ALL_PRICE = 21.49
 ALL_FULL = round(sum(float(x["price"]) for x in BOOKS), 2)
-ALL_SAVE = round(100 * (1 - ALL_PRICE / ALL_FULL))
+ALL_SAVE = int(100 * (1 - ALL_PRICE / ALL_FULL))
 # Headline of the checkout offer. Only true while the set costs less than four single books.
 assert ALL_PRICE < 4 * min(float(x["price"]) for x in BOOKS), "six-book set no longer costs less than four singles: reword ALL_SLOGAN"
 ALL_SLOGAN = "Six books for <em>less than the price of four.</em>"
@@ -287,7 +287,7 @@ def signup_box(uid, home, heading=f"Get <em>{FREE_BOOK_TITLE}</em> free", extra_
 
 
 BUNDLE_FULL = round(sum(float(x["price"]) for x in CORE), 2)
-BUNDLE_SAVE = round(100 * (1 - BUNDLE_PRICE / BUNDLE_FULL))
+BUNDLE_SAVE = int(100 * (1 - BUNDLE_PRICE / BUNDLE_FULL))
 
 
 def bundle_feature():
