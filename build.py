@@ -138,6 +138,16 @@ ALL_SLUG = "complete-emma-velott-collection"
 ALL_PRICE = 21.49
 ALL_FULL = round(sum(float(x["price"]) for x in CORE + HOLLY), 2)
 ALL_SAVE = int(100 * (1 - ALL_PRICE / ALL_FULL))
+
+# Every book in one set: the six-book collection plus The Whitlock Brothers.
+TWELVE = CORE + HOLLY + WHIT
+TWELVE_SLUG = "emma-velott-twelve-book-collection"
+TWELVE_NAME = "The Emma Velott Twelve-Book Collection"
+TWELVE_BUNDLE = "https://emmavelott.gumroad.com/l/emma-velott-twelve-book-collection"
+TWELVE_PRICE = 39.99
+TWELVE_FULL = round(sum(float(x["price"]) for x in TWELVE), 2)
+TWELVE_SAVE = int(100 * (1 - TWELVE_PRICE / TWELVE_FULL))
+SET_SKU[TWELVE_SLUG] = "EV-AHYQQ"
 # Headline of the checkout offer. Only true while the set costs less than four single books.
 assert ALL_PRICE < 4 * min(float(x["price"]) for x in BOOKS), "six-book set no longer costs less than four singles: reword ALL_SLOGAN"
 ALL_SLOGAN = "Six books for <em>less than the price of four.</em>"
@@ -344,10 +354,20 @@ def all_feature():
       <h2 id="bundle-title">Six clean Regency romances, <em>all in one set.</em></h2>
       <p class="evb-lead">Three Regency romances and three Christmas novellas, for less than the price of four.</p>
       <div class="evb-buy"><span class="evb-price"><s>${ALL_FULL:.2f}</s>${ALL_PRICE:.2f}</span><a class="btn-gold" href="{ALL_BUNDLE}">Get all six books</a></div>
-      <p class="evb-both">Add The Whitlock Brothers Collection at checkout and take <b>10% off</b> the second set.</p>
+      <p class="evb-both">Want both sets? <a href="{TWELVE_BUNDLE}">Get all twelve books for <b>${TWELVE_PRICE:.2f}</b></a></p>
       <p class="evb-fine">Kindle-friendly EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly &#183; <a href="{ALL_SLUG}/">What's inside</a></p>
     </div>
   </div></div>
+  </section>"""
+
+
+def twelve_strip(prefix=""):
+    """Slim home-page offer for the twelve-book set, shown above the two six-book banners."""
+    return f"""  <section class="tw-strip" aria-label="{TWELVE_NAME}">
+  <div class="wrap"><a class="tw-card" href="{TWELVE_BUNDLE}">
+    <span class="tw-txt"><b>Best value</b><strong>All twelve books, one set</strong><span><s>${TWELVE_FULL:.2f}</s> ${TWELVE_PRICE:.2f} &#183; save {TWELVE_SAVE}%</span></span>
+    <span class="tw-btn">Get all twelve</span>
+  </a><p class="tw-more"><a href="{prefix}{TWELVE_SLUG}/">See what's inside</a></p></div>
   </section>"""
 
 
@@ -376,7 +396,7 @@ def whit_feature(prefix=""):
       <h2 id="whitlock-title">The Whitlock Brothers Series, <em>six Christmas Regency romances.</em></h2>
       <p class="evb-lead">Three brothers, three officers and six clean Christmas love stories. Get the whole series for less than the price of four books.</p>
       <div class="evb-buy"><span class="evb-price"><s>${WHIT_FULL:.2f}</s>${WHIT_PRICE:.2f}</span><a class="btn-gold" href="{WHIT_BUNDLE}">Get all six Whitlock books</a></div>
-      <p class="evb-both">Add the six-book Emma Velott set at checkout and take <b>10% off</b> the second set.</p>
+      <p class="evb-both">Want both sets? <a href="{TWELVE_BUNDLE}">Get all twelve books for <b>${TWELVE_PRICE:.2f}</b></a></p>
       <p class="evb-fine">Kindle-friendly EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly &#183; <a href="{prefix}{WHIT_SLUG}/">What's inside</a></p>
     </div>
   </div></div>
@@ -384,7 +404,7 @@ def whit_feature(prefix=""):
 
 
 def site_header(home):
-    return f"""<div class="ev-ribbon"><a href="{ALL_BUNDLE}"><span class="long"><b>Reader favorite</b> {ALL_NAME}, six books in one set, {ALL_SAVE}% off</span><span class="short"><b>Six books</b> in one set, {ALL_SAVE}% off</span><span class="go">Get the set &#8594;</span></a></div>
+    return f"""<div class="ev-ribbon"><a href="{TWELVE_BUNDLE}"><span class="long"><b>Best value</b> {TWELVE_NAME}, twelve books in one set, {TWELVE_SAVE}% off</span><span class="short"><b>Twelve books</b> in one set, {TWELVE_SAVE}% off</span><span class="go">Get the set &#8594;</span></a></div>
 <div class="strip"><a href="{home or './'}#newsletter">Get a free Christmas novella</a><span>&#183;</span>Ebooks delivered in moments<span>&#183;</span>Read on any device</div>
 <header class="masthead">
   <div class="wrap">
@@ -789,7 +809,7 @@ def build_home():
         "<!-- STICKY -->": sticky_buy("All six Whitlock Brothers books", f"{WHIT_PRICE:.2f}", WHIT_BUNDLE, "Get the set", was=f"{WHIT_FULL:.2f}") if WHIT else "",
         "<!-- BOOK_CARDS -->": cards,
         "<!-- REVIEWS -->": reviews,
-        "<!-- BUNDLE -->": whit_feature() + "\n" + all_feature(),
+        "<!-- BUNDLE -->": twelve_strip() + "\n" + whit_feature() + "\n" + all_feature(),
         "<!-- NEWSLETTER -->": signup_box("home", "", extra_class="band"),
     }.items():
         assert marker in s, marker
@@ -1457,8 +1477,23 @@ def build_all_page():
         ALL_PRICE, ALL_FULL, ALL_SAVE, ALL_BUNDLE, "Get all six books", "Six books for less than the price of four.",
         "Three Regency romances and three Christmas novellas. Clean, closed-door, and every one ends happily.",
         f'Prefer a smaller set? The <a href="../{BUNDLE_SLUG}/">three Regency romances</a> or the <a href="../{HOLLY_SLUG}/">three Christmas novellas</a> are ${BUNDLE_PRICE:.2f} each.'
-        + (f' Want Christmas at Averley too? See <a href="../{WHIT_SLUG}/">{WHIT_NAME}</a>.' if WHIT else ""),
+        + (f' Want Christmas at Averley too? See <a href="../{WHIT_SLUG}/">{WHIT_NAME}</a>, or get <a href="../{TWELVE_SLUG}/">all twelve books for ${TWELVE_PRICE:.2f}</a>.' if WHIT else ""),
         {b["slug"] for b in CORE + HOLLY})
+
+
+def build_twelve_page():
+    slugs = [b["slug"] for b in WHIT] + [b["slug"] for b in CORE] + [b["slug"] for b in HOLLY]
+    return build_set_page(
+        TWELVE_SLUG, TWELVE_SLUG, TWELVE_NAME + ": twelve clean Regency romances",
+        "The Emma Velott Twelve-Book Collection | Twelve Clean Regency Romances",
+        "Twelve clean Regency romances by Emma Velott in one set: The Whitlock Brothers, three Regency romances and three Hollybourne Christmas novellas. EPUB and PDF.",
+        "Best value &#183; both six-book sets together", "Twelve clean Regency romances. <em>One set.</em>",
+        "Dukes, rakes, officers and the ladies who will not be managed. Both six-book collections, delivered together, for less than the price of seven books.",
+        slugs[:6], slugs,
+        TWELVE_PRICE, TWELVE_FULL, TWELVE_SAVE, TWELVE_BUNDLE, "Get all twelve books", "Twelve books for less than the price of seven.",
+        "The six Whitlock Brothers Christmas romances, three Regency romances and three Hollybourne Christmas novellas. Clean, closed-door, and every one ends happily.",
+        f'Prefer a smaller set? <a href="../{WHIT_SLUG}/">{WHIT_NAME}</a> and <a href="../{ALL_SLUG}/">{ALL_NAME}</a> are ${ALL_PRICE:.2f} each.',
+        {b["slug"] for b in TWELVE})
 
 
 def build_whit_page():
@@ -2152,6 +2187,12 @@ def make_thumbs():
                 cmd += ["(", cov(b["slug"]), "-resize", "250x400!", *shadow, ")", "-gravity", "NorthWest",
                         "-geometry", f"+{95 + (i % 3) * 280 - 36}+{85 + (i // 3) * 430 - 22}", "-composite"]
             subprocess.run(cmd + ["-quality", "86", os.path.join(d, WHIT_SLUG + ".jpg")], check=True)
+        if len(TWELVE) == 12:  # all twelve covers in a 4 x 3 grid
+            cmd = ["convert", *bg]
+            for i, b in enumerate(WHIT + CORE + HOLLY):
+                cmd += ["(", cov(b["slug"]), "-resize", "190x304!", *shadow, ")", "-gravity", "NorthWest",
+                        "-geometry", f"+{96 + (i % 4) * 206 - 36}+{36 + (i // 4) * 320 - 22}", "-composite"]
+            subprocess.run(cmd + ["-quality", "86", os.path.join(d, TWELVE_SLUG + ".jpg")], check=True)
         if ALL_BUNDLE and HOLLY:  # all six covers in a 3 x 2 grid
             cmd = ["convert", *bg]
             for i, s in enumerate(ALL_COVER_ORDER):
@@ -2199,6 +2240,7 @@ def main():
     write(os.path.join(OUT, BUNDLE_SLUG, "index.html"), build_collection_page())
     if WHIT:
         write(os.path.join(OUT, WHIT_SLUG, "index.html"), build_whit_page())
+        write(os.path.join(OUT, TWELVE_SLUG, "index.html"), build_twelve_page())
     write(os.path.join(OUT, POLICY_SLUG, "index.html"), build_policy_page())
     write(os.path.join(OUT, PRIVACY_SLUG, "index.html"), build_privacy_page())
     write(os.path.join(OUT, "merchant-feed.tsv"), build_merchant_feed())
@@ -2247,7 +2289,7 @@ def main():
     make_icons()
     if not os.environ.get("SKIP_COVERS"):
         make_thumbs()
-    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + ([f"{SITE}/{WHIT_SLUG}/"] if WHIT else []) + [f"{SITE}/{BUNDLE_SLUG}/", f"{SITE}/{POLICY_SLUG}/", f"{SITE}/{PRIVACY_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
+    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + [f"{SITE}/{TWELVE_SLUG}/"] + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + ([f"{SITE}/{WHIT_SLUG}/"] if WHIT else []) + [f"{SITE}/{BUNDLE_SLUG}/", f"{SITE}/{POLICY_SLUG}/", f"{SITE}/{PRIVACY_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)
     sm += "</urlset>\n"
