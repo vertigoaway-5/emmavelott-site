@@ -14,6 +14,7 @@
   // A single book is only ever offered the bundle it belongs to.
   var SETS = __SETS__;
   var ALL = __ALL__;   // the six-book set, offered beside every three-book bundle
+  var TWELVE = __TWELVE__;   // the twelve-book set, offered to anyone buying a six-book set
   var ALL0 = ALL;      // Whitlock books are offered only their own set, so ALL is switched off for them
   var BUNDLE, FULL, PRICE, SAVE, COVERS, BOOKS, COPY, NAME, COUNT;
   var KEY, PICKS, DAY = 864e5, passthrough = false;
@@ -206,6 +207,46 @@
     };
   }
 
+  // Someone buying a six-book set is offered both sets together: all twelve books.
+  function openTwelve(link) {
+    if (!document.getElementById('evu-css')) {
+      var st = document.createElement('style'); st.id = 'evu-css'; st.textContent = css; document.head.appendChild(st);
+    }
+    var extra = money(parseFloat(TWELVE.price) - parseFloat(TWELVE.six)).replace(/\.00$/, '');
+    var back = document.createElement('div');
+    back.className = 'evu-back';
+    back.setAttribute('role', 'dialog');
+    back.setAttribute('aria-modal', 'true');
+    back.setAttribute('aria-labelledby', 'evu-title');
+    back.innerHTML =
+      '<div class="evu">' +
+        '<button type="button" class="evu-x" aria-label="Close">&times;</button>' +
+        '<div class="evu-covers evu-six" aria-hidden="true">' +
+          TWELVE.covers.map(function (c) { return '<img src="/covers/' + c + '.jpg" alt="">'; }).join('') +
+        '</div>' +
+        '<p class="evu-k">Do you also want to add this?</p>' +
+        '<h3 id="evu-title">Add six more books for <em>just ' + extra + ' more.</em></h3>' +
+        '<p>Get both six-book sets together. Twelve clean Regency romances, the six you picked included.</p>' +
+        '<div class="evu-price"><s>$' + TWELVE.full + '</s>$' + TWELVE.price + '<span>SAVE ' + TWELVE.save + '%</span></div>' +
+        '<a class="evu-yes" href="' + bundleUrl(link.href, TWELVE.bundle, 'upsell-6to12') + '">Yes, I want all twelve</a>' +
+        '<button type="button" class="evu-no">No thanks, just these six</button>' +
+      '</div>';
+    document.body.appendChild(back);
+    requestAnimationFrame(function () { back.classList.add('on'); });
+    back.querySelector('.evu-yes').focus();
+    function close() { back.remove(); document.removeEventListener('keydown', esc); link.focus(); }
+    function esc(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', esc);
+    back.querySelector('.evu-x').onclick = close;
+    back.addEventListener('click', function (e) { if (e.target === back) close(); });
+    back.querySelector('.evu-no').onclick = function () {
+      close();
+      passthrough = true;
+      link.click();          // goes to the six-book checkout and fires the normal tracking
+      passthrough = false;
+    };
+  }
+
   // Runs on window, before the site's own click tracking on document,
   // so a checkout is only recorded once the reader has actually chosen.
   // Books the reader already said "just this book" to on this visit, so we don't ask twice.
@@ -216,11 +257,14 @@
     var a = e.target.closest && e.target.closest('a[href*="gumroad.com/l/"]');
     if (!a || a.closest('.evu')) return;
     var here = perm(a.href), set = null, i;
+    if (TWELVE && !passthrough && !e.defaultPrevented && TWELVE.sets.some(function (b) { return a.href.indexOf(b) === 0; })) {
+      e.preventDefault(); e.stopPropagation(); openTwelve(a); return;
+    }
     if (ALL0 && a.href.indexOf(ALL0.bundle) === 0) { for (i = 0; i < SETS.length; i++) { use(SETS[i]); forget(); } return; }
     for (i = 0; i < SETS.length; i++) {
       if (a.href.indexOf(SETS[i].bundle) === 0) {
         use(SETS[i]); forget();
-        if (ALL && !passthrough && !e.defaultPrevented && !upSeen()) { e.preventDefault(); e.stopPropagation(); openUpgrade(a, SETS[i]); }
+        if (ALL && !passthrough && !e.defaultPrevented) { e.preventDefault(); e.stopPropagation(); openUpgrade(a, SETS[i]); }
         return;
       }
     }
@@ -229,8 +273,6 @@
     use(set);
     if (passthrough || e.defaultPrevented) { if (here) remember(here); return; }
     var others = Object.keys(picks()).filter(function (k) { return k !== here; });
-    var show = others.length ? !wasOffered(here) : !seen();
-    if (!show) { if (here) remember(here); return; }
     e.preventDefault();
     e.stopPropagation();
     openOffer(a, others);

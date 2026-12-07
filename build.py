@@ -2284,7 +2284,11 @@ def main():
     if ALL_BUNDLE and HOLLY:
         all_set = {"bundle": ALL_BUNDLE, "full": f"{ALL_FULL:.2f}", "price": f"{ALL_PRICE:.2f}", "save": str(ALL_SAVE),
                    "covers": ALL_COVER_ORDER, "line": "Three Regency romances and three Christmas novellas"}
-    js = js.replace("__SETS__", json.dumps(sets, ensure_ascii=False)).replace("__ALL__", json.dumps(all_set, ensure_ascii=False))
+    twelve = None
+    if WHIT and ALL_BUNDLE and HOLLY:
+        twelve = {"bundle": TWELVE_BUNDLE, "full": f"{TWELVE_FULL:.2f}", "price": f"{TWELVE_PRICE:.2f}", "save": str(TWELVE_SAVE), "six": f"{ALL_PRICE:.2f}",
+                  "sets": [ALL_BUNDLE, WHIT_BUNDLE], "covers": [WHIT[0]["slug"], CORE[0]["slug"], WHIT[1]["slug"], HOLLY[0]["slug"], WHIT[2]["slug"], CORE[1]["slug"]]}
+    js = js.replace("__SETS__", json.dumps(sets, ensure_ascii=False)).replace("__ALL__", json.dumps(all_set, ensure_ascii=False)).replace("__TWELVE__", json.dumps(twelve, ensure_ascii=False))
     write(os.path.join(OUT, "bundle-upsell.js"), js)
     make_icons()
     if not os.environ.get("SKIP_COVERS"):
