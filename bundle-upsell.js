@@ -1,7 +1,7 @@
 /* Bundle offer at checkout.
    When a reader clicks a single book's Gumroad buy link, show a short offer first with two
    choices: all six books (the Complete Emma Velott Collection) or the matching three-book
-   bundle (the Emma Velott Collection, or the Hollybourne Christmas set for a Hollybourne
+   bundle (the Emma Velott Regency Collection, or the Hollybourne Christmas set for a Hollybourne
    novella). Shown once per browser session, and shown again when a
    reader who already picked a different book (it is sitting in their Gumroad cart) picks
    another, because by then the bundle costs about the same or less than the singles.
@@ -10,7 +10,7 @@
    A reader who clicks a three-book set instead is offered all six books (once per session).
    The __PLACEHOLDERS__ are filled in by build.py from books.json and the BUNDLE settings. */
 (function () {
-  // One entry per bundle: the Emma Velott Collection and the Hollybourne Christmas set.
+  // One entry per bundle: the Emma Velott Regency Collection and the Hollybourne Christmas set.
   // A single book is only ever offered the bundle it belongs to.
   var SETS = __SETS__;
   var ALL = __ALL__;   // the six-book set, offered beside every three-book bundle

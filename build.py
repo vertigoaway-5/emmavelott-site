@@ -36,7 +36,7 @@ REVIEWS = json.load(open("reviews.json", encoding="utf-8"))
 GUIDES = json.load(open("guides.json", encoding="utf-8")) if os.path.exists("guides.json") else []
 GUIDES_SLUG = "reading-guides"
 SLUGS = {b["slug"] for b in BOOKS}
-# The original catalogue (sold together as the Emma Velott Collection) and the
+# The original catalogue (sold together as the Emma Velott Regency Collection) and the
 # Hollybourne Christmas Novellas (sold together as their own bundle).
 CORE = [b for b in BOOKS if not b.get("series")]
 HOLLY = [b for b in BOOKS if b.get("series") == "hollybourne"]
@@ -130,7 +130,7 @@ BUNDLE_PRICE = 12.99
 # Order of the fanned covers in the bundle feature and checkout offer (middle one is the big one).
 BUNDLE_COVER_ORDER = ["the-rakish-viscounts-pretend-wife", "a-fiery-widow-for-the-cold-duke",
                       "a-jilted-bride-for-the-battle-scarred-duke"]
-# All six books in one set (the Emma Velott Collection plus the Hollybourne Christmas Novellas).
+# All six books in one set (the Emma Velott Regency Collection plus the Hollybourne Christmas Novellas).
 # Offered beside the three-book bundle in the checkout offer. Set ALL_BUNDLE to "" to switch it off.
 ALL_BUNDLE = "https://emmavelott.gumroad.com/l/complete-emma-velott-collection"
 ALL_NAME = "The Emma Velott Six-Book Collection"
@@ -172,7 +172,7 @@ fr.onload=go;setTimeout(go,6000);setTimeout(function(){{var b=f.querySelector('b
 # Which book each Gumroad link sells, keyed by its /l/ permalink.
 # Used to put the book's ID on the InitiateCheckout event.
 GUMROAD_PRODUCTS = {b["buy"].rstrip("/").rsplit("/l/", 1)[1]: {"id": b["slug"], "name": b["title"], "value": float(b["price"])} for b in BOOKS}
-GUMROAD_PRODUCTS[BUNDLE.rsplit("/l/", 1)[1]] = {"id": "emma-velott-collection", "name": "The Emma Velott Collection", "value": BUNDLE_PRICE}
+GUMROAD_PRODUCTS[BUNDLE.rsplit("/l/", 1)[1]] = {"id": "emma-velott-collection", "name": "The Emma Velott Regency Collection", "value": BUNDLE_PRICE}
 if HOLLY:
     GUMROAD_PRODUCTS[HOLLY_BUNDLE.rsplit("/l/", 1)[1]] = {"id": HOLLY_SLUG, "name": HOLLY_NAME, "value": HOLLY_PRICE}
 if ALL_BUNDLE and HOLLY:
@@ -312,9 +312,9 @@ def bundle_feature():
       <div class="evb-seal"><small>Save</small><strong>{BUNDLE_SAVE}%</strong></div>
     </div>
     <div>
-      <p class="evb-kicker">The Emma Velott Collection</p>
+      <p class="evb-kicker">The Emma Velott Regency Collection</p>
       <h2 id="bundle-title">Two brooding dukes, one rakish viscount, <em>and every happily-ever-after</em> in one bundle.</h2>
-      <p class="evb-lead">All three of Emma's Regency romances, delivered together, so you can binge from the first sigh to the last kiss.</p>
+      <p class="evb-lead">Emma's first three Regency romances, delivered together, so you can binge from the first sigh to the last kiss.</p>
       <ul class="evb-list">
 {items}
       </ul>
@@ -343,9 +343,6 @@ def all_feature():
       <p class="evb-kicker">{ALL_NAME}</p>
       <h2 id="bundle-title">Six clean Regency romances, <em>all in one set.</em></h2>
       <p class="evb-lead">Three Regency romances and three Christmas novellas, for less than the price of four.</p>
-      <ul class="evb-list">
-{items}
-      </ul>
       <div class="evb-buy"><span class="evb-price"><s>${ALL_FULL:.2f}</s>${ALL_PRICE:.2f}</span><a class="btn-gold" href="{ALL_BUNDLE}">Get all six books</a></div>
       <p class="evb-fine">Kindle-friendly EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly &#183; <a href="{ALL_SLUG}/">What's inside</a></p>
     </div>
@@ -374,12 +371,9 @@ def whit_feature(prefix=""):
       <div class="evb-seal"><small>Save</small><strong>{WHIT_SAVE}%</strong></div>
     </div>
     <div>
-      <p class="evb-kicker">New for Christmas &#183; {WHIT_NAME}</p>
-      <h2 id="whitlock-title">Three brothers, three officers, <em>six Christmas love stories.</em></h2>
-      <p class="evb-lead">A duke who has banned Christmas, a rake with a pretend betrothal, a captain home at last, and the three friends he brought back from the war. All six novellas for less than the price of four.</p>
-      <ul class="evb-list">
-{items}
-      </ul>
+      <p class="evb-kicker">New for Christmas</p>
+      <h2 id="whitlock-title">The Whitlock Brothers Series, <em>six Christmas Regency romances.</em></h2>
+      <p class="evb-lead">Three brothers, three officers and six clean Christmas love stories. Get the whole series for less than the price of four books.</p>
       <div class="evb-buy"><span class="evb-price"><s>${WHIT_FULL:.2f}</s>${WHIT_PRICE:.2f}</span><a class="btn-gold" href="{WHIT_BUNDLE}">Get all six Whitlock books</a></div>
       <p class="evb-fine">Kindle-friendly EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly &#183; <a href="{prefix}{WHIT_SLUG}/">What's inside</a></p>
     </div>
@@ -550,7 +544,7 @@ def build_sample(b):
     if b.get("series") == "hollybourne":
         also = f'Or get all three Hollybourne novellas together for ${HOLLY_PRICE:.2f} in <a href="{HOLLY_BUNDLE}">the Hollybourne Christmas set</a>.'
     else:
-        also = f'Or get all three books together for ${BUNDLE_PRICE:.2f} in <a href="{BUNDLE}">the Emma Velott Collection</a>.'
+        also = f'Or get all three books together for ${BUNDLE_PRICE:.2f} in <a href="{BUNDLE}">the Emma Velott Regency Collection</a>.'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1461,10 +1455,10 @@ def build_whit_page():
 def build_collection_page():
     core = [b["slug"] for b in CORE]
     return build_set_page(
-        BUNDLE_SLUG, "the-emma-velott-collection", "The Emma Velott Collection: all three clean Regency romances",
-        "The Emma Velott Collection | Three Clean Regency Romances",
-        "Two brooding dukes and one rakish viscount: all three of Emma Velott's clean Regency romances in one bundle, in EPUB and PDF.",
-        "The Emma Velott Collection", "Two brooding dukes, one rakish viscount. <em>One bundle.</em>",
+        BUNDLE_SLUG, "the-emma-velott-collection", "The Emma Velott Regency Collection: three clean Regency romances",
+        "The Emma Velott Regency Collection | Three Clean Regency Romances",
+        "Two brooding dukes and one rakish viscount: three of Emma Velott's clean Regency romances in one bundle, in EPUB and PDF.",
+        "The Emma Velott Regency Collection", "Two brooding dukes, one rakish viscount. <em>One bundle.</em>",
         "A scarred recluse, a cold duke with a fiery new housekeeper, and a rake snowed in with a governess who wants none of him. Every happily-ever-after, delivered together.",
         BUNDLE_COVER_ORDER,
         ["a-jilted-bride-for-the-battle-scarred-duke", "a-fiery-widow-for-the-cold-duke", "the-rakish-viscounts-pretend-wife"],
@@ -2205,7 +2199,7 @@ def main():
                 "books": {x["buy"].rstrip("/").rsplit("/l/", 1)[1]: {"slug": x["slug"], "title": x["title"], "price": float(x["price"])} for x in books},
                 "copy": {"title": title, "body": body, "titleAll": title_all, "three": three,
                          "bodyAll": "Take all six books, or just the three in this set. This book is included either way."}}
-    sets = [_set("", "The Emma Velott Collection", BUNDLE, BUNDLE_FULL, BUNDLE_PRICE, BUNDLE_SAVE, BUNDLE_COVER_ORDER, CORE,
+    sets = [_set("", "The Emma Velott Regency Collection", BUNDLE, BUNDLE_FULL, BUNDLE_PRICE, BUNDLE_SAVE, BUNDLE_COVER_ORDER, CORE,
                  "Why stop at one duke when you could have <em>all three love stories?</em>",
                  "Get all three Regency romances in one bundle, this book included.",
                  ALL_SLOGAN, "The three Regency romances")]
