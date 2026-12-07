@@ -14,11 +14,13 @@
   // A single book is only ever offered the bundle it belongs to.
   var SETS = __SETS__;
   var ALL = __ALL__;   // the six-book set, offered beside every three-book bundle
-  var BUNDLE, FULL, PRICE, SAVE, COVERS, BOOKS, COPY, NAME;
+  var ALL0 = ALL;      // Whitlock books are offered only their own set, so ALL is switched off for them
+  var BUNDLE, FULL, PRICE, SAVE, COVERS, BOOKS, COPY, NAME, COUNT;
   var KEY, PICKS, DAY = 864e5, passthrough = false;
   function use(set) {
     BUNDLE = set.bundle; FULL = set.full; PRICE = set.price; SAVE = set.save; COVERS = set.covers; BOOKS = set.books; COPY = set.copy; NAME = set.name;
     KEY = 'ev_bundle_offer_seen' + set.key; PICKS = 'ev_picked_books' + set.key;
+    COUNT = set.count || 'three'; ALL = set.solo ? null : ALL0;
   }
   use(SETS[0]);
 
@@ -104,10 +106,10 @@
       kicker = 'A better deal';
       if (singles >= bundle) {
         title = 'The bundle is <em>' + money(singles - bundle) + ' cheaper</em> than buying these separately.';
-        body = 'You already picked ' + names + '. Get all three together for ' + money(bundle) + ' instead.';
+        body = 'You already picked ' + names + '. Get all ' + COUNT + ' together for ' + money(bundle) + ' instead.';
       } else {
-        title = 'Add the third book for <em>just ' + money(bundle - singles) + ' more.</em>';
-        body = 'You already picked ' + names + '. For ' + money(bundle) + ' you get all three, this one included.';
+        title = (COUNT === 'three' ? 'Add the third book' : 'Get the whole set') + ' for <em>just ' + money(bundle - singles) + ' more.</em>';
+        body = 'You already picked ' + names + '. For ' + money(bundle) + ' you get all ' + COUNT + ', this one included.';
       }
       note = '<p class="evu-note">Switching? Remove the single books from your Gumroad cart so you only pay for the bundle.</p>';
     }
@@ -122,7 +124,7 @@
     back.innerHTML =
       '<div class="evu">' +
         '<button type="button" class="evu-x" aria-label="Close">&times;</button>' +
-        '<div class="evu-covers' + (ALL ? ' evu-six' : '') + '" aria-hidden="true">' +
+        '<div class="evu-covers' + (ALL || COVERS.length > 3 ? ' evu-six' : '') + '" aria-hidden="true">' +
           (ALL ? ALL.covers : COVERS).map(function (s) { return '<img src="/covers/' + s + '.jpg" alt="">'; }).join('') +
         '</div>' +
         '<p class="evu-k">' + kicker + '</p>' +
@@ -139,7 +141,7 @@
         '</div>'
         :
         '<div class="evu-price"><s>$' + FULL + '</s>$' + PRICE + '<span>SAVE ' + SAVE + '%</span></div>' +
-        '<a class="evu-yes" href="' + bundleUrl(link.href, BUNDLE, 'upsell-set3') + '">Yes, I want all three</a>') +
+        '<a class="evu-yes" href="' + bundleUrl(link.href, BUNDLE, 'upsell-set3') + '">Yes, I want all ' + COUNT + '</a>') +
         '<button type="button" class="evu-no">No thanks, just this book</button>' + note +
       '</div>';
     document.body.appendChild(back);
@@ -183,7 +185,7 @@
         '</div>' +
         '<p class="evu-k">Before you go</p>' +
         '<h3 id="evu-title">Get all six books for <em>just ' + extra + ' more.</em></h3>' +
-        '<p>Every Emma Velott romance in one set, the three in ' + set.name + ' included.</p>' +
+        '<p>Six Emma Velott romances in one set, the three in ' + set.name + ' included.</p>' +
         '<div class="evu-price"><s>$' + ALL.full + '</s>$' + ALL.price + '<span>SAVE ' + ALL.save + '%</span></div>' +
         '<a class="evu-yes" href="' + bundleUrl(link.href, ALL.bundle, 'upsell-3to6') + '">Yes, I want all six</a>' +
         '<button type="button" class="evu-no">No thanks, just these three</button>' +
@@ -214,7 +216,7 @@
     var a = e.target.closest && e.target.closest('a[href*="gumroad.com/l/"]');
     if (!a || a.closest('.evu')) return;
     var here = perm(a.href), set = null, i;
-    if (ALL && a.href.indexOf(ALL.bundle) === 0) { for (i = 0; i < SETS.length; i++) { use(SETS[i]); forget(); } return; }
+    if (ALL0 && a.href.indexOf(ALL0.bundle) === 0) { for (i = 0; i < SETS.length; i++) { use(SETS[i]); forget(); } return; }
     for (i = 0; i < SETS.length; i++) {
       if (a.href.indexOf(SETS[i].bundle) === 0) {
         use(SETS[i]); forget();

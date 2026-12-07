@@ -184,5 +184,191 @@
     "date": "2026-12-05",
     "length": "About 110 pages",
     "series": "hollybourne"
+  },
+  {
+    "slug": "the-duke-hates-christmas",
+    "title": "The Duke Hates Christmas",
+    "subtitle": "The Whitlock Brothers, Book One",
+    "kicker": "Grumpy duke, sunshine heroine",
+    "kind": "novella",
+    "price": "5.99",
+    "buy": "https://emmavelott.gumroad.com/l/the-duke-hates-christmas",
+    "sku": "EV-KMCNUB",
+    "tropes": [
+      "Grumpy duke",
+      "Sunshine heroine",
+      "Christmas wager",
+      "Snowed in"
+    ],
+    "meta": "A clean Regency Christmas novella. The Duke of Averley has banned Christmas for five years, until Miss Merry Quince arrives with a cartload of holly and a wager. By Emma Velott.",
+    "short": "The Duke of Averley has kept Christmas out of his house for five years. Miss Merry Quince arrives with a cartload of holly, a wager and no intention of losing.",
+    "hook": "He has kept Christmas out of his house for five years. She arrives with a cartload of holly.",
+    "blurb": [
+      "Merry Quince has forty yards of red ribbon, a bunch of mistletoe the size of a goose and a three-line summons from her godmother, the Dowager Duchess of Averley. Bring everything green that is not nailed down. Do not ask my son's leave, for he will not give it.",
+      "Gabriel Whitlock, Duke of Averley, has sent back the mince pies, paid the carol singers a guinea a head to go away and moved the kissing bough to the stables. There is a room at Averley that nobody enters, and he would like it to stay shut.",
+      "So they strike a wager. She has until Twelfth Night to make the duke keep Christmas, and he is entirely certain that she will lose.",
+      "Then the snow closes every lane in the parish, his brothers begin taking sides, and His Grace is seen to fall upon the ice and laugh. How long can a man go on hating Christmas when it keeps turning up with ribbon in its hair?",
+      "A clean, closed-door Regency Christmas novella with a grumpy duke, a heroine who refuses to be discouraged and a house that has been cold for far too long."
+    ],
+    "duke": true,
+    "published": "December 2026",
+    "date": "2026-12-08",
+    "length": "About 130 pages",
+    "series": "whitlock"
+  },
+  {
+    "slug": "the-rake-loves-christmas",
+    "title": "The Rake Loves Christmas",
+    "subtitle": "The Whitlock Brothers, Book Two",
+    "kicker": "Fake betrothal with the vicar’s daughter",
+    "kind": "novella",
+    "price": "5.99",
+    "buy": "https://emmavelott.gumroad.com/l/the-rake-loves-christmas",
+    "sku": "EV-HEJRGG",
+    "tropes": [
+      "Fake betrothal",
+      "Charming rake",
+      "Vicar's daughter",
+      "Opposites attract"
+    ],
+    "meta": "A clean Regency Christmas novella. A charming rake announces a betrothal to the vicar's daughter over breakfast, and she sets the terms. By Emma Velott.",
+    "short": "Lord Sebastian Whitlock announces his betrothal to the vicar’s daughter over the marmalade. Miss Honor Tansley agrees to play along until New Year’s Eve, on her own terms.",
+    "hook": "He announced their betrothal over the marmalade. She found out at the same moment as everybody else.",
+    "blurb": [
+      "Lord Sebastian Whitlock loves Christmas, makes everybody laugh and has never been taken seriously for a whole afternoon. When his formidable great-aunt arrives through four feet of snow to decide who inherits her Shropshire estate, he panics and tells the breakfast table that he is engaged to the vicar's daughter.",
+      "Miss Honor Tansley is six and twenty, buttoned to the chin and busy feeding forty village children their Christmas dinner. She keeps her opinions in two columns, and Lord Sebastian has always been in the wrong one.",
+      "She agrees to play along on her own terms. The betrothal ends at midnight on New Year's Eve, she will cry off, and nobody in the county will be in the least surprised.",
+      "Then come a sleigh race, three cold hours on the hill road and a secret that he has kept for six winters. By the time the bells ring, which of them will remember that it was pretend?",
+      "A clean, closed-door Regency Christmas novella with a fake betrothal, a charming rake and a vicar's daughter who has done the arithmetic."
+    ],
+    "duke": false,
+    "published": "December 2026",
+    "date": "2026-12-08",
+    "length": "About 125 pages",
+    "series": "whitlock"
+  },
+  {
+    "slug": "the-captain-comes-home-for-christmas",
+    "title": "The Captain Comes Home for Christmas",
+    "subtitle": "The Whitlock Brothers, Book Three",
+    "kicker": "Second chance with a returning captain",
+    "kind": "novella",
+    "price": "5.99",
+    "buy": "https://emmavelott.gumroad.com/l/the-captain-comes-home-for-christmas",
+    "sku": "EV-LTPTFL",
+    "tropes": [
+      "Second chance",
+      "Wounded soldier",
+      "Unsent letters",
+      "Child matchmaker"
+    ],
+    "meta": "A clean Regency Christmas novella. A captain rides home after five years with a child, a dog and a tin of letters he never posted. By Emma Velott.",
+    "short": "Captain Lord Nathaniel Whitlock rides home at midnight with a child, a dog and five years of letters he never posted. Rosalind Farrow is about to accept another man.",
+    "hook": "He left without a word. Five years later he rides home with a child, a dog and a tin of letters he never posted.",
+    "blurb": [
+      "Rosalind Farrow has told everybody for years that she has forgiven Captain Lord Nathaniel Whitlock. She runs the Dowager's household with a list in one hand, and at the Twelfth Night ball a perfectly faultless gentleman means to ask her a question. She means to say yes.",
+      "Then, at midnight on New Year's Eve, Nathaniel comes up the Averley drive, browner, thinner and lame in cold weather, with a small girl asleep in the front of his cloak and five years of explaining to do.",
+      "He has never had many words. He wrote to Rosalind all the same, letter after letter, and could not bring himself to send a single one.",
+      "Now a very small carrier has begun to deliver them, one at a time, and accepts payment in gingerbread. Can five years of letters say what he could not, before another man asks first?",
+      "A clean, closed-door Regency Christmas novella with a second chance, a wounded hero of few words and a six-year-old who finds everything out."
+    ],
+    "duke": false,
+    "published": "December 2026",
+    "date": "2026-12-08",
+    "length": "About 130 pages",
+    "series": "whitlock"
+  },
+  {
+    "slug": "the-major-stops-a-christmas-elopement",
+    "title": "The Major Stops a Christmas Elopement",
+    "subtitle": "The Whitlock Brothers, Book Four",
+    "kicker": "A runaway sister and a road north",
+    "kind": "novella",
+    "price": "5.99",
+    "buy": "https://emmavelott.gumroad.com/l/the-major-stops-a-christmas-elopement",
+    "sku": "EV-TFMAXH",
+    "tropes": [
+      "Road-trip romance",
+      "Forced proximity",
+      "Pretend marriage",
+      "Grumpy soldier"
+    ],
+    "meta": "A clean Regency Christmas novella. A perfectly behaved lady and a silent major chase an eloping couple north through the snow. By Emma Velott.",
+    "short": "Her sister has eloped with his brother. Lady Caroline Prideaux and Major Gideon Thrale give chase through the snow, as brother and sister at one inn and man and wife at the next.",
+    "hook": "Her sister has eloped. His brother is the bridegroom. Somebody has to go after them.",
+    "blurb": [
+      "Lady Caroline Prideaux has behaved perfectly for eight and twenty years. Then her younger sister slips away from a ducal dinner with a young ensign and takes the north road for the border.",
+      "Major Gideon Thrale is the ensign's elder brother, a spare, silent soldier who times the world by a battered silver watch. He intends to catch the runaways by himself.",
+      "Caroline has no intention of being left behind. So a major and a lady set out through the snow together, passing as brother and sister at one inn and as man and wife at the next.",
+      "There is a goose in the gig, snow on Shap Fell and a border that comes nearer every day. What becomes of two people sent to stop a wedding when they begin to want one of their own?",
+      "A clean, closed-door Regency Christmas novella with a chase to the border, a grumpy major and a perfectly behaved lady who has finally had enough."
+    ],
+    "duke": false,
+    "published": "December 2026",
+    "date": "2026-12-08",
+    "length": "About 135 pages",
+    "series": "whitlock"
+  },
+  {
+    "slug": "the-lieutenant-courts-his-wife-for-christmas",
+    "title": "The Lieutenant Courts His Wife for Christmas",
+    "subtitle": "The Whitlock Brothers, Book Five",
+    "kicker": "He must court his own wife",
+    "kind": "novella",
+    "price": "5.99",
+    "buy": "https://emmavelott.gumroad.com/l/the-lieutenant-courts-his-wife-for-christmas",
+    "sku": "EV-PCNOMUN",
+    "tropes": [
+      "Married strangers",
+      "Second chance",
+      "Hero in pursuit",
+      "Capable heroine"
+    ],
+    "meta": "A clean Regency Christmas novella. A charming lieutenant asks the handsomest woman at the ball for her name and learns that she is his wife. By Emma Velott.",
+    "short": "Kit Hallam asks the handsomest woman at the ball for her name. She has had his for eight years, and she has come for his signature on a deed of separation.",
+    "hook": "He asks the handsomest woman at the ball for her name. She has had his for eight years.",
+    "blurb": [
+      "Susannah Hallam was seventeen, plump and miserable when a kind young officer married her out of pity and sailed for Spain. She has run his estate, pressed his cider and paid his bills ever since. This Christmas she has come to ask him for one signature, on a deed of separation.",
+      "Lieutenant Kit Hallam can charm a ballroom in a minute. He dances four times with a lady in green, begs six people for her name and learns at last that he is married to her.",
+      "He will sign, since he gave his word. He asks only to walk the ground first. So the most agreeable man in England follows her home to Shropshire, where he carries hurdles at dawn, falls into a mill race and sets about courting his own wife.",
+      "She heard what he said on their wedding morning, and she has it by heart. Can a husband who has been charming all his life learn to be in earnest before the ink is dry?",
+      "A clean, closed-door Regency Christmas novella with married strangers, a hero who has to earn his welcome and a heroine who keeps the books."
+    ],
+    "duke": false,
+    "published": "December 2026",
+    "date": "2026-12-08",
+    "length": "About 135 pages",
+    "series": "whitlock"
+  },
+  {
+    "slug": "the-surgeon-proposes-by-christmas",
+    "title": "The Surgeon Proposes by Christmas",
+    "subtitle": "The Whitlock Brothers, Book Six",
+    "kicker": "A will, a deadline and the wrong suitor",
+    "kind": "novella",
+    "price": "5.99",
+    "buy": "https://emmavelott.gumroad.com/l/the-surgeon-proposes-by-christmas",
+    "sku": "EV-PTYCS",
+    "tropes": [
+      "Inheritance clause",
+      "Yearning hero",
+      "Mistaken identity",
+      "Seaside Christmas"
+    ],
+    "meta": "A clean Regency Christmas novella. She must marry by Christmas to keep her house, and the surgeon who inherits it if she fails is the only suitor who passes. By Emma Velott.",
+    "short": "Hetty Dare must marry by noon on Christmas Day or lose her house to a stranger. Dr. Hugh Calloway is the stranger, and the only suitor who has passed.",
+    "hook": "She is interviewing husbands. He is the man who gets her house if she fails. He is also the only one who has passed.",
+    "blurb": [
+      "Hetty Dare has kept Gull House for ten years, with nineteen keys at her waist and a pencil behind her ear. Then her great-aunt's will gives her until noon on Christmas Day to be a married woman, or the house goes to a stranger. So she rules a sheet of paper into columns and begins.",
+      "Dr. Hugh Calloway is the stranger. He is a tall, stooping army surgeon in steel spectacles who has spent three years looking for a house with good air for forty broken soldiers. He means to keep to his room and wish her well.",
+      "He walks in out of the rain, is taken for a suitor and answers every question correctly.",
+      "He will not court a woman whose home he stands to gain. She will not be married for a gallery with eleven windows. With the clock running, which of them will give the house away first?",
+      "A clean, closed-door Regency Christmas novella with an inheritance clause, a shy surgeon who yearns in silence and a heroine who is very good at lists."
+    ],
+    "duke": false,
+    "published": "December 2026",
+    "date": "2026-12-08",
+    "length": "About 125 pages",
+    "series": "whitlock"
   }
 ]
