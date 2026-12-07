@@ -392,6 +392,29 @@ def tropes_html(tropes):
     return "<span>&#183;</span>".join(esc(t) for t in tropes)
 
 
+# Sticky buy bar: a slim bar fixed to the bottom of the screen on book and set pages.
+# It appears only while no main buy button is on screen, so the price and the way to
+# pay are always one tap away, however far the reader has scrolled.
+STICKY_JS = """<script>
+(function(){var bar=document.getElementById('ev-sticky');if(!bar||!('IntersectionObserver' in window))return;
+var btns=[].slice.call(document.querySelectorAll('main a.btn-primary[href*="gumroad.com"]'));if(!btns.length)return;
+var seen=new Set();function upd(){var on=seen.size===0;bar.classList.toggle('on',on);document.body.classList.toggle('has-sticky',on);}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target);});upd();});
+btns.forEach(function(b){io.observe(b);});})();
+</script>"""
+
+
+def sticky_buy(name, price, href, cta, was=""):
+    was = f"<s>${was}</s>" if was else ""
+    return f"""<div class="ev-sticky" id="ev-sticky">
+  <div class="ev-sticky-in">
+    <span class="ev-sticky-txt"><strong>{name}</strong><span>{was}${price} &#183; EPUB &amp; PDF, emailed instantly</span></span>
+    <a class="btn btn-primary" href="{href}">{cta}</a>
+  </div>
+</div>
+{STICKY_JS}"""
+
+
 def buy_row(b, extra=""):
     kobo = ""
     if b.get("kobo"):
@@ -840,6 +863,7 @@ def build_book(b):
     </div>
   </section>
 </main>
+{sticky_buy(esc(b['title']), b['price'], b['buy'], 'Pre-order the ebook' if b.get('preorder') else 'Buy the ebook', b.get('list', ''))}
 {site_footer('../')}
 </body>
 </html>
@@ -1197,6 +1221,7 @@ def build_holly_page():
     </div>
   </section>
 </main>
+{sticky_buy(esc(HOLLY_NAME), f"{HOLLY_PRICE:.2f}", HOLLY_BUNDLE, cta, f"{HOLLY_FULL:.2f}")}
 {site_footer('../')}
 </body>
 </html>
@@ -1224,7 +1249,7 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
           <span class="all-price"><s>${full:.2f}</s>${price:.2f}<b>Save {save}%</b></span>
           <a class="btn btn-primary all-cta" href="{bundle}">{cta}</a>
         </div>
-        <p class="all-fine">EPUB &amp; PDF &#183; DRM free &#183; emailed to you straight away</p>"""
+        <p class="all-fine">Emailed to you straight away &#183; Reads on Kindle, Kobo, iPad and phone &#183; <a href="../{POLICY_SLUG}/">14-day refund</a></p>"""
     items = "\n".join(
         f"""        <a class="all-item" href="../{b['slug']}/">
           <img src="../covers/{b['slug']}.jpg" width="500" height="800" loading="lazy" alt="">
@@ -1250,11 +1275,11 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
 {head_assets('../')}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>
-.all-hero{{padding:34px 0 56px;text-align:center}}
+.all-hero{{padding:22px 0 56px;text-align:center}}
 .all-hero .kicker{{margin-bottom:12px}}
-.all-hero h1{{font-size:clamp(36px,6vw,62px);max-width:820px;margin:0 auto}}
+.all-hero h1{{font-size:clamp(30px,5.2vw,54px);max-width:820px;margin:0 auto 20px}}
 .all-hero h1 em{{font-style:italic;font-weight:500;color:var(--green)}}
-.all-lead{{max-width:640px;margin:16px auto 0;color:var(--ink-soft)}}
+.all-lead{{max-width:640px;margin:0 auto;color:var(--ink-soft)}}
 .all-covers{{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;max-width:980px;margin:30px auto 28px}}
 .all-covers img{{width:100%;height:auto;border-radius:2px 5px 5px 2px;box-shadow:0 14px 24px -12px rgba(0,0,0,.5)}}
 .all-covers img:nth-child(odd){{transform:translateY(-8px)}}
@@ -1272,7 +1297,7 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
 .all-item em{{display:block;font-size:15px;line-height:1.45;color:var(--ink-soft);margin:5px 0}}
 .all-item small{{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--claret)}}
 .all-smaller{{text-align:center;margin:30px auto 0;font-size:16px;color:var(--ink-soft)}}
-@media (max-width:640px){{.all-covers{{grid-template-columns:repeat(3,1fr);gap:10px;margin:22px auto 22px}}.all-hero{{padding-top:14px}}.all-lead{{display:none}}.all-cta{{width:100%}}}}
+@media (max-width:640px){{.all-covers{{grid-template-columns:repeat(3,1fr);gap:10px;margin:22px auto 22px}}.all-hero{{padding-top:10px}}.all-hero .kicker{{margin-bottom:6px}}.all-hero h1{{margin-bottom:14px}}.all-buy{{gap:12px}}.all-price{{font-size:32px}}.all-cta{{width:100%}}.all-fine{{font-size:13.5px;margin-top:10px}}}}
 </style>
 </head>
 <body>
@@ -1283,11 +1308,11 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
     <div class="wrap">
       <span class="kicker">{kicker}</span>
       <h1 id="all-title">{h1}</h1>
-      <p class="all-lead">{lead}</p>
+      {buy}
       <div class="all-covers">
 {covers}
       </div>
-      {buy}
+      <p class="all-lead">{lead}</p>
       {f'<p class="all-slogan">{slogan}</p>' if slogan else ""}
     </div>
   </section>
@@ -1325,6 +1350,7 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
     </div>
   </section>
 </main>
+{sticky_buy(esc(product_name.split(":")[0]), f"{price:.2f}", bundle, cta, f"{full:.2f}")}
 {site_footer('../')}
 </body>
 </html>
