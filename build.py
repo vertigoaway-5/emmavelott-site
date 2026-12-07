@@ -344,6 +344,7 @@ def all_feature():
       <h2 id="bundle-title">Six clean Regency romances, <em>all in one set.</em></h2>
       <p class="evb-lead">Three Regency romances and three Christmas novellas, for less than the price of four.</p>
       <div class="evb-buy"><span class="evb-price"><s>${ALL_FULL:.2f}</s>${ALL_PRICE:.2f}</span><a class="btn-gold" href="{ALL_BUNDLE}">Get all six books</a></div>
+      <p class="evb-both">Add The Whitlock Brothers Collection at checkout and take <b>10% off</b> the second set.</p>
       <p class="evb-fine">Kindle-friendly EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly &#183; <a href="{ALL_SLUG}/">What's inside</a></p>
     </div>
   </div></div>
@@ -375,6 +376,7 @@ def whit_feature(prefix=""):
       <h2 id="whitlock-title">The Whitlock Brothers Series, <em>six Christmas Regency romances.</em></h2>
       <p class="evb-lead">Three brothers, three officers and six clean Christmas love stories. Get the whole series for less than the price of four books.</p>
       <div class="evb-buy"><span class="evb-price"><s>${WHIT_FULL:.2f}</s>${WHIT_PRICE:.2f}</span><a class="btn-gold" href="{WHIT_BUNDLE}">Get all six Whitlock books</a></div>
+      <p class="evb-both">Add the six-book Emma Velott set at checkout and take <b>10% off</b> the second set.</p>
       <p class="evb-fine">Kindle-friendly EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly &#183; <a href="{prefix}{WHIT_SLUG}/">What's inside</a></p>
     </div>
   </div></div>
@@ -435,7 +437,7 @@ def tropes_html(tropes):
 # pay are always one tap away, however far the reader has scrolled.
 STICKY_JS = """<script>
 (function(){var bar=document.getElementById('ev-sticky');if(!bar||!('IntersectionObserver' in window))return;
-var btns=[].slice.call(document.querySelectorAll('main a.btn-primary[href*="gumroad.com"]'));if(!btns.length)return;
+var btns=[].slice.call(document.querySelectorAll('main a.btn-primary[href*="gumroad.com"],main a.btn-gold[href*="gumroad.com"]'));if(!btns.length)return;
 var seen=new Set();function upd(){var on=seen.size===0;bar.classList.toggle('on',on);document.body.classList.toggle('has-sticky',on);}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target);});upd();});
 btns.forEach(function(b){io.observe(b);});})();
@@ -619,6 +621,17 @@ def cover_row(books, prefix=""):
       </div>"""
 
 
+def buy_tiles(books, prefix=""):
+    """Home-page cover grid: each tile links to the book page and carries its own buy button."""
+    items = "\n".join(
+        f'        <div class="cover-tile"><a href="{prefix}{b["slug"]}/"><img src="{prefix}covers/{b["slug"]}.jpg" width="500" height="800" loading="lazy" alt="{cover_alt(b)}"><span>{esc(b["title"])}</span></a>'
+        f'<a class="tile-buy" href="{b["buy"]}">{"Pre-order" if b.get("preorder") else "Buy"} &#183; ${b["price"]}</a></div>'
+        for b in books)
+    return f"""      <div class="cover-row">
+{items}
+      </div>"""
+
+
 BOOKS_SLUG = "books"
 
 
@@ -720,10 +733,20 @@ def build_home():
     covers = "\n".join(
         f'        <a href="{b["slug"]}/"><img src="covers/{b["slug"]}.jpg" width="500" height="800" '
         f'{PRIORITY if i == 0 else ""}alt="{cover_alt(b)}"></a>'
-        for i, b in enumerate(CORE)
+        for i, b in enumerate(WHIT[:3] or CORE)
     )
-    cards = cover_row(WHIT + CORE + HOLLY) + """
+    cards = buy_tiles(WHIT + CORE + HOLLY) + """
       <p class="cover-row-cta"><a class="btn btn-primary" href="books/">See all the books</a></p>"""
+    hero_ctas = f"""        <div class="ctas">
+          <a class="btn btn-primary" href="{WHIT_BUNDLE}">Get the Christmas series, ${WHIT_PRICE:.2f}</a>
+          <a class="btn btn-green" href="#books">Shop all {len(BOOKS)} books</a>
+        </div>
+        <p class="note">Six new Christmas romances for less than the price of four. Single ebooks from $5.99.</p>
+        <ul class="hero-trust">
+          <li>Instant download by email</li>
+          <li>Reads on Kindle, Kobo, iPad and phone</li>
+          <li><a href="{POLICY_SLUG}/">14-day refund</a></li>
+        </ul>"""
     reviews = ""
     if REVIEWS:
         reviews = f"""  <section class="section" id="reviews" aria-labelledby="reviews-title">
@@ -762,6 +785,8 @@ def build_home():
         "<!-- HEADER -->": site_header(""),
         "<!-- FOOTER -->": site_footer(""),
         "<!-- HERO_COVERS -->": covers,
+        "<!-- HERO_CTAS -->": hero_ctas,
+        "<!-- STICKY -->": sticky_buy("All six Whitlock Brothers books", f"{WHIT_PRICE:.2f}", WHIT_BUNDLE, "Get the set", was=f"{WHIT_FULL:.2f}") if WHIT else "",
         "<!-- BOOK_CARDS -->": cards,
         "<!-- REVIEWS -->": reviews,
         "<!-- BUNDLE -->": whit_feature() + "\n" + all_feature(),
