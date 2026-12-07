@@ -311,7 +311,7 @@ def bundle_feature():
 {items}
       </ul>
       <div class="evb-buy"><span class="evb-price"><s>${BUNDLE_FULL:.2f}</s>${BUNDLE_PRICE:.2f}</span><a class="btn-gold" href="{BUNDLE}">Get all three books</a></div>
-      <p class="evb-fine">EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly &#183; <a href="{BUNDLE_SLUG}/">What's inside</a></p>
+      <p class="evb-fine">Kindle-friendly EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly &#183; <a href="{BUNDLE_SLUG}/">What's inside</a></p>
     </div>
   </div></div>
   </section>"""
@@ -339,7 +339,7 @@ def all_feature():
 {items}
       </ul>
       <div class="evb-buy"><span class="evb-price"><s>${ALL_FULL:.2f}</s>${ALL_PRICE:.2f}</span><a class="btn-gold" href="{ALL_BUNDLE}">Get all six books</a></div>
-      <p class="evb-fine">EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly &#183; <a href="{ALL_SLUG}/">What's inside</a></p>
+      <p class="evb-fine">Kindle-friendly EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly &#183; <a href="{ALL_SLUG}/">What's inside</a></p>
     </div>
   </div></div>
   </section>"""
@@ -408,7 +408,7 @@ def sticky_buy(name, price, href, cta, was=""):
     was = f"<s>${was}</s>" if was else ""
     return f"""<div class="ev-sticky" id="ev-sticky">
   <div class="ev-sticky-in">
-    <span class="ev-sticky-txt"><strong>{name}</strong><span>{was}${price} &#183; EPUB &amp; PDF, emailed instantly</span></span>
+    <span class="ev-sticky-txt"><strong>{name}</strong><span>{was}${price} &#183; Kindle-friendly EPUB &amp; PDF</span></span>
     <a class="btn btn-primary" href="{href}">{cta}</a>
   </div>
 </div>
@@ -420,7 +420,7 @@ def buy_row(b, extra=""):
     if b.get("kobo"):
         kobo = f'\n            <a class="store-link" href="{b["kobo"]}" target="_blank" rel="noopener">Also on Kobo</a>'
     label = "Pre-order the ebook" if b.get("preorder") else "Buy the ebook"
-    fmt = f"EPUB &amp; PDF &#183; {RELEASE_NOTE}" if b.get("preorder") else "EPUB &amp; PDF"
+    fmt = f"Kindle-friendly EPUB &amp; PDF &#183; {RELEASE_NOTE}" if b.get("preorder") else "Kindle-friendly EPUB &amp; PDF"
     # "list" is the regular price; while it is set the page shows it crossed out beside the launch price.
     was = f'<s class="was">${b["list"]}</s>' if b.get("list") else ""
     if b.get("list"):
@@ -463,8 +463,8 @@ def holly_feature(prefix="", h="h2", ident="hollybourne"):
         f'        <li><a href="{prefix}{b["slug"]}/">{esc(b["title"])}</a> <i>&#183; {esc(", ".join(t.lower() for t in b["tropes"][:2]))}</i></li>'
         for b in HOLLY)
     cta = "Pre-order all three" if HOLLY_PREORDER else "Get all three novellas"
-    fine = (f"EPUB &amp; PDF &#183; DRM free &#183; {RELEASE_NOTE}" if HOLLY_PREORDER
-            else "EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly")
+    fine = (f"Kindle-friendly EPUB &amp; PDF &#183; DRM free &#183; {RELEASE_NOTE}" if HOLLY_PREORDER
+            else "Kindle-friendly EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly")
     return f"""  <section class="evb evb-xmas" id="{ident}" aria-labelledby="{ident}-title">
   <div class="wrap"><div class="evb-card">
     <div class="evb-stack" aria-hidden="true">
@@ -833,7 +833,7 @@ def build_book(b):
           <li><strong>Published</strong>{esc(b.get('published', ''))}, ebook, published by Emma Velott</li>{series_fact}
           <li><strong>Heat level</strong>Clean and closed-door</li>
           <li><strong>Ending</strong>Happily ever after</li>
-          <li><strong>Formats</strong>EPUB and PDF, DRM free</li>
+          <li><strong>Formats</strong>EPUB and PDF, DRM free. Reads on Kindle with Send to Kindle</li>
         </ul>
         <div class="howmini">
           <h2>How buying works</h2>
