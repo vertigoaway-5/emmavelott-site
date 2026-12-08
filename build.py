@@ -1362,6 +1362,8 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
           <img src="../covers/{b['slug']}.jpg" width="500" height="800" loading="lazy" alt="">
           <span><strong>{esc(b['title'])}</strong><em>{esc(b['hook'].strip(chr(8220) + chr(8221)))}</em><small>{esc(" &#183; ".join(b['tropes'][:3])).replace("&amp;#183;", "&#183;")}</small></span>
         </a>""" for b in [by_slug[x] for x in item_slugs if x in by_slug])
+    n_items = len([x for x in item_slugs if x in by_slug])
+    n_books = {3: "three", 6: "six", 12: "twelve"}.get(n_items, str(n_items))
     pool = [r for r in REVIEWS if r["book"] in reviews_from]
     reviews = review_cards(pool[:6], show_book=True).replace(' about <a href="', ' about <a href="../')
     return f"""<!DOCTYPE html>
@@ -1382,21 +1384,27 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
 {head_assets('../')}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>
-.all-hero{{padding:22px 0 56px;text-align:center}}
-.all-hero .kicker{{margin-bottom:12px}}
-.all-hero h1{{font-size:clamp(30px,5.2vw,54px);max-width:820px;margin:0 auto 20px}}
-.all-hero h1 em{{font-style:italic;font-weight:500;color:var(--green)}}
-.all-lead{{max-width:640px;margin:0 auto;color:var(--ink-soft)}}
-.all-covers{{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;max-width:980px;margin:30px auto 28px}}
-.all-covers img{{width:100%;height:auto;border-radius:2px 5px 5px 2px;box-shadow:0 14px 24px -12px rgba(0,0,0,.5)}}
-.all-covers img:nth-child(odd){{transform:translateY(-8px)}}
+.all-hero{{padding:26px 0 60px}}
+.pp-grid{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:52px;align-items:start}}
+.pp-media{{position:sticky;top:20px;background:linear-gradient(160deg,#3c5c4f,#263d33);border-radius:12px;padding:30px}}
+.pp-covers{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}}
+.pp-covers img{{width:100%;height:auto;border-radius:2px 5px 5px 2px;box-shadow:0 14px 22px -10px rgba(0,0,0,.6)}}
+.pp-info .kicker{{display:block;margin-bottom:10px}}
+.pp-info h1{{font-size:clamp(28px,3.5vw,44px);margin:0 0 16px}}
+.pp-info h1 em{{font-style:italic;font-weight:500;color:var(--green)}}
+.pp-info .all-price{{margin:0 0 18px}}
+.all-lead{{color:var(--ink-soft);margin:0 0 22px}}
+.pp-points{{list-style:none;margin:22px 0 0;padding:0}}
+.pp-points li{{position:relative;padding:5px 0 5px 28px;font-size:16.5px}}
+.pp-points li::before{{content:"\\2713";position:absolute;left:2px;color:var(--claret);font-weight:700}}
+.pp-info .all-cta{{display:block;text-align:center}}
 .all-buy{{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center;justify-content:center}}
 .all-price{{font-family:var(--display);font-size:38px;line-height:1}}
 .all-price s{{font:400 18px var(--body);color:#9a9086;margin-right:8px}}
 .all-price b{{display:inline-block;margin-left:10px;font:700 12.5px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;background:var(--claret);color:#fbf0dc;padding:7px 10px;border-radius:20px;vertical-align:middle}}
 .all-cta{{font-size:18px;padding:17px 34px}}
 .all-fine{{font-size:14.5px;color:var(--ink-soft);margin:14px 0 0}}
-.all-slogan{{font-family:var(--display);font-style:italic;font-size:21px;color:var(--claret);margin:18px 0 0}}
+.all-slogan{{font-family:var(--display);font-style:italic;font-size:19px;color:var(--claret);margin:16px 0 0}}
 .all-list{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;max-width:1000px;margin:0 auto}}
 .all-item{{display:flex;gap:16px;align-items:center;background:var(--card);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--ink)}}
 .all-item img{{width:78px;height:auto;flex:none;border-radius:2px 4px 4px 2px}}
@@ -1404,7 +1412,8 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
 .all-item em{{display:block;font-size:15px;line-height:1.45;color:var(--ink-soft);margin:5px 0}}
 .all-item small{{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--claret)}}
 .all-smaller{{text-align:center;margin:30px auto 0;font-size:16px;color:var(--ink-soft)}}
-@media (max-width:640px){{.all-covers{{grid-template-columns:repeat(3,1fr);gap:10px;margin:22px auto 22px}}.all-hero{{padding-top:10px}}.all-hero .kicker{{margin-bottom:6px}}.all-hero h1{{margin-bottom:14px}}.all-buy{{gap:12px}}.all-price{{font-size:32px}}.all-cta{{width:100%}}.all-fine{{font-size:13.5px;margin-top:10px}}}}
+@media (max-width:820px){{.pp-grid{{grid-template-columns:1fr;gap:22px}}.pp-media{{position:static;padding:18px;max-width:440px;margin:0 auto;width:100%}}.pp-covers{{gap:9px}}.pp-covers.pp-n6{{grid-template-columns:repeat(6,1fr);gap:6px}}.all-hero{{padding:12px 0 44px}}}}
+@media (max-width:640px){{.all-buy{{gap:12px}}.all-price{{font-size:32px}}.all-fine{{font-size:13.5px;margin-top:10px}}.pp-points li{{font-size:16px}}}}
 </style>
 </head>
 <body>
@@ -1412,15 +1421,27 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
 {site_header('../')}
 <main id="main">
   <section class="all-hero" aria-labelledby="all-title">
-    <div class="wrap">
-      <span class="kicker">{kicker}</span>
-      <h1 id="all-title">{h1}</h1>
-      {buy}
-      <div class="all-covers">
+    <div class="wrap pp-grid">
+      <div class="pp-media">
+        <div class="pp-covers pp-n{len(order)}">
 {covers}
+        </div>
       </div>
-      <p class="all-lead">{lead}</p>
-      {f'<p class="all-slogan">{slogan}</p>' if slogan else ""}
+      <div class="pp-info">
+        <span class="kicker">{kicker}</span>
+        <h1 id="all-title">{h1}</h1>
+        <p class="all-price"><s>${full:.2f}</s>${price:.2f}<b>Save {save}%</b></p>
+        <p class="all-lead">{lead}</p>
+        <a class="btn btn-primary all-cta" href="{bundle}">{cta}</a>
+        <p class="all-fine">Emailed to you straight away &#183; Secure checkout &#183; <a href="../{POLICY_SLUG}/">14-day refund</a></p>
+        <ul class="pp-points">
+          <li>{n_books.capitalize()} complete ebooks, each with its own happily ever after</li>
+          <li>Clean and closed-door, with plenty of slow-burn longing</li>
+          <li>EPUB and PDF, DRM free, yours to keep</li>
+          <li>Reads on Kindle, Kobo, iPad and phone</li>
+        </ul>
+        {f'<p class="all-slogan">{slogan}</p>' if slogan else ""}
+      </div>
     </div>
   </section>
   <section class="section tinted" aria-labelledby="all-reviews-title">
@@ -1457,7 +1478,7 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
     </div>
   </section>
 </main>
-{sticky_buy(esc(product_name.split(":")[0]), f"{price:.2f}", bundle, cta, f"{full:.2f}")}
+{sticky_buy(esc(product_name.split(":")[0]), f"{price:.2f}", bundle, "Buy now", f"{full:.2f}")}
 {site_footer('../')}
 </body>
 </html>
