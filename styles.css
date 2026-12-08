@@ -296,12 +296,13 @@ footer small{display:block;color:#c3b9a6;font-size:14px}
 body.has-sticky{padding-bottom:76px}
 @media (max-width:640px){.ev-sticky-in{padding:8px 12px;gap:10px}.ev-sticky-txt strong{font-size:15px}.ev-sticky-txt span{font-size:12.5px}.ev-sticky .btn{padding:10px 16px;font-size:15px}}
 
-.tile-buy{display:block;margin-top:10px;padding:9px 8px;border-radius:6px;background:var(--claret);color:#fff;font:600 15px/1.2 var(--body);text-decoration:none}
-.tile-buy:hover{filter:brightness(1.1)}
+.tile-buy{display:block;margin-top:10px;padding:8px;border-radius:6px;border:1.5px solid var(--claret);color:var(--claret);font:600 14.5px/1.2 var(--body);text-decoration:none;transition:background .2s,color .2s}
+.tile-buy:hover{background:var(--claret);color:#fff}
 .evb-both{font:400 14.5px/1.45 var(--body);color:#e9dfc8;margin:14px 0 0}
 .evb-both b{color:#e3c58a}
-.hero-trust{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;color:var(--ink-soft)}
-.hero-trust li::before{content:"\2713";margin-right:6px;color:var(--claret)}
+.hero-trust{margin:12px 0 0;font-size:14.5px;color:var(--ink-soft)}
+.hero-quote{margin:18px 0 0;padding-left:14px;border-left:2px solid var(--gold-soft,#d8bd85);font:italic 400 16.5px/1.5 var(--display);color:var(--ink)}
+.hero-quote span{display:block;margin-top:4px;font:400 13.5px/1.4 var(--body);color:var(--ink-soft)}
 
 .evb-both a{color:#e9dfc8;text-decoration:underline;text-underline-offset:3px}
 .tw-strip{padding:26px 0 0}

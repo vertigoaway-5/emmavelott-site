@@ -354,7 +354,7 @@ def all_feature():
       <h2 id="bundle-title">Six clean Regency romances, <em>all in one set.</em></h2>
       <p class="evb-lead">Three Regency romances and three Christmas novellas, for less than the price of four.</p>
       <div class="evb-buy"><span class="evb-price"><s>${ALL_FULL:.2f}</s>${ALL_PRICE:.2f}</span><a class="btn-gold" href="{ALL_BUNDLE}">Get all six books</a></div>
-      <p class="evb-both">Want both sets? <a href="{TWELVE_BUNDLE}">Get all twelve books for <b>${TWELVE_PRICE:.2f}</b></a></p>
+      <p class="evb-both">Want both sets? <a href="{TWELVE_SLUG}/">See the twelve-book collection</a></p>
       <p class="evb-fine">Kindle-friendly EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly &#183; <a href="{ALL_SLUG}/">What's inside</a></p>
     </div>
   </div></div>
@@ -367,7 +367,7 @@ def twelve_strip(prefix=""):
   <div class="wrap"><a class="tw-card" href="{TWELVE_BUNDLE}">
     <span class="tw-txt"><b>Best value</b><strong>All twelve books, one set</strong><span><s>${TWELVE_FULL:.2f}</s> ${TWELVE_PRICE:.2f} &#183; save {TWELVE_SAVE}%</span></span>
     <span class="tw-btn">Get all twelve</span>
-  </a><p class="tw-more"><a href="{prefix}{TWELVE_SLUG}/">See what's inside</a></p></div>
+  </a><p class="tw-more"><a href="{TWELVE_SLUG}/">See what's inside</a></p></div>
   </section>"""
 
 
@@ -396,7 +396,7 @@ def whit_feature(prefix=""):
       <h2 id="whitlock-title">The Whitlock Brothers Series, <em>six Christmas Regency romances.</em></h2>
       <p class="evb-lead">Three brothers, three officers and six clean Christmas love stories. Get the whole series for less than the price of four books.</p>
       <div class="evb-buy"><span class="evb-price"><s>${WHIT_FULL:.2f}</s>${WHIT_PRICE:.2f}</span><a class="btn-gold" href="{WHIT_BUNDLE}">Get all six Whitlock books</a></div>
-      <p class="evb-both">Want both sets? <a href="{TWELVE_BUNDLE}">Get all twelve books for <b>${TWELVE_PRICE:.2f}</b></a></p>
+      <p class="evb-both">Want both sets? <a href="{prefix}{TWELVE_SLUG}/">See the twelve-book collection</a></p>
       <p class="evb-fine">Kindle-friendly EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly &#183; <a href="{prefix}{WHIT_SLUG}/">What's inside</a></p>
     </div>
   </div></div>
@@ -645,7 +645,7 @@ def buy_tiles(books, prefix=""):
     """Home-page cover grid: each tile links to the book page and carries its own buy button."""
     items = "\n".join(
         f'        <div class="cover-tile"><a href="{prefix}{b["slug"]}/"><img src="{prefix}covers/{b["slug"]}.jpg" width="500" height="800" loading="lazy" alt="{cover_alt(b)}"><span>{esc(b["title"])}</span></a>'
-        f'<a class="tile-buy" href="{b["buy"]}">{"Pre-order" if b.get("preorder") else "Buy"} &#183; ${b["price"]}</a></div>'
+        f'<a class="tile-buy" href="{b["buy"]}">{"Pre-order" if b.get("preorder") else "Buy the ebook"}</a></div>'
         for b in books)
     return f"""      <div class="cover-row">
 {items}
@@ -757,16 +757,14 @@ def build_home():
     )
     cards = buy_tiles(WHIT + CORE + HOLLY) + """
       <p class="cover-row-cta"><a class="btn btn-primary" href="books/">See all the books</a></p>"""
+    hq = next((r for r in REVIEWS if r["name"] == "@readwithamy84"), None)
+    hero_quote = (f'\n        <p class="hero-quote">&#8220;{esc(hq["quote"])}&#8221; <span>{esc(hq["name"])}, on {esc(next(x["title"] for x in BOOKS if x["slug"] == hq["book"]))}</span></p>' if hq else "")
     hero_ctas = f"""        <div class="ctas">
-          <a class="btn btn-primary" href="{WHIT_BUNDLE}">Get the Christmas series, ${WHIT_PRICE:.2f}</a>
-          <a class="btn btn-green" href="#books">Shop all {len(BOOKS)} books</a>
+          <a class="btn btn-primary" href="{WHIT_BUNDLE}">Get the Christmas series</a>
+          <a class="btn btn-green" href="#books">Browse all {len(BOOKS)} books</a>
         </div>
-        <p class="note">Six new Christmas romances for less than the price of four. Single ebooks from $5.99.</p>
-        <ul class="hero-trust">
-          <li>Instant download by email</li>
-          <li>Reads on Kindle, Kobo, iPad and phone</li>
-          <li><a href="{POLICY_SLUG}/">14-day refund</a></li>
-        </ul>"""
+        <p class="note">Six new Christmas ebooks for ${WHIT_PRICE:.2f}, or any single book for $5.99.</p>{hero_quote}
+        <p class="hero-trust">Instant download &#183; Reads on Kindle &#183; <a href="{POLICY_SLUG}/">14-day refund</a></p>"""
     reviews = ""
     if REVIEWS:
         reviews = f"""  <section class="section" id="reviews" aria-labelledby="reviews-title">
@@ -806,10 +804,10 @@ def build_home():
         "<!-- FOOTER -->": site_footer(""),
         "<!-- HERO_COVERS -->": covers,
         "<!-- HERO_CTAS -->": hero_ctas,
-        "<!-- STICKY -->": sticky_buy("All six Whitlock Brothers books", f"{WHIT_PRICE:.2f}", WHIT_BUNDLE, "Get the set", was=f"{WHIT_FULL:.2f}") if WHIT else "",
+        "<!-- STICKY -->": "",
         "<!-- BOOK_CARDS -->": cards,
         "<!-- REVIEWS -->": reviews,
-        "<!-- BUNDLE -->": twelve_strip() + "\n" + whit_feature() + "\n" + all_feature(),
+        "<!-- BUNDLE -->": whit_feature() + "\n" + all_feature(),
         "<!-- NEWSLETTER -->": signup_box("home", "", extra_class="band"),
     }.items():
         assert marker in s, marker

@@ -208,7 +208,9 @@
   }
 
   // Someone buying a six-book set is offered both sets together: all twelve books.
+  function twSeen() { try { return sessionStorage.getItem('ev_twelve_offer_seen') === '1'; } catch (e) { return false; } }
   function openTwelve(link) {
+    try { sessionStorage.setItem('ev_twelve_offer_seen', '1'); } catch (e) {}
     if (!document.getElementById('evu-css')) {
       var st = document.createElement('style'); st.id = 'evu-css'; st.textContent = css; document.head.appendChild(st);
     }
@@ -257,14 +259,14 @@
     var a = e.target.closest && e.target.closest('a[href*="gumroad.com/l/"]');
     if (!a || a.closest('.evu')) return;
     var here = perm(a.href), set = null, i;
-    if (TWELVE && !passthrough && !e.defaultPrevented && TWELVE.sets.some(function (b) { return a.href.indexOf(b) === 0; })) {
+    if (TWELVE && !passthrough && !e.defaultPrevented && !twSeen() && TWELVE.sets.some(function (b) { return a.href.indexOf(b) === 0; })) {
       e.preventDefault(); e.stopPropagation(); openTwelve(a); return;
     }
     if (ALL0 && a.href.indexOf(ALL0.bundle) === 0) { for (i = 0; i < SETS.length; i++) { use(SETS[i]); forget(); } return; }
     for (i = 0; i < SETS.length; i++) {
       if (a.href.indexOf(SETS[i].bundle) === 0) {
         use(SETS[i]); forget();
-        if (ALL && !passthrough && !e.defaultPrevented) { e.preventDefault(); e.stopPropagation(); openUpgrade(a, SETS[i]); }
+        if (ALL && !passthrough && !e.defaultPrevented && !upSeen()) { e.preventDefault(); e.stopPropagation(); openUpgrade(a, SETS[i]); }
         return;
       }
     }
@@ -273,6 +275,8 @@
     use(set);
     if (passthrough || e.defaultPrevented) { if (here) remember(here); return; }
     var others = Object.keys(picks()).filter(function (k) { return k !== here; });
+    var show = others.length ? !wasOffered(here) : !seen();
+    if (!show) { if (here) remember(here); return; }
     e.preventDefault();
     e.stopPropagation();
     openOffer(a, others);
