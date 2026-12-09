@@ -66,7 +66,11 @@ for r in REVIEWS:
 # Gumroad permalinks double as SKUs. Books keep theirs in books.json ("sku").
 BUNDLE_SLUG = "emma-velott-collection"
 SET_SKU = {BUNDLE_SLUG: "EV-NMTHWD", "hollybourne-christmas-novellas": "EV-JLCELU", "complete-emma-velott-collection": "EV-RDESRC", "whitlock-brothers-collection": "EV-ROOZPL"}
-AUTHOR = {"@type": "Person", "@id": SITE + "/#emma", "name": "Emma Velott", "url": SITE + "/"}
+FACEBOOK = "https://www.facebook.com/profile.php?id=61596411127455"
+PINTEREST = "https://www.pinterest.com/emmavelott/"
+GOODREADS = "https://www.goodreads.com/author/show/70828207.Emma_Velott"
+AUTHOR = {"@type": "Person", "@id": SITE + "/#emma", "name": "Emma Velott", "url": SITE + "/",
+          "sameAs": [GOODREADS, "https://www.instagram.com/emmavelott/", FACEBOOK, PINTEREST]}
 _NO_DAYS = {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}
 # Ebooks are emailed instantly, so delivery is free with no handling or transit time.
 DIGITAL_DELIVERY = {
@@ -92,6 +96,7 @@ def product_node(url, name, desc, images, sku, price, buy, preorder=False, **ext
         "author": AUTHOR,
         "bookFormat": "https://schema.org/EBook",
         "inLanguage": "en",
+        "genre": ["Regency romance", "Clean romance", "Historical romance"],
     }
     node.update(extra)
     node["offers"] = {
@@ -123,8 +128,6 @@ def page_title(b):
 # ---------- shared pieces ----------
 
 META_PIXEL_ID = "1181112837681717"
-FACEBOOK = "https://www.facebook.com/profile.php?id=61596411127455"
-PINTEREST = "https://www.pinterest.com/emmavelott/"
 BUNDLE = "https://emmavelott.gumroad.com/l/emma-velott-collection"
 BUNDLE_PRICE = 12.99
 # Order of the fanned covers in the bundle feature and checkout offer (middle one is the big one).
@@ -439,6 +442,7 @@ def site_footer(home):
       <li><a href="https://www.instagram.com/emmavelott/" target="_blank" rel="noopener">Instagram</a></li>
       <li><a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a></li>
       <li><a href="{PINTEREST}" target="_blank" rel="noopener">Pinterest</a></li>
+      <li><a href="{GOODREADS}" target="_blank" rel="noopener">Goodreads</a></li>
       <li><a href="https://emmavelott.gumroad.com/" target="_blank" rel="noopener">Shop</a></li>
       <li><a href="{home}{CONTACT_SLUG}/">Contact</a></li>
       <li><a href="{home}{POLICY_SLUG}/">Refunds</a></li>
@@ -786,7 +790,8 @@ def build_home():
             {"@type": "WebSite", "@id": SITE + "/#site", "name": "Emma Velott", "url": SITE + "/"},
             {"@type": "Person", "@id": SITE + "/#emma", "name": "Emma Velott", "url": SITE + "/",
              "jobTitle": "Author", "knowsAbout": ["Regency romance", "Clean romance", "Historical romance"],
-             "sameAs": ["https://www.instagram.com/emmavelott/", FACEBOOK, PINTEREST]},
+             "description": "Emma Velott writes clean Regency and Christmas historical romance with wounded hearts, witty banter and hard-won happily-ever-afters, sold direct as DRM-free ebooks.",
+             "sameAs": [GOODREADS, "https://www.instagram.com/emmavelott/", FACEBOOK, PINTEREST]},
             {"@type": "ItemList", "name": "Books by Emma Velott", "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/{b['slug']}/", "name": b["title"]}
                 for i, b in enumerate(BOOKS)]},
@@ -1245,7 +1250,7 @@ def build_holly_page():
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "BookSeries", "@id": url + "#series", "name": HOLLY_NAME, "url": url, "description": desc,
-             "author": {"@type": "Person", "@id": SITE + "/#emma", "name": "Emma Velott", "url": SITE + "/"},
+             "author": AUTHOR,
              "genre": ["Regency romance", "Christmas romance", "Clean romance"],
              "hasPart": [{"@type": "Book", "name": b["title"], "url": f"{SITE}/{b['slug']}/"} for b in HOLLY]},
             product_node(url, HOLLY_NAME + ": all three novellas", desc,
