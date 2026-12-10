@@ -3,7 +3,7 @@
     "slug": "clean-romance-books-like-bridgerton",
     "nav": "Books like Bridgerton",
     "icon": "fan",
-    "title": "Clean Romance Books Like Bridgerton, Without the Steam",
+    "title": "Clean Romance Books Like Bridgerton (2026 Reading List)",
     "h1": "Clean Romance Books Like Bridgerton",
     "kicker": "A reading guide, written with a raised eyebrow",
     "desc": "Loved Bridgerton's ballrooms, dukes and gossip but want a closed-door read? A witty guide to clean Regency romance like Bridgerton.",
@@ -11,6 +11,10 @@
     "gossip": "It has come to the attention of this column that a great many ladies of excellent taste have been seen pressing their noses to the window of the clean romance shop. One lady was overheard to declare that she adores a smouldering duke but cannot abide being made to blush on public transport. Another confessed she would happily read the slow burn of a glance across a ballroom for three hundred pages, provided the duke eventually does something about it. We are pleased to report that he does. Eventually. It is the eventually that is the fun.",
     "books_heading": "Where to begin, if you are the sort who likes a ballroom",
     "books": [
+      {
+        "slug": "the-duke-hates-christmas",
+        "why": "Three Whitlock brothers, a gossip sheet that prints everything, and a duke who has banned Christmas for five years until a goddaughter turns up with forty yards of red ribbon and a wager. If you came for the family and the scandal sheet, start here. Clean and closed door."
+      },
       {
         "slug": "a-jilted-bride-for-the-battle-scarred-duke",
         "why": "It opens with a public jilting in a ballroom full of three hundred witnesses, a glass of champagne, and a heroine who discovers that her first feeling is fury rather than heartbreak. Then she is packed off to a remote estate with a duke who has stopped letting anyone look at him. If you loved a slow, stubborn courtship between two people who are each convinced they are unlovable, begin here."
@@ -98,16 +102,63 @@
         "a": "Not at all. Each book is a standalone with its own couple and a complete happily-ever-after."
       }
     ],
-    "pin": "01-books-like-bridgerton"
+    "pin": "01-books-like-bridgerton",
+    "answer": "For a clean read like Bridgerton, start with The Duke Hates Christmas, the first Whitlock Brothers book, which has a family of brothers, a gossip sheet and a grumpy duke. Then try A Jilted Bride for the Battle-Scarred Duke for ballroom scandal, Sarah M. Eden's Friends and Foes, and Georgette Heyer's Frederica.",
+    "others": {
+      "heading": "Five more clean books for the Bridgerton reader",
+      "intro": "Each title links to Goodreads so you can see what other readers made of it.",
+      "groups": [
+        {
+          "h3": "Families, scandal and a great deal of talking",
+          "books": [
+            {
+              "title": "Friends and Foes",
+              "author": "Sarah M. Eden",
+              "heat": "Kisses only",
+              "take": "Philip Jonquil hunts French spies while posing as the silliest peacock in London, and the lady who finds him unbearable is about to learn otherwise. The Jonquil brothers are the nearest thing in clean romance to a Bridgerton family."
+            },
+            {
+              "title": "A Conspiratorial Courting",
+              "author": "Martha Keyes",
+              "heat": "Clean",
+              "take": "A confirmed bachelor and a reluctant heiress realise their friends are matchmaking and decide to fight back. Much Ado About Nothing with better bonnets."
+            },
+            {
+              "title": "Lakeshire Park",
+              "author": "Megan Walker",
+              "heat": "Kisses only",
+              "take": "A house party in 1820, a sister who must be married off, and an insufferable rival suitor with the same plan. All the drawing-room warfare, none of the blushes."
+            }
+          ]
+        },
+        {
+          "h3": "Where the whole thing started",
+          "books": [
+            {
+              "title": "Frederica",
+              "author": "Georgette Heyer",
+              "heat": "Clean",
+              "take": "A bored marquis agrees to launch a young lady's beautiful sister into society and finds himself managed, outwitted and in love. Heyer invented much of what Bridgerton borrows."
+            },
+            {
+              "title": "The Grand Sophy",
+              "author": "Georgette Heyer",
+              "heat": "Clean",
+              "take": "Sophy arrives at her cousins' house in Berkeley Square with a monkey, a parrot and a plan to fix everybody's life. Her cousin Charles objects to all of it."
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "marriage-of-convenience-regency-romance",
     "nav": "Marriage of convenience",
     "icon": "ring",
-    "title": "Clean Marriage of Convenience Regency Romance Books",
+    "title": "10 Clean Marriage of Convenience Regency Romance Books",
     "h1": "Marriage of Convenience Regency Romance",
     "kicker": "A reading guide for the sensibly wed",
-    "desc": "Clean marriage of convenience Regency romance, from arranged matches to fake marriages. Why readers love the trope, and where to start.",
+    "desc": "Ten clean marriage of convenience Regency romances, from Georgette Heyer to married-stranger Christmas novellas, with a heat level on each.",
     "lead": "Two people marry for every reason in the world except love. A debt. A scandal. An heir. A roof. A particularly persistent mother. They sign the register, shake hands like bankers, and agree to separate bedchambers and civil breakfasts. Then they have to actually live together, and the arrangement that looked so very sensible on paper begins, slowly and delightfully, to fall to pieces.",
     "gossip": "We hear that a certain duke has married his housekeeper, or very nearly, and that the household is divided on whether this was a matter of convenience or of temper. The footmen insist the new duchess frightens His Grace. The maids insist His Grace has never looked better. The cook, consulted privately, said only that the breakfast trays are coming back empty for the first time in years, and drew her own conclusions.",
     "books_heading": "Marriages made in haste, by Emma Velott",
@@ -123,6 +174,14 @@
       {
         "slug": "a-jilted-bride-for-the-battle-scarred-duke",
         "why": "Not a marriage of convenience at the start, but made of the same slow, reluctant closeness, as a jilted bride takes a position in a reclusive duke's household and declines to pretend he is furniture."
+      },
+      {
+        "slug": "the-lieutenant-courts-his-wife-for-christmas",
+        "why": "He married her out of pity at seventeen and sailed for Spain. Years later he dances four times with a lady in green and learns she is his wife, who has come to ask for a separation. Now the most agreeable man in England has to court her properly."
+      },
+      {
+        "slug": "the-rake-loves-christmas",
+        "why": "A rake who has never been taken seriously for a whole afternoon panics at breakfast and announces his engagement to the vicar's daughter. She agrees, on terms, with an end date of New Year's Eve. Fake betrothal, a sleigh race and a great deal of laughing at the wrong moment."
       }
     ],
     "quotes": [
@@ -182,16 +241,63 @@
         "a": "In a marriage of convenience the couple are truly wed. In a fake marriage they only pretend to be, which adds the delightful risk of discovery. The Rakish Viscount's Pretend Wife is a fake marriage story."
       }
     ],
-    "pin": "03-marriage-of-convenience"
+    "pin": "03-marriage-of-convenience",
+    "answer": "The best clean marriage of convenience Regency romances include Georgette Heyer's A Civil Contract and The Convenient Marriage, Carla Kelly's The Admiral's Penniless Bride and Sarah M. Eden's Seeking Persephone. Among Emma Velott's books, A Fiery Widow for the Cold Duke and The Lieutenant Courts His Wife for Christmas are both clean and closed door.",
+    "others": {
+      "heading": "Five more clean marriages of convenience",
+      "intro": "The classics first, then two I return to every winter. Each title links to Goodreads.",
+      "groups": [
+        {
+          "h3": "Georgette Heyer's marriages of convenience",
+          "books": [
+            {
+              "title": "A Civil Contract",
+              "author": "Georgette Heyer",
+              "heat": "Clean",
+              "take": "A ruined young lord marries a merchant's plain daughter for her fortune, and the love story happens slowly, inside the marriage. Heyer's most grown-up book."
+            },
+            {
+              "title": "The Convenient Marriage",
+              "author": "Georgette Heyer",
+              "heat": "Clean",
+              "take": "Seventeen-year-old Horatia offers herself to the Earl of Rule in place of her sister, stammer and all. He accepts, to everyone's astonishment."
+            }
+          ]
+        },
+        {
+          "h3": "Proposals made for practical reasons",
+          "books": [
+            {
+              "title": "The Admiral's Penniless Bride",
+              "author": "Carla Kelly",
+              "heat": "Closed door",
+              "take": "A penniless companion is offered marriage by an admiral who needs a wife and has no time for courtship. Kelly writes kindness better than almost anyone."
+            },
+            {
+              "title": "Seeking Persephone",
+              "author": "Sarah M. Eden",
+              "heat": "Kisses only",
+              "take": "An ill-tempered duke proposes the least romantic arrangement imaginable, and Persephone accepts it for her family's sake. Beauty and the Beast in Northumberland."
+            },
+            {
+              "title": "Snapdragons",
+              "author": "Sarah M. Eden",
+              "heat": "Kisses only",
+              "take": "A gentleman flees to Yorkshire to escape his own arranged bride, and she follows him, because she needs that marriage more than he knows."
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "scarred-hero-romance-books",
     "nav": "Scarred hero romance",
     "icon": "rose",
-    "title": "Scarred Hero Romance Books: Clean Wounded Duke Regency",
+    "title": "Scarred Hero Romance Books: Clean Wounded Dukes and Soldiers",
     "h1": "Scarred Hero Romance Books",
     "kicker": "A reading guide for the tender-hearted",
-    "desc": "Clean scarred hero Regency romance. Battle-scarred dukes, reclusive heroes and the heroines who refuse to look away. Where to start.",
+    "desc": "Clean scarred hero romance books. Battle-scarred dukes, wounded soldiers and the heroines who refuse to look away, with classics and new reads.",
     "lead": "He came home from the war with a face he no longer shows anyone, or a wound nobody can see. He has shut up the house, banished the mirrors, and given himself a list of rules that would make a monastery blush. Then a woman arrives who will not keep to the rooms she has been given, and who will not pretend she has not noticed him. Readers come back to the scarred hero again and again, and it is easy to see why.",
     "gossip": "Word reaches this column of a certain duke who has not received a caller in four years and is said to keep four rules, the last of which concerns mirrors. Word also reaches us of a young lady, lately and very publicly jilted, who has taken a position under his roof as companion to his sister. The village is agog. The sister is delighted. The duke himself has not yet been consulted, which we suspect is precisely how the young lady prefers it.",
     "books_heading": "Wounded heroes, by Emma Velott",
@@ -203,6 +309,14 @@
       {
         "slug": "a-fiery-widow-for-the-cold-duke",
         "why": "Here the wounds are the hidden sort. A duke who has emptied his own house, and a widow who sees, before anybody else, that his coldness is only armour."
+      },
+      {
+        "slug": "the-captain-comes-home-for-christmas",
+        "why": "A captain of few words comes home after five years with a small girl asleep in his cloak and a tin of letters he never posted. The woman he left is about to accept somebody else. Second chance romance at its most quietly devastating, clean and closed door."
+      },
+      {
+        "slug": "twelve-nights-to-trust-a-duke",
+        "why": "A bluestocking cataloguing a duke's library finds a forgery, and a scarred stranger who knows far more about it than he should. Snowed in for twelve nights, with a thief somewhere in the house. A clean Christmas novella, closed door."
       }
     ],
     "quotes": [
@@ -261,13 +375,37 @@
         "a": "Yes. Emma's scarred hero romances are closed-door, with a happily-ever-after."
       }
     ],
-    "pin": "04-scarred-duke"
+    "pin": "04-scarred-duke",
+    "answer": "Clean scarred hero romances to start with are A Jilted Bride for the Battle-Scarred Duke by Emma Velott, a Beauty and the Beast story about a reclusive duke, and Sarah M. Eden's Seeking Persephone. For a wounded soldier at Christmas, read The Captain Comes Home for Christmas. Jane Eyre remains the classic.",
+    "others": {
+      "heading": "Two more wounded heroes worth your evening",
+      "intro": "One modern clean romance and the classic every scarred hero owes something to.",
+      "groups": [
+        {
+          "h3": "Beauty, beasts and bad tempers",
+          "books": [
+            {
+              "title": "Seeking Persephone",
+              "author": "Sarah M. Eden",
+              "heat": "Kisses only",
+              "take": "A reclusive duke, a marriage of convenience and a heroine who refuses to be frightened of him. If A Jilted Bride is your sort of book, this is the obvious next one."
+            },
+            {
+              "title": "Jane Eyre",
+              "author": "Charlotte Brontë",
+              "heat": "Clean",
+              "take": "Rochester is brooding long before he is wounded, and Jane never once lets him win an argument. The ending is the reason so many of us write scarred heroes at all."
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "grumpy-duke-romance-books",
     "nav": "Grumpy duke romance",
     "icon": "teacup",
-    "title": "Grumpy Duke Romance Books: Clean Grumpy Sunshine Regency",
+    "title": "Clean Grumpy Duke Romance Books: Grumpy Sunshine Regency",
     "h1": "Grumpy Duke Romance Books",
     "kicker": "A reading guide, served with a scowl",
     "desc": "Clean grumpy duke romance, where a cold, scowling duke meets a heroine who refuses to be frightened of him. Witty grumpy sunshine reads.",
@@ -282,6 +420,14 @@
       {
         "slug": "a-jilted-bride-for-the-battle-scarred-duke",
         "why": "Ronan is less cross and more withdrawn, a duke who would very much like everyone to go away. For readers who prefer their grumpy hero wounded underneath."
+      },
+      {
+        "slug": "the-duke-hates-christmas",
+        "why": "Three Whitlock brothers, a gossip sheet that prints everything, and a duke who has banned Christmas for five years until a goddaughter turns up with forty yards of red ribbon and a wager. If you came for the family and the scandal sheet, start here. Clean and closed door."
+      },
+      {
+        "slug": "the-major-stops-a-christmas-elopement",
+        "why": "A silent major who times the world by a battered silver watch, and a lady who has behaved perfectly for twenty-eight years, chase an eloping couple north through the snow. Brother and sister at one inn, man and wife at the next."
       }
     ],
     "quotes": [
@@ -339,19 +485,49 @@
         "a": "Yes. They are closed-door Regency romances with a happily-ever-after."
       }
     ],
-    "pin": "05-grumpy-duke"
+    "pin": "05-grumpy-duke",
+    "answer": "For a clean grumpy duke romance, try A Fiery Widow for the Cold Duke, where a widow keeps house for a duke who scares off every servant, or The Duke Hates Christmas, where a duke who has banned Christmas meets a relentlessly cheerful heroine. Georgette Heyer's Sylvester and Sarah M. Eden's Seeking Persephone are classics of the type.",
+    "others": {
+      "heading": "Three more grumpy heroes by other authors",
+      "intro": "Each one scowls magnificently. Each title links to Goodreads.",
+      "groups": [
+        {
+          "h3": "Scowls, sharp tongues and soft centres",
+          "books": [
+            {
+              "title": "Sylvester",
+              "author": "Georgette Heyer",
+              "heat": "Clean",
+              "take": "A proud duke discovers that the young lady he meant to inspect as a bride has already written him into her novel as the villain. He is not amused, at first."
+            },
+            {
+              "title": "Seeking Persephone",
+              "author": "Sarah M. Eden",
+              "heat": "Kisses only",
+              "take": "The Duke of Kielder is ill-tempered, reclusive and proposes in the least romantic manner imaginable. Persephone takes him in hand anyway."
+            },
+            {
+              "title": "Lakeshire Park",
+              "author": "Megan Walker",
+              "heat": "Kisses only",
+              "take": "The hero is insufferable for a good third of the book, which is exactly what you came for, and the house party keeps throwing them together."
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "sweet-historical-romance-books",
     "nav": "Clean historical romance",
     "icon": "quill",
-    "title": "Clean Historical Romance Books: 20 Sweet Regency Reads",
+    "title": "Clean Historical Romance Books: 22 Sweet Regency Reads (2026)",
     "h1": "Clean Historical Romance Books",
-    "kicker": "20 sweet Regency reads, with strong opinions",
-    "desc": "Looking for clean historical romance books? 20 sweet Regency reads, from scarred dukes to Christmas in Yorkshire, sorted by trope and heat level.",
+    "kicker": "22 sweet Regency reads, with strong opinions",
+    "desc": "Looking for clean historical romance books? 22 sweet Regency reads, from scarred dukes to Christmas brothers, with a heat level on every one.",
     "lead": "Clean historical romance books are for readers who want every bit of the yearning, the candlelit ballrooms and the gentleman who quite forgets how to breathe when she walks in, while the bedroom door stays firmly, primly shut. Every book on this page stops at kisses or closes that door and leaves the rest to your imagination, which, let's be honest, is usually the naughtiest thing in the room anyway.",
     "lead_more": [
-      "My to-be-read pile has grown large enough to need its own footman, so think of this list as the survivors. There are six of my own clean Regency romances first, because I'm an author and shamelessness is an occupational hazard, then fourteen sweet historical romance novels by other writers that I'd happily press on a stranger in a lending library. Every one comes with a heat level and my honest opinion, cushion-throwing moments included."
+      "My to-be-read pile has grown large enough to need its own footman, so think of this list as the survivors. There are eight of my own clean Regency romances first, because I'm an author and shamelessness is an occupational hazard, then fourteen sweet historical romance novels by other writers that I'd happily press on a stranger in a lending library. Every one comes with a heat level and my honest opinion, cushion-throwing moments included."
     ],
     "jump": [
       [
@@ -398,6 +574,14 @@
       {
         "slug": "twelve-days-to-teach-a-marquess",
         "why": "A frightfully superior governess takes on a marquess in desperate need of a lesson. He gets several, and deserves most of them. A clean Christmas Regency novella, closed door."
+      },
+      {
+        "slug": "the-duke-hates-christmas",
+        "why": "Three Whitlock brothers, a gossip sheet that prints everything, and a duke who has banned Christmas for five years until a goddaughter turns up with forty yards of red ribbon and a wager. If you came for the family and the scandal sheet, start here. Clean and closed door."
+      },
+      {
+        "slug": "the-captain-comes-home-for-christmas",
+        "why": "A captain of few words comes home after five years with a small girl asleep in his cloak and a tin of letters he never posted. The woman he left is about to accept somebody else. Second chance romance at its most quietly devastating, clean and closed door."
       }
     ],
     "others": {
@@ -651,14 +835,15 @@
         "a": "Directly from this website as EPUB and PDF ebooks that work on any device, or on Kobo."
       }
     ],
-    "pin": "06-sweet-clean-closed-door"
+    "pin": "06-sweet-clean-closed-door",
+    "answer": "Good clean historical romance books include Georgette Heyer's Frederica, Sarah M. Eden's Seeking Persephone, Julie Klassen's The Silent Governess and Martha Keyes's A Conspiratorial Courting. From Emma Velott, start with A Jilted Bride for the Battle-Scarred Duke, or The Duke Hates Christmas for a Christmas read. Every book on this page is clean or closed door."
   },
   {
     "slug": "books-like-georgette-heyer",
     "nav": "Books like Georgette Heyer",
     "icon": "quill",
     "pin": "08-books-like-georgette-heyer",
-    "title": "Books Like Georgette Heyer: Clean, Witty Regency Romance",
+    "title": "Books Like Georgette Heyer: Clean, Witty Regency Romance (2026)",
     "h1": "Books Like Georgette Heyer",
     "kicker": "A reading guide for those who have read every Heyer twice",
     "desc": "Read every Georgette Heyer and want more? Clean, witty Regency romance with sparkling banter, managing heroines and dukes who meet their match.",
@@ -677,6 +862,10 @@
       {
         "slug": "a-jilted-bride-for-the-battle-scarred-duke",
         "why": "A heroine who meets public humiliation with a raised chin and a very sharp tongue, and a duke who has hidden himself away. A little more heartache than Heyer usually allows, with the same refusal to be made small."
+      },
+      {
+        "slug": "the-rake-loves-christmas",
+        "why": "Heyer gave us Cotillion, where a pretend engagement goes beautifully wrong. This is my answer to it, with a rake who announces his betrothal at breakfast and a vicar's daughter who keeps her opinions of him in two neat columns."
       }
     ],
     "quotes": [
@@ -734,14 +923,79 @@
         "q": "Which Emma Velott book is most like Georgette Heyer?",
         "a": "The Rakish Viscount's Pretend Wife has the quickest comic banter, and A Fiery Widow for the Cold Duke has the most Heyer-like managing heroine."
       }
-    ]
+    ],
+    "answer": "If you love Georgette Heyer, read the rest of her Regencies first, especially Frederica, The Grand Sophy, Venetia, Cotillion and Sylvester. After that, try Sarah M. Eden's Friends and Foes, Martha Keyes's A Conspiratorial Courting and Emma Velott's A Fiery Widow for the Cold Duke, all clean and full of banter.",
+    "others": {
+      "heading": "Eight books for when you have run out of Heyer",
+      "intro": "Five Heyers you may have saved for later, then three newer authors who share her taste for banter. Each title links to Goodreads.",
+      "groups": [
+        {
+          "h3": "The Heyers to read next",
+          "books": [
+            {
+              "title": "The Grand Sophy",
+              "author": "Georgette Heyer",
+              "heat": "Clean",
+              "take": "Sophy sets an entire household to rights while her cousin Charles fumes. The funniest of the lot, and the one I lend most often."
+            },
+            {
+              "title": "Venetia",
+              "author": "Georgette Heyer",
+              "heat": "Clean",
+              "take": "A sensible Yorkshire lady and the notorious rake next door strike up a friendship that both of them pretend is nothing more. Heyer's most tender book."
+            },
+            {
+              "title": "Cotillion",
+              "author": "Georgette Heyer",
+              "heat": "Clean",
+              "take": "Kitty needs a pretend engagement to escape her guardian's will and drags her amiable cousin Freddy into it. Freddy turns out to be the best hero she ever wrote."
+            },
+            {
+              "title": "Arabella",
+              "author": "Georgette Heyer",
+              "heat": "Clean",
+              "take": "A vicar's daughter in London is mistaken for an heiress and is too proud to correct anyone, least of all the very rich Mr. Beaumaris."
+            },
+            {
+              "title": "Sylvester",
+              "author": "Georgette Heyer",
+              "heat": "Clean",
+              "take": "A duke and the young lady who cast him as the villain of her novel, bickering across half of England."
+            }
+          ]
+        },
+        {
+          "h3": "Newer authors with the Heyer sparkle",
+          "books": [
+            {
+              "title": "Friends and Foes",
+              "author": "Sarah M. Eden",
+              "heat": "Kisses only",
+              "take": "A spy hiding behind a dandy's waistcoats, and a heroine who cannot stand him. The banter is the whole point."
+            },
+            {
+              "title": "A Conspiratorial Courting",
+              "author": "Martha Keyes",
+              "heat": "Clean",
+              "take": "Two people who refuse to marry anybody, outmanoeuvred by their meddling friends. Very Heyer in its comic timing."
+            },
+            {
+              "title": "Edenbrooke",
+              "author": "Julianne Donaldson",
+              "heat": "Kisses only",
+              "take": "A country-house romance with a heroine who keeps getting things wrong and a hero who enjoys watching her do it."
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "books-for-jane-austen-lovers",
     "nav": "Books for Jane Austen lovers",
     "icon": "rose",
     "pin": "09-books-for-jane-austen-lovers",
-    "title": "Books for Jane Austen Lovers: Clean Regency Romance",
+    "title": "Books for Jane Austen Lovers: Clean Regency Romance to Read Next",
     "h1": "Books for Jane Austen Lovers",
     "kicker": "A reading guide for those who have rewatched the lake scene",
     "desc": "Clean romance for Jane Austen lovers, with the wit of Pride and Prejudice and the longing of Persuasion. Regency books like Austen to start with.",
@@ -749,6 +1003,10 @@
     "gossip": "This column has learned of a book club in a quiet market town that has read Pride and Prejudice six years running and come to blows, very politely, over whether the 1995 or the 2005 Mr. Darcy is superior. A truce has been proposed. Its terms require each member to bring a new Regency romance to the next meeting, and the club secretary has asked us, rather desperately, for suggestions.",
     "books_heading": "Emma's books for Austen readers",
     "books": [
+      {
+        "slug": "the-captain-comes-home-for-christmas",
+        "why": "If Persuasion is the one you reread, this is the one I wrote for you. A captain comes home after five years with a tin of letters he never sent, and the woman he left is about to say yes to somebody else."
+      },
       {
         "slug": "a-jilted-bride-for-the-battle-scarred-duke",
         "why": "A heroine who meets humiliation with wit and a duke whose pride and pain keep him at a distance. Austen readers who love a slow change of heart, and a man who must learn to be seen, will find a great deal here."
@@ -817,14 +1075,50 @@
         "q": "Are Emma Velott's books clean like Austen?",
         "a": "Yes. Emma writes clean, closed-door Regency romance with a happily-ever-after."
       }
-    ]
+    ],
+    "answer": "Jane Austen lovers who have finished all six novels often enjoy Julianne Donaldson's Edenbrooke, Georgette Heyer's Regency romances and Martha Keyes's Redeeming Miss Marcotte. For a Persuasion-style second chance, try Emma Velott's The Captain Comes Home for Christmas, where a captain returns with five years of letters he never sent.",
+    "others": {
+      "heading": "Four more books for the Austen reader",
+      "intro": "One Austen you may have skipped, and three modern clean romances that share her eye for people. Each title links to Goodreads.",
+      "groups": [
+        {
+          "h3": "Austen, and books in her spirit",
+          "books": [
+            {
+              "title": "Northanger Abbey",
+              "author": "Jane Austen",
+              "heat": "Clean",
+              "take": "The comedy among the six, about a girl who reads too many Gothic novels and a clergyman who teases her for it. Henry Tilney deserves more devotees."
+            },
+            {
+              "title": "Persuasion",
+              "author": "Jane Austen",
+              "heat": "Clean",
+              "take": "Eight years, one broken engagement and the finest love letter in English. If you have somehow never read it, you are allowed to stop here and go."
+            },
+            {
+              "title": "Edenbrooke",
+              "author": "Julianne Donaldson",
+              "heat": "Kisses only",
+              "take": "A sweet country-house romance with Austen's warmth and a hero who is far better company than Mr. Darcy at a first meeting."
+            },
+            {
+              "title": "Redeeming Miss Marcotte",
+              "author": "Martha Keyes",
+              "heat": "Clean",
+              "take": "A jilting, a reversal of fortune and a second chance. Readers who love Persuasion tend to love this one."
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "clean-authors-like-julia-quinn",
     "nav": "Clean authors like Julia Quinn",
     "icon": "teacup",
     "pin": "10-clean-authors-like-julia-quinn",
-    "title": "Clean Authors Like Julia Quinn: Witty Regency Romance",
+    "title": "Clean Authors Like Julia Quinn: Witty, Closed-Door Regency",
     "h1": "Clean Authors Like Julia Quinn",
     "kicker": "A reading guide for lovers of large families and larger quarrels",
     "desc": "Love Julia Quinn's humour, families and banter but want a clean read? Witty, closed-door Regency romance authors like Julia Quinn.",
@@ -832,6 +1126,14 @@
     "gossip": "A gentleman of our acquaintance has confessed, under some duress, that he reads his wife's Regency romances when she is out, and that his favourite parts are the arguments. He was very particular that we should not print his name. We are only too happy to oblige, and to recommend to him, and to his wife, a few books with all of the arguments and none of the blushing.",
     "books_heading": "Emma's books for Julia Quinn fans",
     "books": [
+      {
+        "slug": "the-duke-hates-christmas",
+        "why": "Three Whitlock brothers, a gossip sheet that prints everything, and a duke who has banned Christmas for five years until a goddaughter turns up with forty yards of red ribbon and a wager. If you came for the family and the scandal sheet, start here. Clean and closed door."
+      },
+      {
+        "slug": "the-rake-loves-christmas",
+        "why": "A rake who has never been taken seriously for a whole afternoon panics at breakfast and announces his engagement to the vicar's daughter. She agrees, on terms, with an end date of New Year's Eve. Fake betrothal, a sleigh race and a great deal of laughing at the wrong moment."
+      },
       {
         "slug": "the-rakish-viscounts-pretend-wife",
         "why": "The funniest of Emma's books, all quick banter and inventive lying to an innkeeper. If you love a Quinn hero who talks too much and a heroine who talks back, this is the one."
@@ -900,6 +1202,53 @@
         "q": "Can I read a sample before buying Emma's books?",
         "a": "Yes. Every book on this site has its first chapter or prologue free to read."
       }
-    ]
+    ],
+    "answer": "Clean authors with Julia Quinn's humour and big families include Sarah M. Eden, whose Jonquil Brothers books follow a family of brothers, Martha Keyes and Georgette Heyer. Emma Velott's Whitlock Brothers series is six witty, closed-door Christmas romances about brothers and their friends, starting with The Duke Hates Christmas.",
+    "others": {
+      "heading": "Five more clean books for Julia Quinn fans",
+      "intro": "Families, banter and comic timing, minus the open door. Each title links to Goodreads.",
+      "groups": [
+        {
+          "h3": "Big families and bigger opinions",
+          "books": [
+            {
+              "title": "Friends and Foes",
+              "author": "Sarah M. Eden",
+              "heat": "Kisses only",
+              "take": "One of Sarah M. Eden's Jonquil Brothers books, which follow a family of brothers much as Quinn follows the Bridgertons. Start here for the spy in a peacock's waistcoat."
+            },
+            {
+              "title": "A Confirmed Rake",
+              "author": "Martha Keyes",
+              "heat": "Clean",
+              "take": "A gambler and flirt who cannot be relied upon for anything, and a sensible heroine who sees straight through him."
+            },
+            {
+              "title": "A Conspiratorial Courting",
+              "author": "Martha Keyes",
+              "heat": "Clean",
+              "take": "Meddling friends, a stubborn bachelor and an heiress who would rather eat her gloves than marry. Quinn readers love it."
+            }
+          ]
+        },
+        {
+          "h3": "Laugh-out-loud classics",
+          "books": [
+            {
+              "title": "The Grand Sophy",
+              "author": "Georgette Heyer",
+              "heat": "Clean",
+              "take": "If Eloise Bridgerton had a monkey and a revolver, she would be Sophy."
+            },
+            {
+              "title": "Lakeshire Park",
+              "author": "Megan Walker",
+              "heat": "Kisses only",
+              "take": "A house party, two scheming siblings and a hero who bickers his way into the heroine's affections."
+            }
+          ]
+        }
+      ]
+    }
   }
 ]
