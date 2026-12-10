@@ -1642,7 +1642,7 @@ def build_whit_page():
         WHIT_PRICE, WHIT_FULL, WHIT_SAVE, WHIT_BUNDLE, "Get all six books", "Six books for less than the price of four.",
         "Six linked Christmas novellas, each with its own couple. Clean, closed-door, and every one ends happily.",
         f'Looking for scarred dukes and a snowbound inn? <a href="../{ALL_SLUG}/">{ALL_NAME}</a> is ${ALL_PRICE:.2f}.',
-        set(slugs))
+        set(slugs), lean=True)
 
 
 def build_collection_page():
