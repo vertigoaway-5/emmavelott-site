@@ -136,7 +136,7 @@ BUNDLE_COVER_ORDER = ["the-rakish-viscounts-pretend-wife", "a-fiery-widow-for-th
 # All six books in one set (the Emma Velott Regency Collection plus the Hollybourne Christmas Novellas).
 # Offered beside the three-book bundle in the checkout offer. Set ALL_BUNDLE to "" to switch it off.
 ALL_BUNDLE = "https://emmavelott.gumroad.com/l/complete-emma-velott-collection"
-ALL_NAME = "The Emma Velott Six-Book Collection"
+ALL_NAME = "The Titled Gentlemen Collection"
 ALL_SLUG = "complete-emma-velott-collection"
 ALL_PRICE = 21.49
 ALL_FULL = round(sum(float(x["price"]) for x in CORE + HOLLY), 2)
@@ -883,7 +883,7 @@ def home_body():
         ("whitlock", "The Whitlock Brothers"), ("regency", "Regency romances"), ("holly", "Christmas novellas")))
     sets = "\n".join([
         _home_set(WHIT_SLUG, "The Whitlock Brothers", "Six Christmas romances", WHIT_BUNDLE),
-        _home_set(ALL_SLUG, "The Six-Book Collection", "Three Regency romances and three Christmas novellas", ALL_BUNDLE)])
+        _home_set(ALL_SLUG, "The Titled Gentlemen Collection", "Three Regency romances and three Christmas novellas", ALL_BUNDLE)])
     return f"""  <section class="hsec" id="browse" aria-labelledby="browse-title">
     <div class="hw">
       <h2 id="browse-title">Browse</h2>
@@ -1788,7 +1788,7 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
 def build_all_page():
     return build_set_page(
         ALL_SLUG, ALL_SLUG, ALL_NAME + ": six clean Regency romances",
-        "The Emma Velott Six-Book Collection | Six Clean Regency Romances",
+        "The Titled Gentlemen Collection | Six Clean Regency Romances",
         "Six clean Regency romances by Emma Velott in one set. Three dukes, an earl, a marquess and a rakish viscount, in EPUB and PDF.",
         "For lovers of Regency romance", "Six clean Regency romances. <em>One set.</em>",
         "Three dukes, an earl, a marquess and one rakish viscount, each undone by a lady who will not be managed. Six of Emma Velott's romances, delivered together.",
