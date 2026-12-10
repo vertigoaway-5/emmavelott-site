@@ -1794,7 +1794,7 @@ def build_all_page():
         "Three dukes, an earl, a marquess and one rakish viscount, each undone by a lady who will not be managed. Six of Emma Velott's romances, delivered together.",
         ALL_COVER_ORDER,
         ["a-jilted-bride-for-the-battle-scarred-duke", "a-fiery-widow-for-the-cold-duke", "the-rakish-viscounts-pretend-wife"] + [b["slug"] for b in HOLLY],
-        ALL_PRICE, ALL_FULL, ALL_SAVE, ALL_BUNDLE, "Get all six books", "Six books for less than the price of four.",
+        ALL_PRICE, ALL_FULL, ALL_SAVE, ALL_BUNDLE, "Buy", "Six books for less than the price of four.",
         "Three Regency romances and three Christmas novellas. Clean, closed-door, and every one ends happily.",
         f'Prefer a smaller set? The <a href="../{BUNDLE_SLUG}/">three Regency romances</a> or the <a href="../{HOLLY_SLUG}/">three Christmas novellas</a> are ${BUNDLE_PRICE:.2f} each.'
         + (f' Want Christmas at Averley too? See <a href="../{WHIT_SLUG}/">{WHIT_NAME}</a>, or get <a href="../{TWELVE_SLUG}/">all twelve books for ${TWELVE_PRICE:.2f}</a>.' if WHIT else ""),
@@ -1826,7 +1826,7 @@ def build_whit_page():
         "A duke who has banned Christmas, a rake with a pretend betrothal, a captain home at last, and the major, the lieutenant and the surgeon who served beside him. One meddling Dowager Duchess has a list.",
         [slugs[i] for i in (3, 1, 0, 2, 4, 5)] if len(slugs) == 6 else slugs,
         slugs,
-        WHIT_PRICE, WHIT_FULL, WHIT_SAVE, WHIT_BUNDLE, "Get all six books", "Six books for less than the price of four.",
+        WHIT_PRICE, WHIT_FULL, WHIT_SAVE, WHIT_BUNDLE, "Buy", "Six books for less than the price of four.",
         "Six linked Christmas novellas, each with its own couple. Clean, closed-door, and every one ends happily.",
         f'Looking for scarred dukes and a snowbound inn? <a href="../{ALL_SLUG}/">{ALL_NAME}</a> is ${ALL_PRICE:.2f}.',
         set(slugs), lean=True)
