@@ -1386,6 +1386,14 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
     n_books = {3: "three", 6: "six", 12: "twelve"}.get(n_items, str(n_items))
     pool = [r for r in REVIEWS if r["book"] in reviews_from]
     reviews = review_cards(pool[:3 if lean else 6], show_book=True).replace(' about <a href="', ' about <a href="../')
+    reviews_html = f"""  <section class="section tinted" aria-labelledby="all-reviews-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="all-reviews-title">What readers are saying</h2></div>
+      <div class="reviews">
+{reviews}
+      </div>
+    </div>
+  </section>""" if pool else ""
     item_books = [by_slug[x] for x in item_slugs if x in by_slug]
     media_html = f"""<div class="pp-covers pp-n{len(order)}">
 {covers}
@@ -1581,14 +1589,7 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
       </div>
     </div>
   </section>
-  <section class="section tinted" aria-labelledby="all-reviews-title">
-    <div class="wrap">
-      <div class="section-head"><h2 id="all-reviews-title">What readers are saying</h2></div>
-      <div class="reviews">
-{reviews}
-      </div>
-    </div>
-  </section>
+{reviews_html}
 {inside_html}
 </main>
 {GAL_JS if lean else ""}
