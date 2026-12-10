@@ -427,6 +427,19 @@ def site_header(home):
 </header>"""
 
 
+GAL_JS = """<script>(function(){var g=document.getElementById('gal');if(!g)return;var t=g.querySelector('.gal-track'),s=t.children,c=g.querySelector('.gal-cap'),d=g.querySelector('.gal-dots').children,i=0;function sync(){i=Math.round(t.scrollLeft/t.clientWidth);c.textContent=s[i].getAttribute('data-cap');for(var k=0;k<d.length;k++)d[k].className=k===i?'on':''}function go(n){t.scrollTo({left:((n+s.length)%s.length)*t.clientWidth})}var r;t.addEventListener('scroll',function(){clearTimeout(r);r=setTimeout(sync,60)},{passive:true});g.querySelector('.gal-prev').onclick=function(){go(i-1)};g.querySelector('.gal-next').onclick=function(){go(i+1)};t.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});sync()})();</script>"""
+
+
+def lean_header(home):
+    """Header for the set landing pages: the name only, no ribbons and no menu."""
+    return f"""<header class="masthead lean-mast">
+  <div class="wrap">
+    <a class="name" href="{home or './'}">Emma Velott</a>
+    <p class="tag">Clean Regency Romance</p>
+  </div>
+</header>"""
+
+
 def site_footer(home):
     return f"""<footer>
   <div class="wrap">
@@ -1345,7 +1358,7 @@ def build_holly_page():
 # ---------- The Complete Emma Velott Collection (all six books, ad landing page) ----------
 
 def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cover_slugs, item_slugs, price, full, save,
-                   bundle, cta, slogan, inside_lead, smaller, reviews_from):
+                   bundle, cta, slogan, inside_lead, smaller, reviews_from, lean=False):
     """Landing page for a Gumroad bundle (the six-book set or the three-book Collection)."""
     url = f"{SITE}/{slug}/"
     by_slug = {b["slug"]: b for b in BOOKS}
@@ -1372,7 +1385,90 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
     n_items = len([x for x in item_slugs if x in by_slug])
     n_books = {3: "three", 6: "six", 12: "twelve"}.get(n_items, str(n_items))
     pool = [r for r in REVIEWS if r["book"] in reviews_from]
-    reviews = review_cards(pool[:6], show_book=True).replace(' about <a href="', ' about <a href="../')
+    reviews = review_cards(pool[:3 if lean else 6], show_book=True).replace(' about <a href="', ' about <a href="../')
+    item_books = [by_slug[x] for x in item_slugs if x in by_slug]
+    media_html = f"""<div class="pp-covers pp-n{len(order)}">
+{covers}
+        </div>"""
+    if lean:
+        def _sent(b):
+            import re as _re
+            first = b["blurb"][0] if isinstance(b["blurb"], list) else str(b["blurb"])
+            parts = _re.findall(r"[^.!?]+[.!?]+[\u201d\"]?", first) or [first]
+            return " ".join(p.strip() for p in parts[:3])
+        slides = "\n".join(
+            f'            <div class="gal-slide" data-cap="{esc(b["title"])}"><img class="big" src="../covers/{b["slug"]}.jpg" width="500" height="800" loading="lazy" decoding="async" alt="{cover_alt(b)}"></div>'
+            for b in item_books)
+        media_html = f"""<div class="gal" id="gal">
+          <div class="gal-track" tabindex="0" aria-label="Book covers, swipe or use the arrows">
+            <div class="gal-slide" data-cap="All {n_books} books in the set"><div class="pp-covers pp-n{len(order)}">
+{covers}
+            </div></div>
+{slides}
+          </div>
+          <button class="gal-btn gal-prev" type="button" aria-label="Previous cover">&#8249;</button>
+          <button class="gal-btn gal-next" type="button" aria-label="Next cover">&#8250;</button>
+          <p class="gal-cap" aria-live="polite">All {n_books} books in the set</p>
+          <div class="gal-dots" aria-hidden="true">{"<i></i>" * (len(item_books) + 1)}</div>
+        </div>"""
+        cards = "\n".join(
+            f"""        <article class="cat-card">
+          <img src="../covers/{b['slug']}.jpg" width="500" height="800" loading="lazy" decoding="async" alt="{cover_alt(b)}">
+          <div>
+            <h3>{esc(b['title'])}</h3>
+            <p class="cat-hook">{esc(b['hook'].strip(chr(8220) + chr(8221)))}</p>
+            <p class="cat-tropes">{esc(" &#183; ".join(b['tropes'][:3])).replace("&amp;#183;", "&#183;")}</p>
+            <p class="b">{esc(_sent(b))}</p>
+          </div>
+        </article>""" for b in item_books)
+        inside_html = f"""  <section class="section cat-sec" aria-labelledby="all-inside-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="all-inside-title">The {n_books} books in this set</h2></div>
+      <div class="cat">
+{cards}
+      </div>
+    </div>
+  </section>
+  <section class="section tinted" aria-labelledby="all-how-title">
+    <div class="wrap narrow">
+      <div class="section-head"><h2 id="all-how-title">How buying works</h2></div>
+      <ol class="lean-steps">
+        <li>Press "{cta}" and pay by card or PayPal. No account needed.</li>
+        <li>Your books arrive by email straight away.</li>
+        <li>Read them on your Kindle, Kobo, iPad or phone.</li>
+      </ol>
+      <div style="text-align:center;margin-top:34px">
+        <a class="btn btn-primary all-cta" href="{bundle}">{cta}</a>
+        <p class="all-fine">${price:.2f} &#183; <a href="../{POLICY_SLUG}/">14-day refund</a></p>
+      </div>
+    </div>
+  </section>"""
+    else:
+        inside_html = f"""  <section class="section" aria-labelledby="all-inside-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="all-inside-title">What is in the set</h2>
+        <p>{inside_lead}</p>
+      </div>
+      <div class="all-list">
+{items}
+      </div>
+      <div style="text-align:center;margin-top:40px">
+        {buy}
+      </div>
+      <p class="all-smaller">{smaller}</p>
+    </div>
+  </section>
+  <section class="section tinted" aria-labelledby="all-how-title">
+    <div class="wrap narrow">
+      <div class="section-head"><h2 id="all-how-title">How buying works</h2></div>
+      <ol>
+        <li>Press "{cta}" and pay at Gumroad's secure checkout. No account needed.</li>
+        <li>Your download links arrive by email right away.</li>
+        <li>Read the EPUBs on Kindle (with Send to Kindle), Kobo, Apple Books or your phone.</li>
+      </ol>
+    </div>
+  </section>"""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1421,18 +1517,52 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
 .all-smaller{{text-align:center;margin:30px auto 0;font-size:16px;color:var(--ink-soft)}}
 @media (max-width:820px){{.pp-grid{{grid-template-columns:1fr;gap:22px}}.pp-media{{position:static;padding:18px;max-width:440px;margin:0 auto;width:100%}}.pp-covers{{gap:9px}}.pp-covers.pp-n6{{grid-template-columns:repeat(6,1fr);gap:6px}}.all-hero{{padding:12px 0 44px}}}}
 @media (max-width:640px){{.all-buy{{gap:12px}}.all-price{{font-size:32px}}.all-fine{{font-size:13.5px;margin-top:10px}}.pp-points li{{font-size:16px}}}}
+.lean-mast{{padding:18px 0 6px}}
+.lean-mast .name{{font-size:clamp(32px,5vw,44px);margin:0 0 4px}}
+.lean{{font-size:19px}}
+.lean .all-hero{{padding:18px 0 48px}}
+.lean .all-lead{{font-size:19px;color:var(--ink)}}
+.lean .all-cta{{font-size:20px;padding:19px 34px;min-height:60px}}
+.lean .all-fine{{font-size:16px}}
+.lean .pp-points li{{font-size:18px;padding:6px 0 6px 30px}}
+.lean .section{{padding:44px 0}}
+.lean .review blockquote,.lean .review p{{font-size:18px}}
+.gal{{position:relative}}
+.gal-track{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;outline-offset:4px}}
+.gal-track::-webkit-scrollbar{{display:none}}
+.gal-slide{{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center}}
+.gal-slide .pp-covers{{width:100%}}
+.gal-slide img.big{{height:auto;width:62%;max-width:330px;border-radius:3px 6px 6px 3px;box-shadow:0 14px 22px -10px rgba(0,0,0,.6)}}
+.gal-btn{{position:absolute;top:calc(50% - 46px);width:46px;height:46px;border-radius:50%;border:0;background:#fbf3e6;color:#2b2622;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}}
+.gal-prev{{left:-12px}}
+.gal-next{{right:-12px}}
+.gal-cap{{color:#f3ecdd;text-align:center;font-size:16px;margin:12px 0 0;min-height:1.5em}}
+.gal-dots{{display:flex;gap:7px;justify-content:center;margin-top:8px;flex-wrap:wrap}}
+.gal-dots i{{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35)}}
+.gal-dots i.on{{background:#e6c77a}}
+.cat-sec{{content-visibility:auto;contain-intrinsic-size:auto 2400px}}
+.cat{{max-width:780px;margin:0 auto;display:grid;gap:28px}}
+.cat-card{{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:start;background:var(--card);border-radius:10px;padding:24px}}
+.cat-card img{{width:100%;height:auto;border-radius:3px 6px 6px 3px;box-shadow:0 10px 18px -10px rgba(0,0,0,.5)}}
+.cat-card h3{{font-family:var(--display);font-size:25px;line-height:1.2;margin:0 0 8px}}
+.cat-hook{{font-family:var(--display);font-style:italic;font-size:19px;color:var(--green);margin:0 0 10px}}
+.cat-tropes{{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--claret);margin:0 0 12px}}
+.cat-card p.b{{margin:0;font-size:18px}}
+@media (max-width:820px){{.lean .pp-covers.pp-n6{{grid-template-columns:repeat(3,1fr);gap:8px;width:66%;margin:0 auto}}.gal-slide img.big{{width:44%}}.gal-prev{{left:-6px}}.gal-next{{right:-6px}}}}
+@media (max-width:640px){{.cat-card{{grid-template-columns:1fr;text-align:center;padding:22px 18px}}.cat-card img{{max-width:220px;margin:0 auto}}}}
+.lean-steps{{margin:0;padding-left:26px}}
+.lean-steps li{{padding:6px 0;font-size:19px}}
+@media (max-width:640px){{.lean{{font-size:18px}}.lean .all-lead{{font-size:18px}}.lean .pp-points li{{font-size:17px}}}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-{site_header('../')}
-<main id="main">
+{lean_header('../') if lean else site_header('../')}
+<main id="main"{' class="lean"' if lean else ''}>
   <section class="all-hero" aria-labelledby="all-title">
     <div class="wrap pp-grid">
       <div class="pp-media">
-        <div class="pp-covers pp-n{len(order)}">
-{covers}
-        </div>
+        {media_html}
       </div>
       <div class="pp-info">
         <span class="kicker">{kicker}</span>
@@ -1447,7 +1577,7 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
           <li>EPUB and PDF, DRM free, yours to keep</li>
           <li>Reads on Kindle, Kobo, iPad and phone</li>
         </ul>
-        {f'<p class="all-slogan">{slogan}</p>' if slogan else ""}
+        {f'<p class="all-slogan">{slogan}</p>' if slogan and not lean else ""}
       </div>
     </div>
   </section>
@@ -1459,32 +1589,9 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
       </div>
     </div>
   </section>
-  <section class="section" aria-labelledby="all-inside-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="all-inside-title">What is in the set</h2>
-        <p>{inside_lead}</p>
-      </div>
-      <div class="all-list">
-{items}
-      </div>
-      <div style="text-align:center;margin-top:40px">
-        {buy}
-      </div>
-      <p class="all-smaller">{smaller}</p>
-    </div>
-  </section>
-  <section class="section tinted" aria-labelledby="all-how-title">
-    <div class="wrap narrow">
-      <div class="section-head"><h2 id="all-how-title">How buying works</h2></div>
-      <ol>
-        <li>Press "{cta}" and pay at Gumroad's secure checkout. No account needed.</li>
-        <li>Your download links arrive by email right away.</li>
-        <li>Read the EPUBs on Kindle (with Send to Kindle), Kobo, Apple Books or your phone.</li>
-      </ol>
-    </div>
-  </section>
+{inside_html}
 </main>
+{GAL_JS if lean else ""}
 {sticky_buy(esc(product_name.split(":")[0]), f"{price:.2f}", bundle, "Buy now", f"{full:.2f}")}
 {site_footer('../')}
 </body>
@@ -1504,7 +1611,7 @@ def build_all_page():
         "Three Regency romances and three Christmas novellas. Clean, closed-door, and every one ends happily.",
         f'Prefer a smaller set? The <a href="../{BUNDLE_SLUG}/">three Regency romances</a> or the <a href="../{HOLLY_SLUG}/">three Christmas novellas</a> are ${BUNDLE_PRICE:.2f} each.'
         + (f' Want Christmas at Averley too? See <a href="../{WHIT_SLUG}/">{WHIT_NAME}</a>, or get <a href="../{TWELVE_SLUG}/">all twelve books for ${TWELVE_PRICE:.2f}</a>.' if WHIT else ""),
-        {b["slug"] for b in CORE + HOLLY})
+        {b["slug"] for b in CORE + HOLLY}, lean=True)
 
 
 def build_twelve_page():
@@ -1519,7 +1626,7 @@ def build_twelve_page():
         TWELVE_PRICE, TWELVE_FULL, TWELVE_SAVE, TWELVE_BUNDLE, "Get all twelve books", "Twelve books for less than the price of seven.",
         "The six Whitlock Brothers Christmas romances, three Regency romances and three Hollybourne Christmas novellas. Clean, closed-door, and every one ends happily.",
         f'Prefer a smaller set? <a href="../{WHIT_SLUG}/">{WHIT_NAME}</a> and <a href="../{ALL_SLUG}/">{ALL_NAME}</a> are ${ALL_PRICE:.2f} each.',
-        {b["slug"] for b in TWELVE})
+        {b["slug"] for b in TWELVE}, lean=True)
 
 
 def build_whit_page():
