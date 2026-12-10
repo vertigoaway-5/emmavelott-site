@@ -420,8 +420,8 @@ def site_header(home):
       <li><a href="{home}{WHIT_SLUG}/"><span class="nl-long">The </span>Whitlocks</a></li>
       <li><a href="{home}{HOLLY_SLUG}/">Christmas<span class="nl-long"> Novellas</span></a></li>
       <li><a href="{home}#how">How It Works</a></li>
-      <li><a href="{home}#indie"><span class="nl-long">A Note from Emma</span><span class="nl-short">About</span></a></li>
-      <li><a href="{home}#follow">Follow</a></li>
+      <li><a href="{home}about/"><span class="nl-long">A Note from Emma</span><span class="nl-short">About</span></a></li>
+      <li><a href="{home}about/#follow">Follow</a></li>
     </ul>
   </nav>
 </header>"""
@@ -452,6 +452,7 @@ def site_footer(home):
       <li><a href="{home}clean-christmas-regency-romance/">Christmas Romances</a></li>
       <li><a href="{home}reading-guides/">Reading Guides</a></li>
       <li><a href="{home}#how">How It Works</a></li>
+      <li><a href="{home}about/">About Emma</a></li>
       <li><a href="https://www.instagram.com/emmavelott/" target="_blank" rel="noopener">Instagram</a></li>
       <li><a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a></li>
       <li><a href="{PINTEREST}" target="_blank" rel="noopener">Pinterest</a></li>
@@ -767,6 +768,178 @@ def build_books_page():
 
 # ---------- home page ----------
 
+HOME_CSS = """<style>
+.hm .hw{max-width:980px;margin:0 auto;padding:0 20px}
+.hb{display:flex;gap:12px;flex-wrap:wrap}
+.hb .btn{flex:1 1 150px;min-height:56px;font-size:18px;font-weight:700;padding:12px 14px;border-radius:8px;white-space:nowrap}
+.hb-o{background:#fffdf8;border:2px solid var(--green);color:var(--green)}
+.hb-o:hover{background:var(--green);color:#fffdf8}
+.hsec{padding:36px 0 8px}
+.hsec h2{font-family:var(--display);font-size:30px;text-align:center;margin:0 0 6px}
+.hsec .sub{text-align:center;margin:0 0 22px;color:var(--ink-soft);font-size:17px}
+.hsets{display:grid;gap:16px}
+.hs{display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:center;background:var(--card);border-radius:10px;padding:16px}
+.hs img{width:100%;height:auto;border-radius:6px}
+.hs h3,.hk h3{font-family:var(--display);font-size:22px;line-height:1.2;margin:0 0 4px}
+.hs p{margin:0 0 14px;font-size:17px;color:var(--ink-soft)}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:30px 20px}
+.hk{background:var(--card);border-radius:10px;padding:14px}
+.hk img{width:100%;height:auto;border-radius:3px 6px 6px 3px;display:block}
+.hk h3{font-size:18px;margin:12px 0;min-height:2.4em;text-align:center}
+.hk h3 a{color:inherit;text-decoration:none}
+.hk .hb{flex-direction:column;gap:10px}
+.hk .hb .btn{flex:none;width:100%}
+.hq{text-align:center;font-family:var(--display);font-style:italic;font-size:21px;max-width:30em;margin:0 auto;padding:30px 20px 0}
+.hq span{display:block;font:400 15px var(--body);color:var(--ink-soft);margin-top:8px}
+.hhow{max-width:30em;margin:18px auto 30px;font-size:18px;padding-left:24px}
+.hhow li{padding:4px 0}
+.hfeat{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:26px 0 10px}
+.hfeat img{width:100%;height:auto;border-radius:10px}
+.hfeat h1{font-family:var(--display);font-size:clamp(28px,4.4vw,42px);line-height:1.15;margin:0 0 10px}
+.hfeat h1 .kicker{margin-bottom:8px}
+.hfeat p{font-size:19px;margin:0 0 18px}
+.hfeat .hero-trust{font-size:15px;color:var(--ink-soft);margin:14px 0 0}
+.hmood{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hmood a{min-height:58px;font-size:17px;font-weight:700;border-radius:8px;padding:8px;text-align:center}
+.hm .nl-band{margin-top:40px}
+.hm .faq{max-width:40em;margin:0 auto 40px}
+@media(max-width:640px){.hfeat{grid-template-columns:1fr;text-align:center;gap:16px;padding-top:14px}.hfeat img{max-width:280px;margin:0 auto}.hs{grid-template-columns:1fr;text-align:center}.hs img{max-width:200px;margin:0 auto}.hmood{grid-template-columns:1fr}.hgrid{grid-template-columns:1fr 1fr;gap:16px 12px}.hk{padding:10px}.hk h3{font-size:16px}.hb .btn{font-size:17px;flex-basis:120px}.hk .hb .btn{min-height:50px}}
+</style>"""
+
+
+def home_header():
+    """Home page header: the name and four plain links, no offer ribbons."""
+    return f"""<header class="masthead">
+  <div class="wrap">
+    <p class="tag">Clean Regency Romance</p>
+    <a class="name" href="./">Emma Velott</a>
+  </div>
+  <nav class="mainnav" aria-label="Main">
+    <ul>
+      <li><a href="#books">Browse</a></li>
+      <li><a href="#sets">Sets</a></li>
+      <li><a href="#newsletter">Free book</a></li>
+      <li><a href="about/">About</a></li>
+    </ul>
+  </nav>
+</header>"""
+
+
+def _home_btns(buy, details, label="Buy", preorder=False):
+    return (f'<div class="hb"><a class="btn btn-primary" href="{buy}">{"Pre-order" if preorder else label}</a>'
+            f'<a class="btn hb-o" href="{details}">See details</a></div>')
+
+
+def _home_book(b):
+    return f"""        <article class="hk">
+          <a href="{b['slug']}/"><img src="covers/{b['slug']}.jpg" width="500" height="800" loading="lazy" decoding="async" alt="{cover_alt(b)}"></a>
+          <h3><a href="{b['slug']}/">{esc(b['title'])}</a></h3>
+          {_home_btns(b['buy'], b['slug'] + '/', preorder=b.get('preorder'))}
+        </article>"""
+
+
+def _home_shelf(ident, title, sub, books):
+    if not books:
+        return ""
+    cards = "\n".join(_home_book(b) for b in books)
+    return f"""  <section class="hsec" id="{ident}" aria-labelledby="{ident}-title">
+    <div class="hw">
+      <h2 id="{ident}-title">{title}</h2>
+      <p class="sub">{sub}</p>
+      <div class="hgrid">
+{cards}
+      </div>
+    </div>
+  </section>"""
+
+
+def _home_set(slug, name, desc, bundle):
+    return f"""        <article class="hs">
+          <img src="thumbs/{slug}.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="{esc(name)}">
+          <div>
+            <h3>{esc(name)}</h3>
+            <p>{desc}</p>
+            {_home_btns(bundle, slug + '/', 'Buy the set')}
+          </div>
+        </article>"""
+
+
+def home_feature():
+    return f"""  <section class="hw hfeat" id="top" aria-labelledby="home-title">
+    <img src="thumbs/{TWELVE_SLUG}.jpg" width="1000" height="1000" {PRIORITY}alt="The twelve books in {TWELVE_NAME}">
+    <div>
+      <h1 id="home-title"><span class="kicker">Clean Regency romance by Emma Velott</span>Twelve clean Regency romances in one set.</h1>
+      <p>Dukes, rakes and officers, with a happy ending every time. ${TWELVE_PRICE:.2f} for all twelve.</p>
+      {_home_btns(TWELVE_BUNDLE, TWELVE_SLUG + '/', 'Buy the set')}
+      <p class="hero-trust">Instant download &#183; Reads on Kindle &#183; <a href="{POLICY_SLUG}/">14-day refund</a></p>
+    </div>
+  </section>"""
+
+
+def home_body():
+    hq = next((r for r in REVIEWS if r["name"] == "@readwithamy84"), None)
+    quote = (f'  <p class="hq">&#8220;{esc(hq["quote"])}&#8221;<span>{esc(hq["name"])}, on Instagram</span></p>' if hq else "")
+    moods = "".join(f'<a class="btn hb-o" href="#{i}">{t}</a>' for i, t in (
+        ("whitlock", "The Whitlock Brothers"), ("regency", "Regency romances"), ("holly", "Christmas novellas")))
+    sets = "\n".join([
+        _home_set(WHIT_SLUG, "The Whitlock Brothers", "Six Christmas romances", WHIT_BUNDLE),
+        _home_set(ALL_SLUG, "The Six-Book Collection", "Three Regency romances and three Christmas novellas", ALL_BUNDLE)])
+    return f"""  <section class="hsec" id="browse" aria-labelledby="browse-title">
+    <div class="hw">
+      <h2 id="browse-title">Browse</h2>
+      <p class="sub">Pick a shelf, or scroll down to see everything.</p>
+      <div class="hmood">{moods}</div>
+    </div>
+  </section>
+  <section class="hsec" id="sets" aria-labelledby="sets-title">
+    <div class="hw">
+      <h2 id="sets-title">Six-book sets</h2>
+      <p class="sub">${ALL_PRICE:.2f} each. One download, six books.</p>
+      <div class="hsets">
+{sets}
+      </div>
+    </div>
+  </section>
+{quote}
+  <div id="books"></div>
+{_home_shelf("whitlock", "The Whitlock Brothers", "Six Christmas romances. Every ebook is $5.99.", WHIT)}
+{_home_shelf("regency", "Regency romances", "Scarred dukes, a fiery widow and a snowbound inn.", CORE)}
+{_home_shelf("holly", "Hollybourne Christmas novellas", "Three novellas from one Yorkshire village.", HOLLY)}"""
+
+
+ABOUT_SLUG = "about"
+
+
+def build_about_page():
+    body = open("about.html", encoding="utf-8").read()
+    desc = "About Emma Velott, an independent author of clean Regency romance, and why her ebooks are sold direct to readers."
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Emma Velott | Clean Regency Romance Author</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{SITE}/{ABOUT_SLUG}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Emma Velott">
+<meta property="og:title" content="About Emma Velott">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{SITE}/{ABOUT_SLUG}/">
+{head_assets('../')}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{site_header('../')}
+<main id="main">
+{body}
+</main>
+{site_footer('../')}
+</body>
+</html>
+"""
+
+
 def build_home():
     s = open("index.html", encoding="utf-8").read()
     covers = "\n".join(
@@ -818,16 +991,13 @@ def build_home():
         ],
     }
     for marker, value in {
-        "<!-- HEAD_ASSETS -->": head_assets(""),
+        "<!-- HEAD_ASSETS -->": head_assets("") + "\n" + HOME_CSS,
         "<!-- HOME_SCHEMA -->": f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>',
-        "<!-- HEADER -->": site_header(""),
+        "<!-- HEADER -->": home_header(),
         "<!-- FOOTER -->": site_footer(""),
-        "<!-- HERO_COVERS -->": covers,
-        "<!-- HERO_CTAS -->": hero_ctas,
+        "<!-- HOME_FEATURE -->": home_feature(),
+        "<!-- HOME_BODY -->": home_body(),
         "<!-- STICKY -->": "",
-        "<!-- BOOK_CARDS -->": cards,
-        "<!-- REVIEWS -->": reviews,
-        "<!-- BUNDLE -->": whit_feature() + "\n" + all_feature(),
         "<!-- NEWSLETTER -->": signup_box("home", "", extra_class="band"),
     }.items():
         assert marker in s, marker
@@ -2415,6 +2585,7 @@ def main():
     write(os.path.join(OUT, POLICY_SLUG, "index.html"), build_policy_page())
     write(os.path.join(OUT, PRIVACY_SLUG, "index.html"), build_privacy_page())
     write(os.path.join(OUT, CONTACT_SLUG, "index.html"), build_contact_page())
+    write(os.path.join(OUT, ABOUT_SLUG, "index.html"), build_about_page())
     write(os.path.join(OUT, "merchant-feed.tsv"), build_merchant_feed())
     for g in GUIDES:
         write(os.path.join(OUT, g["slug"], "index.html"), build_guide(g))
@@ -2465,7 +2636,7 @@ def main():
     make_icons()
     if not os.environ.get("SKIP_COVERS"):
         make_thumbs()
-    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + [f"{SITE}/{TWELVE_SLUG}/"] + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + ([f"{SITE}/{WHIT_SLUG}/"] if WHIT else []) + [f"{SITE}/{BUNDLE_SLUG}/", f"{SITE}/{CONTACT_SLUG}/", f"{SITE}/{POLICY_SLUG}/", f"{SITE}/{PRIVACY_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
+    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + [f"{SITE}/{TWELVE_SLUG}/"] + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + ([f"{SITE}/{WHIT_SLUG}/"] if WHIT else []) + [f"{SITE}/{BUNDLE_SLUG}/", f"{SITE}/{ABOUT_SLUG}/", f"{SITE}/{CONTACT_SLUG}/", f"{SITE}/{POLICY_SLUG}/", f"{SITE}/{PRIVACY_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)
     sm += "</urlset>\n"
