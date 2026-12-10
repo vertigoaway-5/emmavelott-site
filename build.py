@@ -427,7 +427,7 @@ def site_header(home):
 </header>"""
 
 
-GAL_JS = """<script>(function(){var g=document.getElementById('gal');if(!g)return;var t=g.querySelector('.gal-track'),s=t.children,c=g.querySelector('.gal-cap'),d=g.querySelector('.gal-dots').children,i=0;function sync(){i=Math.round(t.scrollLeft/t.clientWidth);c.textContent=s[i].getAttribute('data-cap');for(var k=0;k<d.length;k++)d[k].className=k===i?'on':''}function go(n){t.scrollTo({left:((n+s.length)%s.length)*t.clientWidth})}var r;t.addEventListener('scroll',function(){clearTimeout(r);r=setTimeout(sync,60)},{passive:true});g.querySelector('.gal-prev').onclick=function(){go(i-1)};g.querySelector('.gal-next').onclick=function(){go(i+1)};t.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});sync()})();</script>"""
+GAL_JS = """<script>(function(){var g=document.getElementById('gal');if(!g)return;var t=g.querySelector('.gal-track'),s=t.children,c=g.querySelector('.gal-cap'),d=g.querySelector('.gal-dots').children,i=0;function sync(){i=Math.round(t.scrollLeft/t.clientWidth);c.textContent=s[i].getAttribute('data-cap');for(var k=0;k<d.length;k++)d[k].className=k===i?'on':'';var pb=document.getElementById('pp-blurb');if(pb){if(!pb._o)pb._o=pb.innerHTML;var tp=document.querySelectorAll('.pb-tpl');if(pb._i!==i){pb._i=i;pb.innerHTML=i>0&&tp[i-1]?tp[i-1].innerHTML:pb._o;var pt=document.getElementById('pp-points');if(pt)pt.style.display=i>0?'none':''}}}function go(n){t.scrollTo({left:((n+s.length)%s.length)*t.clientWidth})}var r;t.addEventListener('scroll',function(){clearTimeout(r);r=setTimeout(sync,60)},{passive:true});g.querySelector('.gal-prev').onclick=function(){go(i-1)};g.querySelector('.gal-next').onclick=function(){go(i+1)};t.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});sync()})();</script>"""
 
 
 def lean_header(home):
@@ -1568,6 +1568,7 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
     media_html = f"""<div class="pp-covers pp-n{len(order)}">
 {covers}
         </div>"""
+    blurb_tpls = ""
     if lean:
         def _sent(b):
             import re as _re
@@ -1577,6 +1578,13 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
         slides = "\n".join(
             f'            <div class="gal-slide" data-cap="{esc(b["title"])}"><img class="big" src="../covers/{b["slug"]}.jpg" width="500" height="800" loading="lazy" decoding="async" alt="{cover_alt(b)}"></div>'
             for b in item_books)
+        def _blurb_html(b):
+            paras = b["blurb"] if isinstance(b["blurb"], list) else [str(b["blurb"])]
+            body = "".join(f"<p>{esc(x)}</p>" for x in paras)
+            return (f'<h2 class="pb-title">{esc(b["title"])}</h2>'
+                    f'<p class="pb-hook">{esc(b["hook"].strip(chr(8220) + chr(8221)))}</p>{body}'
+                    f'<a class="pb-more" href="../{b["slug"]}/">See this book&#8217;s details</a>')
+        blurb_tpls = "\n".join(f'        <template class="pb-tpl">{_blurb_html(b)}</template>' for b in item_books)
         media_html = f"""<div class="gal" id="gal">
           <div class="gal-track" tabindex="0" aria-label="Book covers, swipe or use the arrows">
             <div class="gal-slide" data-cap="All {n_books} books in the set"><div class="pp-covers pp-n{len(order)}">
@@ -1728,6 +1736,12 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
 .cat-card p.b{{margin:0;font-size:18px}}
 @media (max-width:820px){{.lean .pp-covers.pp-n6{{grid-template-columns:repeat(3,1fr);gap:8px;width:66%;margin:0 auto}}.gal-slide img.big{{width:44%}}.gal-prev{{left:-6px}}.gal-next{{right:-6px}}}}
 @media (max-width:640px){{.cat-card{{grid-template-columns:1fr;text-align:center;padding:22px 18px}}.cat-card img{{max-width:220px;margin:0 auto}}}}
+.pp-blurb{{margin:24px 0 0}}
+.pp-blurb .all-lead{{margin:0}}
+.pp-blurb p{{margin:0 0 12px}}
+.pb-title{{font-family:var(--display);font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:0 0 6px}}
+.pb-hook{{font-family:var(--display);font-style:italic;font-size:20px;color:var(--green)}}
+.pb-more{{display:inline-block;margin-top:4px;font-weight:600;color:var(--claret)}}
 .lean-steps{{margin:0;padding-left:26px}}
 .lean-steps li{{padding:6px 0;font-size:19px}}
 @media (max-width:640px){{.lean{{font-size:18px}}.lean .all-lead{{font-size:18px}}.lean .pp-points li{{font-size:17px}}}}
@@ -1746,16 +1760,18 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
         <span class="kicker">{kicker}</span>
         <h1 id="all-title">{h1}</h1>
         <p class="all-price"><s>${full:.2f}</s>${price:.2f}<b>Save {save}%</b></p>
-        <p class="all-lead">{lead}</p>
+        {"" if lean else f'<p class="all-lead">{lead}</p>'}
         <a class="btn btn-primary all-cta" href="{bundle}">{cta}</a>
         <p class="all-fine">Emailed to you straight away &#183; Secure checkout &#183; <a href="../{POLICY_SLUG}/">14-day refund</a></p>
-        <ul class="pp-points">
+        {f'<div class="pp-blurb" id="pp-blurb" aria-live="polite"><p class="all-lead">{lead}</p></div>' if lean else ""}
+        <ul class="pp-points" id="pp-points">
           <li>{n_books.capitalize()} complete ebooks, each with its own happily ever after</li>
           <li>Clean and closed-door, with plenty of slow-burn longing</li>
           <li>EPUB and PDF, DRM free, yours to keep</li>
           <li>Reads on Kindle, Kobo, iPad and phone</li>
         </ul>
         {f'<p class="all-slogan">{slogan}</p>' if slogan and not lean else ""}
+{blurb_tpls if lean else ""}
       </div>
     </div>
   </section>
@@ -1794,7 +1810,7 @@ def build_twelve_page():
         "Best value &#183; both six-book sets together", "Twelve clean Regency romances. <em>One set.</em>",
         "Dukes, rakes, officers and the ladies who will not be managed. Both six-book collections, delivered together, for less than the price of seven books.",
         slugs[:6], slugs,
-        TWELVE_PRICE, TWELVE_FULL, TWELVE_SAVE, TWELVE_BUNDLE, "Get all twelve books", "Twelve books for less than the price of seven.",
+        TWELVE_PRICE, TWELVE_FULL, TWELVE_SAVE, TWELVE_BUNDLE, "Buy", "Twelve books for less than the price of seven.",
         "The six Whitlock Brothers Christmas romances, three Regency romances and three Hollybourne Christmas novellas. Clean, closed-door, and every one ends happily.",
         f'Prefer a smaller set? <a href="../{WHIT_SLUG}/">{WHIT_NAME}</a> and <a href="../{ALL_SLUG}/">{ALL_NAME}</a> are ${ALL_PRICE:.2f} each.',
         {b["slug"] for b in TWELVE}, lean=True)
