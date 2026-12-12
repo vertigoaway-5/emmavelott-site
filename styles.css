@@ -317,3 +317,13 @@ body.has-sticky{padding-bottom:76px}
 .tw-btn{flex:none;padding:12px 22px;border-radius:6px;background:#dcc08a;color:#2b2622;font:600 16px/1 var(--body);white-space:nowrap}
 .tw-more{text-align:center;margin:10px 0 0;font-size:14.5px}
 @media (max-width:520px){.tw-card{padding:16px}.tw-txt strong{font-size:20px}.tw-btn{padding:11px 14px;font-size:15px}}
+.audio-box{display:flex;gap:18px;align-items:flex-start;margin:18px 0 14px;padding:16px;border:1px solid var(--gold-soft);border-radius:10px;background:var(--card)}
+.audio-box img{width:110px;height:110px;border-radius:6px;flex:none;object-fit:cover}
+.audio-box h2{font-size:20px;margin:0 0 4px}
+.audio-box p{margin:0 0 10px;font-size:15.5px;color:var(--ink-soft)}
+.audio-box audio{width:100%;max-width:340px;height:36px;margin:0 0 10px}
+.audio-box .audio-buy{display:flex;align-items:center;gap:12px;margin:0}
+.audio-box .audio-buy .price{font-size:20px;color:var(--ink)}
+@media (max-width:560px){.audio-box{flex-direction:column}.audio-box img{width:90px;height:90px}}
+.btn-audio{background:var(--gold-soft);color:#2b2622;font-weight:600;padding:11px 20px;border-radius:6px;text-decoration:none;display:inline-block;line-height:1.2}
+.btn-audio:hover{background:#e6cd98}

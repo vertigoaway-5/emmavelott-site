@@ -499,6 +499,8 @@ def buy_row(b, extra=""):
     kobo = ""
     if b.get("kobo"):
         kobo = f'\n            <a class="store-link" href="{b["kobo"]}" target="_blank" rel="noopener">Also on Kobo</a>'
+    if b.get("audiobook"):
+        kobo += f'\n            <a class="store-link" href="{b["audiobook"]["buy"]}">Also an audiobook</a>'
     label = "Pre-order the ebook" if b.get("preorder") else "Buy the ebook"
     fmt = f"Kindle-friendly EPUB &amp; PDF &#183; {RELEASE_NOTE}" if b.get("preorder") else "Kindle-friendly EPUB &amp; PDF"
     # "list" is the regular price; while it is set the page shows it crossed out beside the launch price.
@@ -569,6 +571,22 @@ def sample_link(b, prefix=""):
     if b["slug"] not in SAMPLES:
         return ""
     return f'<p class="sample-link"><a href="{prefix}sample/">Read the first chapter free</a></p>'
+
+
+def audio_block(b, prefix="../"):
+    """Audiobook box on a book page: cover, a listen-free sample and a buy button."""
+    a = b.get("audiobook")
+    if not a:
+        return ""
+    return f"""<div class="audio-box">
+          <img src="{prefix}audio/{b['slug']}-audiobook.jpg" width="110" height="110" loading="lazy" alt="{esc(b['title'])} audiobook cover">
+          <div>
+            <h2>Prefer to listen?</h2>
+            <p>The audiobook edition, {esc(a['length'])}. M4B with chapters and MP3 files, DRM free.</p>
+            <audio controls preload="none" src="{prefix}{a['sample']}">Your browser cannot play the sample.</audio>
+            <p class="audio-buy"><span class="price">${a['price']}</span> <a class="btn btn-audio" href="{a['buy']}">Buy the audiobook</a></p>
+          </div>
+        </div>"""
 
 
 def build_sample(b):
@@ -1113,6 +1131,7 @@ def build_book(b):
         {buy_row(b)}
         {offer}
         {sample_link(b)}
+        {audio_block(b)}
         <p class="small">Secure checkout through Gumroad. {'Your book is emailed to you on 5 December 2026.' if b.get('preorder') else 'Your download link is emailed to you straight away.'}</p>
         <p class="hook">{esc(b['hook'])}</p>
         <div class="bp-blurb">
@@ -1123,7 +1142,7 @@ def build_book(b):
           <li><strong>Published</strong>{esc(b.get('published', ''))}, ebook, published by Emma Velott</li>{series_fact}
           <li><strong>Heat level</strong>Clean and closed-door</li>
           <li><strong>Ending</strong>Happily ever after</li>
-          <li><strong>Formats</strong>EPUB and PDF, DRM free. Reads on Kindle with Send to Kindle</li>
+          <li><strong>Formats</strong>EPUB and PDF, DRM free. Reads on Kindle with Send to Kindle{'. Also available as an audiobook' if b.get('audiobook') else ''}</li>
         </ul>
         <div class="howmini">
           <h2>How buying works</h2>
@@ -2617,6 +2636,8 @@ def main():
     write(os.path.join(OUT, "welcome", "index.html"), build_simple("Your free book", "Your free book is ready", thanks_body))
     if os.path.isdir("pins"):  # Pinterest pin images, served at /pins/
         shutil.copytree("pins", os.path.join(OUT, "pins"), dirs_exist_ok=True)
+    if os.path.isdir("audio"):  # audiobook samples and covers, served at /audio/
+        shutil.copytree("audio", os.path.join(OUT, "audio"), dirs_exist_ok=True)
     shutil.copy("styles.css", OUT)
     shutil.copy("favicon.svg", OUT)
     js = open("bundle-upsell.js", encoding="utf-8").read()

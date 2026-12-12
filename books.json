@@ -183,7 +183,13 @@
     "published": "December 2026",
     "date": "2026-12-05",
     "length": "About 110 pages",
-    "series": "hollybourne"
+    "series": "hollybourne",
+    "audiobook": {
+      "buy": "https://emmavelott.gumroad.com/l/lxngxo",
+      "price": "7.99",
+      "length": "2 hr 28 min",
+      "sample": "audio/twelve-days-to-teach-a-marquess-sample.mp3"
+    }
   },
   {
     "slug": "the-duke-hates-christmas",
