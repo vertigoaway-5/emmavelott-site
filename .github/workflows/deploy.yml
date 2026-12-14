@@ -24,7 +24,8 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install image tools
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+        timeout-minutes: 6
+        run: command -v convert || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
 
       - name: Build site (covers, home, book pages, sitemap, 404)
         run: python3 build.py
