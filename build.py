@@ -447,6 +447,8 @@ def site_footer(home):
     <ul>
       <li><a href="{home}books/">The Books</a></li>
       <li><a href="{home}books-in-order/">Books in Order</a></li>
+      <li><a href="{home}regency-romance-quiz/">Which Hero Should You Marry?</a></li>
+      <li><a href="{home}regency-name-generator/">Regency Name Generator</a></li>
       <li><a href="{home}clean-duke-romance-books/">Clean Duke Romances</a></li>
       <li><a href="{home}{WHIT_SLUG}/">The Whitlock Brothers</a></li>
       <li><a href="{home}{HOLLY_SLUG}/">Hollybourne Christmas Novellas</a></li>
@@ -934,12 +936,12 @@ def home_body():
 
 
 HOME_GUIDE_LINKS = [
+    ("regency-romance-quiz/", "Quiz: which Regency hero should you marry?"),
+    ("regency-name-generator/", "Regency name generator"),
     ("books-in-order/", "Emma Velott books in order"),
     ("clean-christmas-regency-romance/", "Clean Christmas Regency romance"),
     ("sweet-historical-romance-books/", "Best clean historical romance books"),
     ("clean-romance-books-like-bridgerton/", "Clean books like Bridgerton"),
-    ("books-like-georgette-heyer/", "Books like Georgette Heyer"),
-    ("fake-engagement-regency-romance/", "Fake engagement Regency romance"),
 ]
 
 
@@ -2312,46 +2314,10 @@ def build_guide(g):
 
 HERO_QUIZ = """      <section class="quiz" aria-labelledby="quiz-title">
         <span class="kicker">A highly scientific diversion</span>
-        <h2 id="quiz-title" style="font-size:32px;margin-bottom:6px">Which of Emma's heroes should you marry?</h2>
-        <p style="margin:0 0 22px;color:var(--ink-soft)">Four questions. No chaperone. Your mother need never know.</p>
-        <form id="heroquiz">
-          <fieldset><legend>1. Your ideal evening is spent</legend>
-            <label><input type="radio" name="q1" value="r"> by a fire in a very quiet house, reading aloud to someone who pretends not to listen</label>
-            <label><input type="radio" name="q1" value="w"> winning an argument at the dinner table</label>
-            <label><input type="radio" name="q1" value="s"> snowed in somewhere inconvenient with excellent company</label>
-          </fieldset>
-          <fieldset><legend>2. A gentleman insults you at a ball. You</legend>
-            <label><input type="radio" name="q2" value="r"> throw your champagne, then leave with your head high</label>
-            <label><input type="radio" name="q2" value="w"> explain to him, at length and in front of his mother, exactly what is wrong with him</label>
-            <label><input type="radio" name="q2" value="s"> laugh, because he is clearly drunk and will be mortified by morning</label>
-          </fieldset>
-          <fieldset><legend>3. The quality you find most irresistible</legend>
-            <label><input type="radio" name="q3" value="r"> a man who has been through the wars and still knows how to be gentle</label>
-            <label><input type="radio" name="q3" value="w"> a man who scowls at everyone except you</label>
-            <label><input type="radio" name="q3" value="s"> a man who can make you laugh when you are trying very hard to be cross</label>
-          </fieldset>
-          <fieldset><legend>4. Your wedding, ideally, is</legend>
-            <label><input type="radio" name="q4" value="r"> small, at a house nobody has visited in years</label>
-            <label><input type="radio" name="q4" value="w"> sensible, practical, and secretly the most romantic thing that has ever happened</label>
-            <label><input type="radio" name="q4" value="s"> already announced to an innkeeper before anyone has actually proposed</label>
-          </fieldset>
-          <button class="btn btn-primary" type="submit">Reveal my fate</button>
-        </form>
-        <div class="result" id="quiz-r" aria-live="polite"><h3>Ronan Kingsford, Duke of Penwythe</h3><p>You want a man who has shut the world out and a reason to make him open the gates. Ronan has a hand that will not close, a face he will not look at, and four rules that you will have broken by the end of the week. He will pretend to mind.</p><p><a class="btn btn-primary" href="../a-jilted-bride-for-the-battle-scarred-duke/sample/">Read his story free</a></p></div>
-        <div class="result" id="quiz-w" aria-live="polite"><h3>Alexander, Duke of Wrenwick</h3><p>You want a cold duke and the pleasure of thawing him. Alexander has frightened off every servant he ever had, eats breakfast alone, and has never once been told off by his own housekeeper. You would be the first.</p><p><a class="btn btn-primary" href="../a-fiery-widow-for-the-cold-duke/sample/">Read his story free</a></p></div>
-        <div class="result" id="quiz-s" aria-live="polite"><h3>Simon Cathcart, the rakish viscount</h3><p>You want laughter, mischief and a man who is incapable of mild attachment. Simon will steal your side of the bed, invent your entire courtship on the spot, and declare it the most interesting marriage of his life.</p><p><a class="btn btn-primary" href="../the-rakish-viscounts-pretend-wife/sample/">Read his story free</a></p></div>
-      </section>
-<script>
-document.getElementById('heroquiz').addEventListener('submit',function(e){
-  e.preventDefault();var t={r:0,w:0,s:0},f=new FormData(this),n=0;
-  f.forEach(function(v){t[v]++;n++});
-  if(n<4){document.querySelector('#heroquiz button').textContent='Do answer all four, dear';return;}
-  var best=Object.keys(t).sort(function(a,b){return t[b]-t[a]})[0];
-  document.querySelectorAll('.quiz .result').forEach(function(r){r.classList.remove('show')});
-  var el=document.getElementById('quiz-'+best);el.classList.add('show');el.scrollIntoView({behavior:'smooth',block:'nearest'});
-  if(window.fbq)fbq('trackCustom','HeroQuiz',{hero:best});
-});
-</script>"""
+        <h2 id="quiz-title" style="font-size:32px;margin-bottom:6px">Which Regency hero should you marry?</h2>
+        <p style="margin:0 0 18px;color:var(--ink-soft)">Eight questions, twelve eligible gentlemen and no chaperone. Your mother need never know.</p>
+        <p><a class="btn btn-primary" href="../regency-romance-quiz/">Take the quiz</a> <a class="btn btn-green" href="../regency-name-generator/">Find your Regency name</a></p>
+      </section>"""
 
 
 def build_guides_hub():
@@ -2862,6 +2828,380 @@ def build_order_page():
 """
 
 
+# ---------- games: hero quiz and Regency name generator ----------
+
+QUIZ_SLUG = "regency-romance-quiz"
+NAMEGEN_SLUG = "regency-name-generator"
+
+HEROES = {
+ "ronan": ("a-jilted-bride-for-the-battle-scarred-duke", "Ronan Kingsford, Duke of Penwythe",
+   "You want a man who has shut the whole world out, and a very good reason to make him open the gates. Ronan came home from the war with a hand that will not close and four rules that keep him upright, one of which is never to look in a mirror. You will have broken all four by the end of the month, and he will pretend to mind."),
+ "alex": ("a-fiery-widow-for-the-cold-duke", "Alexander, Duke of Wrenwick",
+   "You want a cold duke and the pleasure of thawing him. Alexander has frightened off every servant he ever had and eats breakfast alone at a table laid for one. Nobody has told him to his face what is wrong with him in years. You would be delighted to be the first."),
+ "simon": ("the-rakish-viscounts-pretend-wife", "Simon Cathcart, the rakish viscount",
+   "You want laughter, mischief and a man who is entirely incapable of mild attachment. Simon will steal your side of the bed, invent the whole history of your marriage for a nosy innkeeper's wife and declare it the most interesting thing that has ever happened to him."),
+ "jules": ("twelve-days-to-keep-an-earl", "Jules Everleigh, Earl of Wintermere",
+   "You want the boy who left the village laughing and came back a lord with something to prove. Jules will court you loudly in front of every cottage door for twelve days, and you will both insist it is only for show for at least eleven of them."),
+ "graves": ("twelve-nights-to-trust-a-duke", "Mr. Graves of Thornleigh",
+   "You want a tall, scarred, unshaven man who is far too well read for his station, and you would very much like to know why. He has the keys to the library and you have the eye for a forgery. Somewhere in the stacks is a secret he is keeping about himself."),
+ "felix": ("twelve-days-to-teach-a-marquess", "Felix Danvers, Marquess of Stratton",
+   "You want a charmer who has never meant a word of it, until now. Felix can win a room in a minute and has twelve days to be betrothed or lose his grandmother's fortune. You would happily teach him a lesson or two, and he would be far too quick a pupil."),
+ "gabriel": ("the-duke-hates-christmas", "Gabriel Whitlock, Duke of Averley",
+   "You want a grump who has banned Christmas from his house and the satisfaction of proving him wrong. Gabriel has paid the carol singers to go away and moved the kissing bough to the stables. You would arrive with forty yards of red ribbon and a wager you fully intend to win."),
+ "seb": ("the-rake-loves-christmas", "Lord Sebastian Whitlock",
+   "You want the man who makes the whole table laugh and has never been taken seriously for an entire afternoon. Sebastian is likely to announce your engagement over the marmalade before asking you. Underneath the jokes is a secret he has kept for six winters, and he would only ever tell you."),
+ "nat": ("the-captain-comes-home-for-christmas", "Captain Lord Nathaniel Whitlock",
+   "You want a quiet man with a long memory. Nathaniel rides home after five years with a small girl, a dog called Major and a tin of letters he wrote to you and never posted. He has never had many words, so he spent all of them on paper."),
+ "gideon": ("the-major-stops-a-christmas-elopement", "Major Gideon Thrale",
+   "You want a spare, silent soldier who times the world by a battered silver watch and has not the smallest intention of letting you come along. You are coming along regardless. Somewhere between Shap Fell and the border he will stop checking the watch."),
+ "kit": ("the-lieutenant-courts-his-wife-for-christmas", "Lieutenant Kit Hallam",
+   "You want the most agreeable man in England, who would follow you home through the mud and carry hurdles at dawn to prove a point. Kit can charm a ballroom in a minute. Courting you properly will take him rather longer, and he is delighted about it."),
+ "hugh": ("the-surgeon-proposes-by-christmas", "Dr. Hugh Calloway",
+   "You want a tall, stooping surgeon in steel spectacles who answers every question correctly and has no idea how much you are noticing. Hugh will not court a woman for her house. He will, however, fix the kitchen pump, and then look at you for slightly too long."),
+}
+
+QUESTIONS = [
+ ("Your ideal evening is spent", [
+   ("by the fire with a good book and someone reading over your shoulder", ["graves", "hugh", "ronan"]),
+   ("in a crowded ballroom where you know every single scandal", ["felix", "kit", "simon"]),
+   ("snowed in somewhere wildly inconvenient with excellent company", ["simon", "gideon", "gabriel"]),
+   ("at a village party with too many children and not nearly enough chairs", ["jules", "seb", "nat"])]),
+ ("A gentleman insults you at a ball. You", [
+   ("explain to him, at length and in front of his mother, exactly what is wrong with him", ["alex", "gabriel", "gideon"]),
+   ("laugh, because he is clearly foxed and will be mortified by morning", ["seb", "kit", "simon"]),
+   ("leave with your head high and never mention it again", ["ronan", "nat", "hugh"]),
+   ("quietly arrange for him to sit beside the dullest guest at dinner", ["felix", "jules", "graves"])]),
+ ("The quality you find most irresistible", [
+   ("a man who scowls at everyone except you", ["alex", "gabriel", "gideon"]),
+   ("a man who makes you laugh when you are trying very hard to be cross", ["seb", "simon", "kit"]),
+   ("a man who has been through the wars and is still gentle", ["ronan", "nat", "hugh"]),
+   ("a man who is far cleverer than he lets anyone see", ["graves", "felix", "jules"])]),
+ ("Pick a Christmas tradition", [
+   ("a kissing bough hung in the hall, rather too low", ["gabriel", "seb", "felix"]),
+   ("the Twelfth Night cake, and finding the bean in your slice", ["jules", "graves", "kit"]),
+   ("carol singers at the door and hot punch for everyone", ["nat", "hugh", "seb"]),
+   ("a fire, a blanket and no visitors whatsoever", ["alex", "ronan", "gideon"])]),
+ ("Your love letters would be", [
+   ("written, rewritten and kept in a tin, never posted", ["nat", "ronan", "graves"]),
+   ("short and to the point, signed with one initial", ["gideon", "alex", "hugh"]),
+   ("three pages long, with jokes in the margins", ["seb", "kit", "simon"]),
+   ("delivered in person, because writing is for cowards", ["gabriel", "jules", "felix"])]),
+ ("Choose where your love story happens", [
+   ("a grand house nobody has visited in years", ["ronan", "alex", "gabriel"]),
+   ("a coaching inn in a snowstorm, with one room left", ["simon", "gideon", "graves"]),
+   ("a windy house by the sea, or a farm in Shropshire", ["hugh", "kit", "nat"]),
+   ("a Yorkshire village where everybody knows your business", ["jules", "felix", "seb"])]),
+ ("Your fatal flaw, if you had one, which you don't", [
+   ("far too proud to ask anybody for help", ["ronan", "alex", "gideon"]),
+   ("saying yes to everything and everyone", ["kit", "seb", "jules"]),
+   ("a list for every occasion, including this one", ["hugh", "graves", "nat"]),
+   ("a sharp tongue that gets there before your good sense does", ["gabriel", "felix", "simon"])]),
+ ("And how should he propose?", [
+   ("badly, in the middle of an argument, and then properly at exactly the right moment", ["alex", "gabriel", "gideon"]),
+   ("in the snow, in front of the whole village", ["jules", "seb", "kit"]),
+   ("in a letter you have already read five times", ["nat", "ronan", "hugh"]),
+   ("by making you believe it was your idea all along", ["simon", "felix", "graves"])]),
+]
+
+GAME_CSS = """<style>
+.game{max-width:720px;margin:0 auto}
+.gcard{background:var(--card);border-radius:12px;padding:30px 32px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.gprog{height:6px;background:#eadfca;border-radius:6px;overflow:hidden;margin:0 0 18px}
+.gprog span{display:block;height:100%;width:0;background:var(--claret);transition:width .3s}
+.gstep{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--claret);font-weight:600;margin:0 0 6px}
+.gq{font-family:var(--display);font-size:clamp(24px,3.4vw,30px);line-height:1.2;margin:0 0 18px}
+.gopts{display:grid;gap:10px}
+.gopts button{font:inherit;font-size:17px;text-align:left;background:#fffdf8;border:2px solid #d9c9a6;border-radius:10px;padding:14px 16px;cursor:pointer;color:var(--ink);line-height:1.4}
+.gopts button:hover,.gopts button:focus-visible{border-color:var(--claret);background:#fff}
+.gback{background:none;border:0;color:var(--ink-soft);text-decoration:underline;cursor:pointer;font:inherit;font-size:15px;margin-top:14px;padding:0}
+.gres{display:grid;grid-template-columns:170px 1fr;gap:24px;align-items:start}
+.gres img{width:100%;height:auto;border-radius:3px 6px 6px 3px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.gres h2{font-size:clamp(26px,3.6vw,34px);line-height:1.15;margin:4px 0 10px}
+.gres .gbook{font-style:italic;color:var(--ink-soft);margin:0 0 12px}
+.gbtns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
+.gbtns .btn{flex:1 1 180px}
+.gshare{display:flex;flex-wrap:wrap;gap:14px;font-size:15px;margin-top:10px}
+.gshare a,.gshare button{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;cursor:pointer;font:inherit;font-size:15px}
+.gall{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:18px}
+.gall article{background:var(--card);border-radius:10px;padding:16px;display:grid;grid-template-columns:70px 1fr;gap:14px;align-items:start}
+.gall img{width:100%;height:auto;border-radius:2px 4px 4px 2px}
+.gall h3{font-size:18px;margin:0 0 4px;line-height:1.25}
+.gall p{font-size:15px;margin:0;color:var(--ink-soft)}
+.gform{display:grid;gap:14px}
+.gform label{font-weight:600;display:block;margin-bottom:6px}
+.gform input,.gform select{font:inherit;font-size:18px;width:100%;padding:12px 14px;border:2px solid #d9c9a6;border-radius:10px;background:#fffdf8;color:var(--ink)}
+.gname{font-family:var(--display);font-size:clamp(28px,4.6vw,42px);line-height:1.15;margin:6px 0 16px;text-align:center}
+.gfacts{list-style:none;padding:0;margin:0 0 10px}
+.gfacts li{padding:10px 0;border-top:1px solid #eadfca}
+.gfacts b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--claret)}
+[hidden]{display:none!important}
+@media(max-width:600px){.gcard{padding:22px 18px}.gres{grid-template-columns:1fr;text-align:center}.gres img{max-width:180px;margin:0 auto}.gbtns .btn{flex-basis:100%}.gshare{justify-content:center}}
+</style>"""
+
+
+def _game_page(slug, title, desc, h1, kicker, intro, body, ld_extra, og_image):
+    url = f"{SITE}/{slug}/"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "name": h1, "url": url, "description": desc, "dateModified": TODAY,
+         "author": {"@id": SITE + "/#emma"}, "isPartOf": {"@id": SITE + "/#site"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": h1, "item": url}]}] + ld_extra}
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Emma Velott">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{og_image}">
+<meta name="twitter:card" content="summary_large_image">
+{head_assets('../')}
+{GAME_CSS}
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{site_header('../')}
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>&#8250;</span>{esc(h1)}</nav>
+  </div>
+  <section class="section" style="padding-top:30px">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{kicker}</span>
+        <h1 style="font-size:clamp(32px,4.4vw,48px)">{esc(h1)}</h1>
+        <p>{intro}</p>
+      </div>
+{body}
+    </div>
+  </section>
+</main>
+{site_footer('../')}
+</body>
+</html>
+"""
+
+
+def _faq_html(faq):
+    items = "\n".join(f"        <details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)
+    return f"""      <div class="game" style="margin-top:46px">
+        <h2 style="font-size:30px;margin-bottom:12px">Questions</h2>
+        <div class="faq">
+{items}
+        </div>
+      </div>"""
+
+
+def _faq_ld(faq):
+    return [{"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
+
+
+QUIZ_FAQ = [
+    ("How does the Regency hero quiz work?",
+     "Answer eight questions about your ideal evening, your temper and your taste in proposals. Each answer leans towards a few of Emma Velott's heroes, and the one you match most is your Regency husband."),
+    ("Who are the heroes in the quiz?",
+     "All twelve heroes of Emma Velott's clean Regency romances, from a battle-scarred duke and a cold duke to the Whitlock brothers, a silent major and a surgeon in steel spectacles."),
+    ("Can I read about my hero?",
+     "Yes. Every result links to the first chapter of that hero's book, free to read on this site."),
+    ("Are the books clean?",
+     "Yes. Every one is a clean, closed-door Regency romance with a happily-ever-after."),
+]
+
+
+def build_quiz_page():
+    by_slug = {b["slug"]: b for b in BOOKS}
+    heroes = {k: {"slug": s, "name": n, "text": t, "book": by_slug[s]["title"]} for k, (s, n, t) in HEROES.items()}
+    qs = [{"q": q, "o": [{"t": t, "h": h} for t, h in opts]} for q, opts in QUESTIONS]
+    cards = "\n".join(f"""        <article id="hero-{k}">
+          <a href="../{s}/"><img src="../covers/{s}.jpg" width="500" height="800" loading="lazy" alt="{cover_alt(by_slug[s])}"></a>
+          <div><h3>{esc(n)}</h3><p>From <a href="../{s}/">{esc(by_slug[s]['title'])}</a></p></div>
+        </article>""" for k, (s, n, t) in HEROES.items())
+    body = f"""      <div class="game" id="quiz">
+        <div class="gcard" id="qbox">
+          <div class="gprog" aria-hidden="true"><span id="qbar"></span></div>
+          <p class="gstep" id="qstep">Question 1 of {len(QUESTIONS)}</p>
+          <h2 class="gq" id="qtext" aria-live="polite">{esc(QUESTIONS[0][0])}</h2>
+          <div class="gopts" id="qopts">{''.join(f'<button type="button">{esc(t)}</button>' for t, h in QUESTIONS[0][1])}</div>
+          <button class="gback" id="qback" type="button" hidden>Go back a question</button>
+        </div>
+        <div class="gcard" id="rbox" hidden>
+          <div class="gres">
+            <a id="rcovera" href="#"><img id="rcover" src="" width="500" height="800" alt=""></a>
+            <div>
+              <p class="gstep">Your Regency husband is</p>
+              <h2 id="rname"></h2>
+              <p class="gbook">From <a id="rbook" href="#"></a></p>
+              <p id="rtext"></p>
+            </div>
+          </div>
+          <div class="gbtns">
+            <a class="btn btn-primary" id="rsample" href="#">Read his first chapter free</a>
+            <a class="btn btn-green" id="rdetails" href="#">See the book</a>
+          </div>
+          <div class="gshare">
+            <a id="rpin" href="#" target="_blank" rel="noopener">Save to Pinterest</a>
+            <a id="rfb" href="#" target="_blank" rel="noopener">Share on Facebook</a>
+            <button type="button" id="rcopy">Copy link to my result</button>
+            <button type="button" id="ragain">Take the quiz again</button>
+          </div>
+        </div>
+      </div>
+      <div class="game" style="margin-top:46px">
+        <h2 style="font-size:30px;margin-bottom:6px">Meet all twelve heroes</h2>
+        <p style="color:var(--ink-soft);margin:0">Dukes, rakes, soldiers and one surgeon in spectacles. Every one of them has a free first chapter, should you wish to inspect him more closely.</p>
+        <div class="gall">
+{cards}
+        </div>
+        <p style="margin-top:22px;text-align:center">Prefer to choose your own Regency identity? Try the <a href="../{NAMEGEN_SLUG}/">Regency name generator</a>, or see <a href="../books-in-order/">every book in order</a>.</p>
+      </div>
+{_faq_html(QUIZ_FAQ)}
+<script>
+(function(){{
+var H={json.dumps(heroes, ensure_ascii=False)},Q={json.dumps(qs, ensure_ascii=False)},S="{SITE}";
+var i=0,picks=[],$=function(id){{return document.getElementById(id)}};
+function show(){{var q=Q[i];$('qstep').textContent='Question '+(i+1)+' of '+Q.length;$('qtext').textContent=q.q;
+$('qbar').style.width=(i/Q.length*100)+'%';var o=$('qopts');o.innerHTML='';
+q.o.forEach(function(a,j){{var b=document.createElement('button');b.type='button';b.textContent=a.t;b.onclick=function(){{picks[i]=j;i++;i<Q.length?show():finish()}};o.appendChild(b)}});
+$('qback').hidden=i===0}}
+$('qback').onclick=function(){{if(i>0){{i--;show()}}}};
+function finish(){{var t={{}};picks.forEach(function(j,k){{Q[k].o[j].h.forEach(function(h){{t[h]=(t[h]||0)+1}})}});
+var last=Q[Q.length-1].o[picks[Q.length-1]].h,best=null;
+Object.keys(t).forEach(function(h){{if(best===null||t[h]>t[best]||(t[h]===t[best]&&last.indexOf(h)>-1&&last.indexOf(best)<0))best=h}});
+result(best,true)}}
+function result(k,fresh){{var h=H[k];if(!h)return;var u=S+'/{QUIZ_SLUG}/?hero='+k;
+$('qbox').hidden=true;$('rbox').hidden=false;$('rname').textContent=h.name;$('rtext').textContent=h.text;
+$('rbook').textContent=h.book;$('rbook').href='../'+h.slug+'/';$('rcovera').href='../'+h.slug+'/';
+$('rcover').src='../covers/'+h.slug+'.jpg';$('rcover').alt='Cover of '+h.book+' by Emma Velott';
+$('rsample').href='../'+h.slug+'/sample/';$('rdetails').href='../'+h.slug+'/';
+$('rpin').href='https://www.pinterest.com/pin/create/button/?url='+encodeURIComponent(u)+'&media='+encodeURIComponent(S+'/covers/'+h.slug+'.jpg')+'&description='+encodeURIComponent('My Regency husband is '+h.name+'. Which hero would you marry? Take the quiz')
+$('rfb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u);
+$('rcopy').onclick=function(){{try{{navigator.clipboard.writeText(u);$('rcopy').textContent='Link copied'}}catch(e){{prompt('Copy this link',u)}}}};
+try{{history.replaceState(null,'','?hero='+k)}}catch(e){{}}
+$('rbox').scrollIntoView({{behavior:'smooth',block:'start'}});
+if(fresh){{if(window.fbq)fbq('trackCustom','HeroQuiz',{{hero:k}});if(window.gtag)gtag('event','quiz_complete',{{hero:k}})}}}}
+$('ragain').onclick=function(){{i=0;picks=[];$('rbox').hidden=true;$('qbox').hidden=false;try{{history.replaceState(null,'',location.pathname)}}catch(e){{}};show()}};
+var m=location.search.match(/hero=([a-z]+)/);if(m&&H[m[1]]){{result(m[1],false);$('ragain').textContent='Take the quiz yourself'}}else show();
+}})();
+</script>"""
+    return _game_page(QUIZ_SLUG, "Which Regency Hero Should You Marry? A Romance Reader Quiz",
+                      "Take the Regency romance quiz and find out which of Emma Velott's twelve heroes you should marry, from scarred dukes to charming rakes. Free first chapter for every result.",
+                      "Which Regency Hero Should You Marry?", "A quiz for romance readers",
+                      f"Eight questions, twelve eligible gentlemen and absolutely no chaperone. Answer honestly and the quiz will tell you which of Emma's heroes is waiting at the end of your Season.",
+                      body, _faq_ld(QUIZ_FAQ), f"{SITE}/covers/{BOOKS[0]['slug']}.jpg")
+
+
+NAMEGEN = {
+    "titles": ["Miss", "Lady", "The Honourable Miss", "Miss", "Lady", "Mrs."],
+    "surnames": ["Ashcombe", "Wynstanley", "Thistlewood", "Merriforth", "Brackenbury", "Fennimore", "Ravenhill", "Pellingham",
+                 "Hartwell", "Ormsby", "Castlemaine", "Fairweather", "Lockridge", "Winterbourne", "Aldermoor", "Quenby"],
+    "estates": ["Larkspur Hall", "Ivyford Park", "Mistlecombe Abbey", "Hawthorn Court", "Swanmere", "Kestrel Grange", "Bramblecote",
+                "Elderwick House", "Foxley Manor", "Thornhollow", "Rosemarket Hall", "Wintergate"],
+    "talents": ["play the pianoforte loudly and with tremendous feeling", "paint watercolours of every sheep in the county",
+                "can recite the entire peerage, scandals included", "embroider cushions with deeply sarcastic mottoes",
+                "ride better than your brothers and say so at dinner", "keep the household accounts and terrify the butcher",
+                "speak French, Italian and fluent disapproval", "write anonymous letters to the gossip sheets",
+                "dance every dance and remember every partner's faults", "read three novels a week and hide them inside sermons"],
+    "scandals": ["were seen waltzing twice in one evening with the same viscount", "were caught reading a novel in church",
+                 "lost a curricle race to a duke and refused to pay up", "corrected a bishop's Latin at a dinner for twenty",
+                 "vanished from a ball for exactly eleven minutes and will not say where", "laughed aloud during somebody else's proposal",
+                 "climbed an apple tree for mistletoe in your second-best boots", "told a marquess his cravat was a disgrace, to his face",
+                 "were snowed in at a coaching inn and have never explained the details", "sent a suitor's poetry back with corrections"],
+    "seasons": ["The ton declares you a diamond, if a slightly chipped one.", "Three proposals by Easter, and you refused all three with relish.",
+                "Your dance card fills in four minutes flat.", "You are the despair of every matchmaking mama in Mayfair.",
+                "Almack's issues your voucher with visible reluctance.", "The gossip sheets mention you weekly, never kindly, always accurately.",
+                "You are called an Original, which is not entirely a compliment.", "A duke asks you to dance and you are busy.",
+                "You leave London in June with one ruined slipper and no regrets.", "The patronesses are watching you very closely indeed.",
+                "Your Season begins quietly and ends in a snowstorm.", "Every gentleman you refuse goes on to write you a sonnet."],
+}
+
+NAMEGEN_FAQ = [
+    ("How does the Regency name generator work?",
+     "Type your first name and choose your birth month. The generator gives you a Regency title, a family seat, an accomplishment, a scandal and a hero from Emma Velott's books. The same name and month always give the same result, so you can share it."),
+    ("Is it historically accurate?",
+     "The titles, houses and scandals are made up for fun, though every one would have caused a stir in a Regency drawing room. Miss, Lady and The Honourable Miss were all real forms of address for young women of the period."),
+    ("What is a Regency romance?",
+     "A love story set in England during the Regency era, roughly 1811 to 1820. Emma Velott writes clean Regency romances, with closed doors and a happily-ever-after in every book."),
+]
+
+
+def build_namegen_page():
+    by_slug = {b["slug"]: b for b in BOOKS}
+    heroes = {k: {"slug": s, "name": n, "book": by_slug[s]["title"]} for k, (s, n, t) in HEROES.items()}
+    months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    opts = "".join(f'<option value="{i}">{m}</option>' for i, m in enumerate(months))
+    body = f"""      <div class="game">
+        <form class="gcard gform" id="nform">
+          <div><label for="nfirst">Your first name</label><input id="nfirst" name="n" autocomplete="given-name" maxlength="30" required placeholder="Charlotte"></div>
+          <div><label for="nmonth">Your birth month</label><select id="nmonth" name="m">{opts}</select></div>
+          <button class="btn btn-primary" type="submit" style="min-height:54px;font-size:18px">Reveal my Regency name</button>
+        </form>
+        <div class="gcard" id="nbox" hidden style="margin-top:18px">
+          <p class="gstep" style="text-align:center">You shall be known as</p>
+          <p class="gname" id="nname"></p>
+          <ul class="gfacts">
+            <li><b>Family seat</b><span id="nseat"></span></li>
+            <li><b>Accomplishment</b><span id="ntalent"></span></li>
+            <li><b>Your scandal</b><span id="nscandal"></span></li>
+            <li><b>Your Season</b><span id="nseason"></span></li>
+            <li><b>The gentleman who notices</b><span id="nhero"></span></li>
+          </ul>
+          <div class="gbtns">
+            <a class="btn btn-primary" id="nsample" href="#">Read his first chapter free</a>
+            <a class="btn btn-green" href="../{QUIZ_SLUG}/">Take the hero quiz</a>
+          </div>
+          <div class="gshare">
+            <a id="npin" href="#" target="_blank" rel="noopener">Save to Pinterest</a>
+            <a id="nfb" href="#" target="_blank" rel="noopener">Share on Facebook</a>
+            <button type="button" id="ncopy">Copy link to my name</button>
+          </div>
+        </div>
+      </div>
+      <div class="game" style="margin-top:46px">
+        <h2 style="font-size:30px;margin-bottom:10px">A short guide to Regency names</h2>
+        <p>Young ladies of the Regency were addressed by their station. The eldest unmarried daughter of a family was simply Miss Surname, while her younger sisters took their first names as well, as in Miss Jane Bennet. The daughter of a duke, marquess or earl was Lady Firstname for life. The daughter of a viscount or baron was The Honourable, though only on letters and in the peerage, never aloud.</p>
+        <p>Popular names of the period included Charlotte, Harriet, Caroline, Anne, Elizabeth, Georgiana and Louisa, with Prudence and Honor for the morally ambitious. Emma's own heroines include a Merry, an Honor, a Hetty and a Goldie, which tells you a good deal about their mothers.</p>
+      </div>
+{_faq_html(NAMEGEN_FAQ)}
+<script>
+(function(){{
+var D={json.dumps(NAMEGEN, ensure_ascii=False)},H={json.dumps(heroes, ensure_ascii=False)},S="{SITE}",K=Object.keys(H);
+var $=function(id){{return document.getElementById(id)}};
+function hash(s){{var h=2166136261;for(var i=0;i<s.length;i++){{h^=s.charCodeAt(i);h=Math.imul(h,16777619)}}return h>>>0}}
+function pick(a,s,salt){{return a[hash(s+'|'+salt)%a.length]}}
+function cap(s){{return s.charAt(0).toUpperCase()+s.slice(1).toLowerCase()}}
+function run(n,m,fresh){{n=cap(n.trim().replace(/[^A-Za-z\\u00C0-\\u024F' -]/g,'').slice(0,30));if(!n)return;var key=n.toLowerCase()+m;
+var t=pick(D.titles,key,'t'),sn=pick(D.surnames,key,'s'),k=K[hash(key+'|h')%K.length],h=H[k];
+var full=(t==='Mrs.'?'Mrs. '+n+' '+sn:t+' '+n+' '+sn);
+$('nname').textContent=full;$('nseat').textContent=pick(D.estates,key,'e');$('ntalent').textContent='You '+pick(D.talents,key,'a')+'.';
+$('nscandal').textContent='You '+pick(D.scandals,key,'c')+'.';$('nseason').textContent=D.seasons[m%12];
+$('nhero').innerHTML='';var a=document.createElement('a');a.href='../'+h.slug+'/';a.textContent=h.name;$('nhero').appendChild(a);
+$('nhero').appendChild(document.createTextNode(', from '+h.book+'.'));$('nsample').href='../'+h.slug+'/sample/';
+var u=S+'/{NAMEGEN_SLUG}/?n='+encodeURIComponent(n)+'&m='+m;
+$('npin').href='https://www.pinterest.com/pin/create/button/?url='+encodeURIComponent(u)+'&media='+encodeURIComponent(S+'/covers/'+h.slug+'.jpg')+'&description='+encodeURIComponent('My Regency name is '+full+'. Find yours with the Regency name generator');
+$('nfb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u);
+$('ncopy').onclick=function(){{try{{navigator.clipboard.writeText(u);$('ncopy').textContent='Link copied'}}catch(e){{prompt('Copy this link',u)}}}};
+$('nbox').hidden=false;try{{history.replaceState(null,'','?n='+encodeURIComponent(n)+'&m='+m)}}catch(e){{}}
+if(fresh){{$('nbox').scrollIntoView({{behavior:'smooth',block:'start'}});if(window.fbq)fbq('trackCustom','RegencyName');if(window.gtag)gtag('event','name_generated')}}}}
+$('nform').addEventListener('submit',function(e){{e.preventDefault();run($('nfirst').value,+$('nmonth').value,true)}});
+var p=new URLSearchParams(location.search);if(p.get('n')){{$('nfirst').value=p.get('n');$('nmonth').value=(+p.get('m')||0)%12;run(p.get('n'),(+p.get('m')||0)%12,false)}}
+}})();
+</script>"""
+    return _game_page(NAMEGEN_SLUG, "Regency Name Generator: Find Your Regency Era Name and Title",
+                      "Free Regency name generator. Enter your first name and birth month to get your Regency title, family seat, accomplishment, scandal and the hero who notices you.",
+                      "Regency Name Generator", "What would the ton call you?",
+                      "Enter your first name and birth month, and discover the name, title and scandal that would have followed you around every ballroom in Mayfair in 1815.",
+                      body, _faq_ld(NAMEGEN_FAQ), f"{SITE}/covers/{BOOKS[1]['slug']}.jpg")
+
+
 REDIRECTS = {
     "books/emma-velott-collection": f"{SITE}/{BUNDLE_SLUG}/",
     "l": SITE + "/",
@@ -2896,6 +3236,8 @@ def main():
     write(os.path.join(OUT, DUKE_SLUG, "index.html"), build_duke_page())
     write(os.path.join(OUT, XMAS_SLUG, "index.html"), build_xmas_page())
     write(os.path.join(OUT, ORDER_SLUG, "index.html"), build_order_page())
+    write(os.path.join(OUT, QUIZ_SLUG, "index.html"), build_quiz_page())
+    write(os.path.join(OUT, NAMEGEN_SLUG, "index.html"), build_namegen_page())
     if HOLLY:
         write(os.path.join(OUT, HOLLY_SLUG, "index.html"), build_holly_page())
     if ALL_BUNDLE and HOLLY:
@@ -2963,7 +3305,7 @@ def main():
     make_icons()
     if not os.environ.get("SKIP_COVERS"):
         make_thumbs()
-    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{ORDER_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + [f"{SITE}/{TWELVE_SLUG}/"] + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + ([f"{SITE}/{WHIT_SLUG}/"] if WHIT else []) + [f"{SITE}/{BUNDLE_SLUG}/", f"{SITE}/{ABOUT_SLUG}/", f"{SITE}/{CONTACT_SLUG}/", f"{SITE}/{POLICY_SLUG}/", f"{SITE}/{PRIVACY_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
+    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{ORDER_SLUG}/", f"{SITE}/{QUIZ_SLUG}/", f"{SITE}/{NAMEGEN_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + [f"{SITE}/{TWELVE_SLUG}/"] + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + ([f"{SITE}/{WHIT_SLUG}/"] if WHIT else []) + [f"{SITE}/{BUNDLE_SLUG}/", f"{SITE}/{ABOUT_SLUG}/", f"{SITE}/{CONTACT_SLUG}/", f"{SITE}/{POLICY_SLUG}/", f"{SITE}/{PRIVACY_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)
     sm += "</urlset>\n"
