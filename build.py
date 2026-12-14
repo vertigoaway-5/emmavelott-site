@@ -2432,6 +2432,44 @@ def build_simple(title, h1, body):
 """
 
 
+FREE_SLUG = "free-christmas-novella"
+
+
+def build_free_page():
+    """Lead-magnet landing page for Pinterest and other organic traffic: one offer, one form."""
+    url = f"{SITE}/{FREE_SLUG}/"
+    title = f"Free Clean Regency Christmas Novella: {FREE_BOOK_TITLE} | Emma Velott"
+    desc = f"Get {FREE_BOOK_TITLE}, a clean Regency Christmas romance novella by Emma Velott, free when you join her reader list. EPUB and PDF, works on Kindle."
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{SITE}/covers/twelve-days-to-teach-a-marquess.jpg">
+{head_assets('../')}
+</head>
+<body>
+{site_header('../')}
+<main id="main" class="section">
+  <div class="wrap narrow" style="text-align:center">
+    <img src="../covers/twelve-days-to-teach-a-marquess.jpg" width="500" height="800" fetchpriority="high" alt="{esc(FREE_BOOK_TITLE)} by Emma Velott" style="width:min(260px,62vw);height:auto;border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.25);margin:0 auto 22px;display:block">
+    <h1 style="font-size:clamp(32px,4.4vw,46px);margin-bottom:12px">A free Christmas romance, on me</h1>
+    <p style="font-size:1.15em;max-width:560px;margin:0 auto 6px">Twelve days to turn a rake into a husband. The governess never planned on wanting the job herself.</p>
+    <p style="max-width:560px;margin:0 auto 18px">A clean, closed-door Regency Christmas novella you can finish in one cosy evening. EPUB and PDF, and it works on Kindle too.</p>
+    {signup_box("free", "../")}
+  </div>
+</main>
+{site_footer('../')}
+</body>
+</html>
+"""
+
+
 CONTACT_EMAIL = "connectwith.ea@gmail.com"
 POLICY_SLUG = "refund-policy"
 
@@ -3266,6 +3304,7 @@ def main():
         "    <p style=\"margin-top:22px\">You'll also get a short email from Gumroad asking you to confirm you want Emma's news. Tap confirm and you're on the list. Can't see it? Have a look in your Promotions or Spam folder.</p>")
     write(os.path.join(OUT, "thanks", "index.html"), build_simple("Your free book", "Your free book is ready", thanks_body))
     write(os.path.join(OUT, "welcome", "index.html"), build_simple("Your free book", "Your free book is ready", thanks_body))
+    write(os.path.join(OUT, FREE_SLUG, "index.html"), build_free_page())
     if os.path.isdir("pins"):  # Pinterest pin images, served at /pins/
         shutil.copytree("pins", os.path.join(OUT, "pins"), dirs_exist_ok=True)
     if os.path.isdir("audio"):  # audiobook samples and covers, served at /audio/
@@ -3305,7 +3344,7 @@ def main():
     make_icons()
     if not os.environ.get("SKIP_COVERS"):
         make_thumbs()
-    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{ORDER_SLUG}/", f"{SITE}/{QUIZ_SLUG}/", f"{SITE}/{NAMEGEN_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + [f"{SITE}/{TWELVE_SLUG}/"] + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + ([f"{SITE}/{WHIT_SLUG}/"] if WHIT else []) + [f"{SITE}/{BUNDLE_SLUG}/", f"{SITE}/{ABOUT_SLUG}/", f"{SITE}/{CONTACT_SLUG}/", f"{SITE}/{POLICY_SLUG}/", f"{SITE}/{PRIVACY_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
+    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{ORDER_SLUG}/", f"{SITE}/{QUIZ_SLUG}/", f"{SITE}/{NAMEGEN_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/", f"{SITE}/{FREE_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + [f"{SITE}/{TWELVE_SLUG}/"] + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + ([f"{SITE}/{WHIT_SLUG}/"] if WHIT else []) + [f"{SITE}/{BUNDLE_SLUG}/", f"{SITE}/{ABOUT_SLUG}/", f"{SITE}/{CONTACT_SLUG}/", f"{SITE}/{POLICY_SLUG}/", f"{SITE}/{PRIVACY_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)
     sm += "</urlset>\n"
