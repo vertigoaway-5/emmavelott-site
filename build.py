@@ -2508,6 +2508,44 @@ def build_tracker_page():
 """
 
 
+VALENTINES_SLUG = "free-regency-valentines"
+
+
+def build_valentines_page():
+    """Lead-magnet landing page for the printable Regency valentines."""
+    url = f"{SITE}/{VALENTINES_SLUG}/"
+    title = "Free Printable Regency Valentines for Book Lovers | Emma Velott"
+    desc = "Eight free printable Regency valentine cards for book lovers, sweethearts and friends: witty lines, pretty frames, four to a page. Free when you join Emma Velott's reader list."
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{SITE}/free/valentines-preview.jpg">
+{head_assets('../')}
+</head>
+<body>
+{site_header('../')}
+<main id="main" class="section">
+  <div class="wrap narrow" style="text-align:center">
+    <img src="../free/valentines-preview.jpg" width="1632" height="2112" fetchpriority="high" alt="Printable Regency valentine cards with witty lines in pretty frames" style="width:min(320px,74vw);height:auto;border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.18);margin:0 auto 22px;display:block">
+    <h1 style="font-size:clamp(32px,4.4vw,46px);margin-bottom:12px">Free printable Regency valentines</h1>
+    <p style="font-size:1.15em;max-width:560px;margin:0 auto 6px">Eight little cards with the kind of lines a Regency hero would only dare to write. Tuck one into a book, a lunchbox or a letter.</p>
+    <p style="max-width:560px;margin:0 auto 18px">Print them on card stock, four to a page. Join my reader list and they're yours, along with a free Regency romance novella.</p>
+    {signup_box("valentines", "../", "Get the valentines free")}
+  </div>
+</main>
+{site_footer('../')}
+</body>
+</html>
+"""
+
+
 CONTACT_EMAIL = "connectwith.ea@gmail.com"
 POLICY_SLUG = "refund-policy"
 
@@ -3340,12 +3378,15 @@ def main():
         f"    <p><a class=\"btn btn-primary\" href=\"{FREE_BOOK_URL}\">Get {FREE_BOOK_TITLE} free</a></p>\n"
         "    <p style=\"margin-top:18px\">And your printable 2027 reading tracker, with the monthly reading challenge and trope bingo:</p>\n"
         "    <p><a class=\"btn\" href=\"../free/emma-velott-2027-reading-tracker.pdf\" download>Download the reading tracker (PDF)</a></p>\n"
+        "    <p style=\"margin-top:18px\">And your printable Regency valentines, eight cards to cut out and share:</p>\n"
+        "    <p><a class=\"btn\" href=\"../free/emma-velott-regency-valentines.pdf\" download>Download the valentines (PDF)</a></p>\n"
         "    <p>The price shows as $0 at checkout. Gumroad emails you the EPUB and PDF straight away.</p>\n"
         "    <p style=\"margin-top:22px\">You'll also get a short email from Gumroad asking you to confirm you want Emma's news. Tap confirm and you're on the list. Can't see it? Have a look in your Promotions or Spam folder.</p>")
     write(os.path.join(OUT, "thanks", "index.html"), build_simple("Your free book", "Your free book is ready", thanks_body))
     write(os.path.join(OUT, "welcome", "index.html"), build_simple("Your free book", "Your free book is ready", thanks_body))
     write(os.path.join(OUT, FREE_SLUG, "index.html"), build_free_page())
     write(os.path.join(OUT, TRACKER_SLUG, "index.html"), build_tracker_page())
+    write(os.path.join(OUT, VALENTINES_SLUG, "index.html"), build_valentines_page())
     if os.path.isdir("pins"):  # Pinterest pin images, served at /pins/
         shutil.copytree("pins", os.path.join(OUT, "pins"), dirs_exist_ok=True)
     if os.path.isdir("free"):  # free reader downloads (2027 reading tracker), served at /free/
@@ -3387,7 +3428,7 @@ def main():
     make_icons()
     if not os.environ.get("SKIP_COVERS"):
         make_thumbs()
-    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{ORDER_SLUG}/", f"{SITE}/{QUIZ_SLUG}/", f"{SITE}/{NAMEGEN_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/", f"{SITE}/{FREE_SLUG}/", f"{SITE}/{TRACKER_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + [f"{SITE}/{TWELVE_SLUG}/"] + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + ([f"{SITE}/{WHIT_SLUG}/"] if WHIT else []) + [f"{SITE}/{BUNDLE_SLUG}/", f"{SITE}/{ABOUT_SLUG}/", f"{SITE}/{CONTACT_SLUG}/", f"{SITE}/{POLICY_SLUG}/", f"{SITE}/{PRIVACY_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
+    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{ORDER_SLUG}/", f"{SITE}/{QUIZ_SLUG}/", f"{SITE}/{NAMEGEN_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/", f"{SITE}/{FREE_SLUG}/", f"{SITE}/{TRACKER_SLUG}/", f"{SITE}/{VALENTINES_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + [f"{SITE}/{TWELVE_SLUG}/"] + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + ([f"{SITE}/{WHIT_SLUG}/"] if WHIT else []) + [f"{SITE}/{BUNDLE_SLUG}/", f"{SITE}/{ABOUT_SLUG}/", f"{SITE}/{CONTACT_SLUG}/", f"{SITE}/{POLICY_SLUG}/", f"{SITE}/{PRIVACY_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)
     sm += "</urlset>\n"
