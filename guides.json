@@ -345,10 +345,10 @@
     "slug": "sweet-historical-romance-books",
     "nav": "Clean historical romance",
     "icon": "quill",
-    "title": "Clean Historical Romance Books: 20 Sweet Regency Reads",
+    "title": "Best Clean Historical Romance Books: 20 Sweet Regency Novels",
     "h1": "Clean Historical Romance Books",
     "kicker": "20 sweet Regency reads, with strong opinions",
-    "desc": "Looking for clean historical romance books? 20 sweet Regency reads, from scarred dukes to Christmas in Yorkshire, sorted by trope and heat level.",
+    "desc": "The best clean historical romance books and novels, with 20 sweet Regency reads sorted by trope and heat level, plus clean Regency romance authors to try next.",
     "lead": "Clean historical romance books are for readers who want every bit of the yearning, the candlelit ballrooms and the gentleman who quite forgets how to breathe when she walks in, while the bedroom door stays firmly, primly shut. Every book on this page stops at kisses or closes that door and leaves the rest to your imagination, which, let's be honest, is usually the naughtiest thing in the room anyway.",
     "lead_more": [
       "My to-be-read pile has grown large enough to need its own footman, so think of this list as the survivors. There are six of my own clean Regency romances first, because I'm an author and shamelessness is an occupational hazard, then fourteen sweet historical romance novels by other writers that I'd happily press on a stranger in a lending library. Every one comes with a heat level and my honest opinion, cushion-throwing moments included."
@@ -361,6 +361,10 @@
       [
         "others-title",
         "14 more clean reads"
+      ],
+      [
+        "authors",
+        "Clean Regency authors"
       ],
       [
         "what-clean-means",
@@ -612,6 +616,14 @@
         }
       },
       {
+        "id": "authors",
+        "h2": "Clean Regency romance authors worth knowing",
+        "paras": [
+          "If one book on this page wins your heart, the author is the next thing to follow. Georgette Heyer invented the Regency romance as we know it and kept every one of her novels clean, so she is the natural place to begin. Julie Klassen writes longer, gently mysterious Regency novels with a faith element, and her Ivy Hill books make a lovely village series. Sarah M. Eden, Martha Keyes and Josi S. Kilpack all write sweet Regency romance with plenty of humour, while Carla Kelly's naval officers and quiet heroines have a devoted following among readers who like their heroes kind.",
+          "For something a little later in the century, Mimi Matthews writes clean Victorian romance with real research behind it. And if you like banter, dukes and Christmas in equal measure, Emma Velott's own books are listed above, with a free first chapter for every title so you can test the voice before you buy."
+        ]
+      },
+      {
         "h2": "Why readers love clean Regency romance",
         "paras": [
           "Some readers simply prefer it. Others want books they can share with mothers and daughters, read on the morning commute, or bring to a book club without a disclaimer. Plenty say the slow build is the whole point, because when there are so very few touches, every single one matters.",
@@ -649,6 +661,10 @@
       {
         "q": "Where can I buy Emma Velott's books?",
         "a": "Directly from this website as EPUB and PDF ebooks that work on any device, or on Kobo."
+      },
+      {
+        "q": "Who are the best clean Regency romance authors?",
+        "a": "Georgette Heyer is the classic choice. Julie Klassen, Sarah M. Eden, Martha Keyes, Josi S. Kilpack and Carla Kelly are popular modern authors of sweet and clean Regency romance, and Emma Velott writes clean Regency and Christmas romances sold direct from her website."
       }
     ],
     "pin": "06-sweet-clean-closed-door"
@@ -899,6 +915,214 @@
       {
         "q": "Can I read a sample before buying Emma's books?",
         "a": "Yes. Every book on this site has its first chapter or prologue free to read."
+      }
+    ]
+  },
+  {
+    "slug": "fake-engagement-regency-romance",
+    "nav": "Fake engagement",
+    "icon": "ring",
+    "title": "Clean Fake Engagement Regency Romance Books",
+    "h1": "Fake Engagement Regency Romance",
+    "kicker": "A reading guide for the falsely betrothed",
+    "desc": "Clean fake engagement Regency romance, from pretend courtships to invented marriages at snowbound inns. Why readers adore the trope, and where to start.",
+    "lead": "Somebody panics at breakfast and announces a betrothal that does not exist. Somebody else, who was minding her own business and her own toast, has about four seconds to decide whether to expose him or play along. She plays along, naturally, though only on her own terms, which she will set out in writing. From there the pair of them must convince an entire drawing room that they are in love, and the trouble with performing devotion for six weeks is that the performance has a habit of getting very good.",
+    "gossip": "This column is reliably informed that a gentleman of the parish announced his engagement over the marmalade, and that the lady in question learned of it at precisely the same moment as the rest of the table. Witnesses report that she did not drop her teacup. She merely set it down, with great care, in a manner that several of the footmen described afterwards as alarming.",
+    "books_heading": "Pretend courtships and invented vows, by Emma Velott",
+    "books": [
+      {
+        "slug": "the-rake-loves-christmas",
+        "why": "The purest version of the trope I have written. A charming rake tells his formidable great-aunt that he is engaged to the vicar's daughter, who has always filed him firmly in the wrong column of her ledger. She agrees to play along until New Year's Eve, with conditions. A sleigh race and a secret he has kept for six winters make the conditions very hard to keep."
+      },
+      {
+        "slug": "the-rakish-viscounts-pretend-wife",
+        "why": "Skip the engagement entirely and go straight to the fake marriage. A governess and a rakish viscount, snowed in at a coaching inn, pose as husband and wife to save her reputation, with strict rules about which side of the one bed belongs to whom. A short novella, and the rules last roughly as long as the first candle."
+      },
+      {
+        "slug": "twelve-days-to-keep-an-earl",
+        "why": "A pretend courtship between childhood friends in a snowbound Yorkshire village. She needs a suitor to frighten off a worse one, he needs the village to forgive him by Twelfth Night, and both of them agree it is only for twelve days. Readers who like their fake dating with a cosy village and a curvy heroine should start here."
+      },
+      {
+        "slug": "the-major-stops-a-christmas-elopement",
+        "why": "The road-trip variety. A very correct lady and a very silent major chase her runaway sister north through the snow, travelling as brother and sister at one inn and as man and wife at the next, which complicates the sleeping arrangements and every other arrangement besides."
+      }
+    ],
+    "quotes": [
+      {
+        "text": "She is exceedingly correct, Aunt. It is the thing I most admire in her.",
+        "who": "Lord Sebastian, defending a fiancée who still calls him Lord Sebastian",
+        "book": "the-rake-loves-christmas"
+      },
+      {
+        "text": "And how long have we been married, Mrs. Cathcart? These details matter. The innkeeper’s wife will ask. Innkeepers’ wives always ask.",
+        "who": "Simon Cathcart, inventing a marriage",
+        "book": "the-rakish-viscounts-pretend-wife"
+      }
+    ],
+    "checklist_heading": "Signs you are reading a fake engagement romance",
+    "checklist": [
+      "Someone has announced a betrothal before consulting the bride",
+      "There is a list of rules, and the first one concerns hand-holding",
+      "A suspicious aunt is watching the couple through a lorgnette",
+      "They have agreed on a date for the engagement to end, and keep not mentioning it",
+      "One of them stopped pretending several chapters before the other noticed"
+    ],
+    "sections": [
+      {
+        "id": "why-it-works",
+        "h2": "Why the fake engagement suits the Regency so well",
+        "paras": [
+          "An engagement in 1815 was a public thing, announced in the newspapers and discussed in every drawing room before the ink was dry, so a false one carries real danger. Crying off could cost a lady her reputation and a gentleman his credit with half of London, which means the couple have every reason to keep the act going long after they would like to stop. The stakes are built into the period.",
+          "It also gives a clean romance the perfect excuse for closeness. A betrothed couple may walk out together, dance twice in an evening and sit side by side at dinner without anyone fainting. Our pair begin by doing all of this for show, and the fun lies in watching them realise, one gloved hand at a time, that the show has quietly become the truth."
+        ]
+      },
+      {
+        "id": "varieties",
+        "h2": "Pretend courtship, fake betrothal or fake marriage?",
+        "paras": [
+          "Readers use the labels loosely, though each has its own flavour. A pretend courtship is the gentlest, a few weeks of walks and dances to fool a meddling relation or frighten off an unwanted suitor. A fake betrothal raises the stakes, because once an engagement is announced, ending it causes a scandal. A fake marriage is the boldest of all, usually invented on the spot at an inn or a house party, and it tends to involve a single bedchamber and a great deal of pacing.",
+          "Georgette Heyer's Cotillion is the classic place to see a sham engagement done with wit, and it remains a favourite with clean romance readers. Emma's books cover all three versions, so you can choose your level of peril."
+        ],
+        "table": {
+          "caption": "Emma Velott's fake relationship romances at a glance",
+          "head": [
+            "Book",
+            "Version of the trope",
+            "Setting"
+          ],
+          "rows": [
+            [
+              "The Rake Loves Christmas",
+              "Fake betrothal",
+              "A snowed-in ducal house at Christmas"
+            ],
+            [
+              "The Rakish Viscount's Pretend Wife",
+              "Fake marriage",
+              "A coaching inn in a snowstorm"
+            ],
+            [
+              "Twelve Days to Keep an Earl",
+              "Pretend courtship",
+              "A Yorkshire village over Twelfth Night"
+            ],
+            [
+              "The Major Stops a Christmas Elopement",
+              "Pretend marriage on the road",
+              "Inns along the road north"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "clean",
+        "h2": "Is a fake engagement romance ever clean?",
+        "paras": [
+          "Very often, and these books are proof of it. Every title on this page is a closed-door Regency romance with a happily-ever-after, so the tension comes from stolen glances, public kisses for the benefit of the audience and the dreadful moment when one of them means it. Nothing on the page would trouble your grandmother, though she may well demand to borrow the book."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a fake engagement romance?",
+        "a": "A love story in which two people pretend to be engaged, usually to fool a family member, avoid a scandal or escape an unwanted match, and then fall in love for real. It is one of the most popular tropes in historical romance."
+      },
+      {
+        "q": "What is the best clean fake engagement Regency romance to start with?",
+        "a": "For a full Christmas romance with a rake and a vicar's daughter, start with The Rake Loves Christmas. For something short, The Rakish Viscount's Pretend Wife is a novella set over a few snowbound days at an inn."
+      },
+      {
+        "q": "Do I need to read The Whitlock Brothers in order?",
+        "a": "No. The Rake Loves Christmas is Book Two of The Whitlock Brothers, though each book has its own couple and its own happily-ever-after, so it reads perfectly well on its own."
+      },
+      {
+        "q": "Are Emma Velott's books clean?",
+        "a": "Yes. Every book is a clean, closed-door Regency romance with no explicit scenes."
+      }
+    ]
+  },
+  {
+    "slug": "second-chance-regency-romance",
+    "nav": "Second chance",
+    "icon": "rose",
+    "title": "Clean Second Chance Regency Romance Books",
+    "h1": "Second Chance Regency Romance",
+    "kicker": "A reading guide for the ones who got away",
+    "desc": "Clean second chance Regency romance, from returning soldiers to married strangers. Why readers love the trope, and which books to start with.",
+    "lead": "They loved each other once, and something went wrong. A war, a family, a letter that was never sent, a marriage made far too young for all the wrong reasons. Years later one of them walks back into the room, older and changed and maddeningly handsome about it, and the other has to decide whether the old hurt is stronger than the old feeling. Second chance romance is the trope for readers who like their longing with a long memory.",
+    "gossip": "We are told that a certain captain rode up a certain drive at midnight after an absence of five years, bringing a child, a dog and no explanation, and that a certain young lady in the hall dropped a glass of punch upon seeing him. The punch has been mopped. The young lady has not yet been seen to smile. This column will keep its readers informed.",
+    "books_heading": "Second chances, by Emma Velott",
+    "books": [
+      {
+        "slug": "the-captain-comes-home-for-christmas",
+        "why": "The classic version. A captain comes home after five years with a small girl, a dog and a tin full of letters he wrote and never posted, only to find the woman he left about to accept another man. All the ache of Persuasion, set over a snowbound New Year at Averley."
+      },
+      {
+        "slug": "the-lieutenant-courts-his-wife-for-christmas",
+        "why": "A second chance with a delicious twist. He married her out of kindness when she was seventeen and then went off to war. Eight years later he asks the handsomest woman at the ball for her name, and she has had his all along. She has come for his signature on a deed of separation, and he has one Christmas to court his own wife."
+      },
+      {
+        "slug": "a-jilted-bride-for-the-battle-scarred-duke",
+        "why": "A second chance at life more than at an old love. A bride jilted in front of half of London and a duke who came home from war with the scars both believe their stories are over. Each refuses to let the other hide, which turns out to be the beginning of everything."
+      }
+    ],
+    "quotes": [
+      {
+        "text": "He told me you'd cry. He said you'd cry and the tall one would go stiff and the yellow one would make a noise.",
+        "who": "Lottie, aged six, meeting the Whitlocks",
+        "book": "the-captain-comes-home-for-christmas"
+      },
+      {
+        "text": "That is not possible. Nobody forgets his own wife.",
+        "who": "Honor Whitlock, who has never forgotten anything",
+        "book": "the-lieutenant-courts-his-wife-for-christmas"
+      }
+    ],
+    "checklist_heading": "Signs you are reading a second chance romance",
+    "checklist": [
+      "Someone has kept a bundle of letters for far longer than is sensible",
+      "There is a dreadful misunderstanding several years in the past",
+      "The hero has come home thinner, browner and with a new scar",
+      "A well-meaning relation keeps seating them side by side at dinner",
+      "Somebody says the words you are too late, and is wrong"
+    ],
+    "sections": [
+      {
+        "id": "why-it-works",
+        "h2": "Why readers love a second chance",
+        "paras": [
+          "A second chance romance begins with history, which gives every glance and every short answer twice the weight. The reader knows these two people have already lost each other once, so each step back towards one another feels both thrilling and terribly fragile. The question is never whether they once loved each other. It is whether they can forgive the years in between.",
+          "The Regency suits the trope beautifully. Men went to sea or to the Peninsula for years at a stretch, letters went astray, and families arranged matters without asking anyone's heart for an opinion. A couple separated by duty, distance or a sensible relation is entirely believable, and so is the slow, careful business of finding their way back."
+        ]
+      },
+      {
+        "id": "persuasion",
+        "h2": "The Persuasion effect",
+        "paras": [
+          "Every second chance Regency romance owes something to Jane Austen's Persuasion, in which Anne Elliot is persuaded to refuse Captain Wentworth and meets him again eight years later. If you have read it more than once, and especially if you have read the letter more than once, this is very much your trope.",
+          "The Captain Comes Home for Christmas borrows its spirit of unspoken feeling and letters left unsent, though the captain in question also has a small girl, a dog called Major and two brothers' worth of interference to contend with."
+        ]
+      },
+      {
+        "id": "clean",
+        "h2": "Clean second chance romance",
+        "paras": [
+          "Every book on this page is clean and closed-door, with a happily-ever-after. The emotion comes from what was lost and what is risked in trying again, which is a great deal more affecting than anything that happens behind a bedchamber door."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a second chance romance?",
+        "a": "A love story about two people who were once together, or nearly together, and are separated before being given another opportunity years later. Jane Austen's Persuasion is the most famous example."
+      },
+      {
+        "q": "What is a good clean second chance Regency romance?",
+        "a": "The Captain Comes Home for Christmas is a clean second chance romance about a captain who returns after five years with a tin of letters he never posted. The Lieutenant Courts His Wife for Christmas adds a twist, as the hero must court the wife he married eight years earlier."
+      },
+      {
+        "q": "Can I read these books as standalones?",
+        "a": "Yes. Both are part of The Whitlock Brothers series, but each has its own couple and a complete happily-ever-after."
       }
     ]
   }

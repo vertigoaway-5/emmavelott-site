@@ -446,6 +446,7 @@ def site_footer(home):
     <a class="name" href="{home or './'}">Emma Velott</a>
     <ul>
       <li><a href="{home}books/">The Books</a></li>
+      <li><a href="{home}books-in-order/">Books in Order</a></li>
       <li><a href="{home}clean-duke-romance-books/">Clean Duke Romances</a></li>
       <li><a href="{home}{WHIT_SLUG}/">The Whitlock Brothers</a></li>
       <li><a href="{home}{HOLLY_SLUG}/">Hollybourne Christmas Novellas</a></li>
@@ -603,6 +604,8 @@ def build_sample(b):
         paras += f'\n      <h2 class="sample-heading">{esc(extra["heading"])}</h2>\n' + "\n".join(para(p) for p in extra["paras"])
     if b.get("series") == "hollybourne":
         also = f'Or get all three Hollybourne novellas together for ${HOLLY_PRICE:.2f} in <a href="{HOLLY_BUNDLE}">the Hollybourne Christmas set</a>.'
+    elif b.get("series") == "whitlock":
+        also = f'Or get all six Whitlock Brothers books together for ${WHIT_PRICE:.2f} in <a href="{WHIT_BUNDLE}">{WHIT_NAME}</a>.'
     else:
         also = f'Or get all three books together for ${BUNDLE_PRICE:.2f} in <a href="{BUNDLE}">the Emma Velott Regency Collection</a>.'
     return f"""<!DOCTYPE html>
@@ -813,15 +816,18 @@ HOME_CSS = """<style>
 .hhow li{padding:4px 0}
 .hfeat{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:26px 0 10px}
 .hfeat img{width:100%;height:auto;border-radius:10px}
-.hfeat h1{font-family:var(--display);font-size:clamp(28px,4.4vw,42px);line-height:1.15;margin:0 0 10px}
-.hfeat h1 .kicker{margin-bottom:8px}
+.hfeat h1.kicker{margin:0 0 8px}
+.hfeat .hhead{font-family:var(--display);font-size:clamp(28px,4.4vw,42px);line-height:1.15;margin:0 0 10px;font-weight:600}
+.hguides{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.hguides a{display:block;background:var(--card);border-radius:8px;padding:14px 16px;font-size:17px;font-weight:600;color:var(--ink);text-decoration:none}
+.hguides a:hover{text-decoration:underline}
 .hfeat p{font-size:19px;margin:0 0 18px}
 .hfeat .hero-trust{font-size:15px;color:var(--ink-soft);margin:14px 0 0}
 .hmood{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .hmood a{min-height:58px;font-size:17px;font-weight:700;border-radius:8px;padding:8px;text-align:center}
 .hm .nl-band{margin-top:40px}
 .hm .faq{max-width:40em;margin:0 auto 40px}
-@media(max-width:640px){.hfeat{grid-template-columns:1fr;text-align:center;gap:16px;padding-top:14px}.hfeat img{max-width:280px;margin:0 auto}.hs{grid-template-columns:1fr;text-align:center}.hs img{max-width:200px;margin:0 auto}.hmood{grid-template-columns:1fr}.hgrid{grid-template-columns:1fr 1fr;gap:16px 12px}.hk{padding:10px}.hk h3{font-size:16px}.hb .btn{font-size:17px;flex-basis:120px}.hk .hb .btn{min-height:50px}}
+@media(max-width:640px){.hfeat{grid-template-columns:1fr;text-align:center;gap:16px;padding-top:14px}.hfeat img{max-width:280px;margin:0 auto}.hs{grid-template-columns:1fr;text-align:center}.hs img{max-width:200px;margin:0 auto}.hmood,.hguides{grid-template-columns:1fr}.hgrid{grid-template-columns:1fr 1fr;gap:16px 12px}.hk{padding:10px}.hk h3{font-size:16px}.hb .btn{font-size:17px;flex-basis:120px}.hk .hb .btn{min-height:50px}}
 </style>"""
 
 
@@ -886,7 +892,8 @@ def home_feature():
     return f"""  <section class="hw hfeat" id="top" aria-labelledby="home-title">
     <img src="thumbs/{TWELVE_SLUG}.jpg" width="1000" height="1000" {PRIORITY}alt="The twelve books in {TWELVE_NAME}">
     <div>
-      <h1 id="home-title"><span class="kicker">Clean Regency romance by Emma Velott</span>Twelve clean Regency romances in one set.</h1>
+      <h1 class="kicker" id="home-title">Clean Regency Romance Books by Emma Velott</h1>
+      <p class="hhead">Twelve clean Regency romances in one set.</p>
       <p>Dukes, rakes and officers, with a happy ending every time. ${TWELVE_PRICE:.2f} for all twelve.</p>
       {_home_btns(TWELVE_BUNDLE, TWELVE_SLUG + '/', 'Buy the set')}
       <p class="hero-trust">Instant download &#183; Reads on Kindle &#183; <a href="{POLICY_SLUG}/">14-day refund</a></p>
@@ -922,7 +929,29 @@ def home_body():
   <div id="books"></div>
 {_home_shelf("whitlock", "The Whitlock Brothers", "Six Christmas romances. Every ebook is $5.99.", WHIT)}
 {_home_shelf("regency", "Regency romances", "Scarred dukes, a fiery widow and a snowbound inn.", CORE)}
-{_home_shelf("holly", "Hollybourne Christmas novellas", "Three novellas from one Yorkshire village.", HOLLY)}"""
+{_home_shelf("holly", "Hollybourne Christmas novellas", "Three novellas from one Yorkshire village.", HOLLY)}
+{home_guides()}"""
+
+
+HOME_GUIDE_LINKS = [
+    ("books-in-order/", "Emma Velott books in order"),
+    ("clean-christmas-regency-romance/", "Clean Christmas Regency romance"),
+    ("sweet-historical-romance-books/", "Best clean historical romance books"),
+    ("clean-romance-books-like-bridgerton/", "Clean books like Bridgerton"),
+    ("books-like-georgette-heyer/", "Books like Georgette Heyer"),
+    ("fake-engagement-regency-romance/", "Fake engagement Regency romance"),
+]
+
+
+def home_guides():
+    links = "".join(f'<a href="{h}">{t}</a>' for h, t in HOME_GUIDE_LINKS)
+    return f"""  <section class="hsec" id="guides" aria-labelledby="guides-title">
+    <div class="hw">
+      <h2 id="guides-title">Reading guides</h2>
+      <p class="sub">Not sure where to start? These might help. <a href="reading-guides/">See all the guides</a></p>
+      <div class="hguides">{links}</div>
+    </div>
+  </section>"""
 
 
 ABOUT_SLUG = "about"
@@ -931,6 +960,10 @@ ABOUT_SLUG = "about"
 def build_about_page():
     body = open("about.html", encoding="utf-8").read()
     desc = "About Emma Velott, an independent author of clean Regency romance, and why her ebooks are sold direct to readers."
+    about_ld = {"@context": "https://schema.org", "@type": "ProfilePage", "url": f"{SITE}/{ABOUT_SLUG}/",
+                "mainEntity": {"@type": "Person", "@id": SITE + "/#emma", "name": "Emma Velott", "url": SITE + "/",
+                               "jobTitle": "Author", "knowsAbout": ["Regency romance", "Clean romance", "Christmas romance"],
+                               "sameAs": [GOODREADS, "https://www.instagram.com/emmavelott/", FACEBOOK, PINTEREST]}}
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -945,6 +978,7 @@ def build_about_page():
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}/{ABOUT_SLUG}/">
 {head_assets('../')}
+<script type="application/ld+json">{json.dumps(about_ld, ensure_ascii=False)}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1182,6 +1216,18 @@ def build_book(b):
 DUKE_SLUG = "clean-duke-romance-books"
 
 
+DUKE_FAQ = [
+    ("What is a good clean duke romance to start with?",
+     "A Jilted Bride for the Battle-Scarred Duke is a slow-burn scarred duke romance, and A Fiery Widow for the Cold Duke is a grumpy duke marriage of convenience. Both are clean and closed door, with a happily-ever-after."),
+    ("Are there clean duke romances set at Christmas?",
+     "Yes. The Duke Hates Christmas is a grumpy duke Christmas romance, and Twelve Nights to Trust a Duke is a Hollybourne Christmas novella with a hidden identity and a snowbound library."),
+    ("Is a clean duke romance the same as a sweet romance?",
+     "Mostly. Readers use the words loosely, but both mean there are no explicit scenes. Emma's books keep everything behind closed doors."),
+    ("Can I read these on a Kindle?",
+     "Yes. Each ebook comes as an EPUB and a PDF, and Amazon's free Send to Kindle service adds the EPUB to your Kindle library."),
+]
+
+
 def build_duke_page():
     """Landing page for searches like 'clean duke romance books'."""
     url = f"{SITE}/{DUKE_SLUG}/"
@@ -1214,6 +1260,8 @@ def build_duke_page():
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": "Clean Duke Romance Books", "item": url}]},
+            {"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in DUKE_FAQ]},
         ],
     }
     also = ""
@@ -1268,6 +1316,23 @@ def build_duke_page():
       <h2 id="what-title" style="font-size:32px;margin-bottom:14px">What is a clean duke romance?</h2>
       <p>A clean duke romance is a love story set among the English aristocracy, usually in the Regency era of the early 1800s, where the hero is a duke and the romance stays behind closed doors. The tension comes from glances, arguments, arrangements and slow-growing trust rather than explicit scenes. Expect grand country houses, marriages of convenience, wounded or guarded dukes and heroines with more spirit than their circumstances allow.</p>
       <p>If you enjoy Bridgerton-style settings but prefer your romance sweet and swoony, these books are written for you.</p>
+    </div>
+  </section>
+  <section class="section tinted" aria-labelledby="types-title">
+    <div class="wrap narrow">
+      <h2 id="types-title" style="font-size:32px;margin-bottom:14px">Which kind of duke are you in the mood for?</h2>
+      <p><strong>The grumpy duke.</strong> Silent at breakfast, rude to callers and quietly undone by a heroine who refuses to be frightened of him. Start with <a href="../a-fiery-widow-for-the-cold-duke/">A Fiery Widow for the Cold Duke</a> or read the <a href="../grumpy-duke-romance-books/">grumpy duke reading guide</a>.</p>
+      <p><strong>The scarred duke.</strong> Home from war, hiding from society and convinced nobody could look at him twice. <a href="../a-jilted-bride-for-the-battle-scarred-duke/">A Jilted Bride for the Battle-Scarred Duke</a> is the one to read, and the <a href="../scarred-hero-romance-books/">scarred hero guide</a> has more.</p>
+      <p><strong>The Christmas duke.</strong> A man who has banned the season from his house, and the woman who arrives with a cartload of holly to change his mind. That is <a href="../the-duke-hates-christmas/">The Duke Hates Christmas</a>, Book One of The Whitlock Brothers. For a snowed-in library and a scarred stranger who goes quiet whenever the duke is mentioned, try <a href="../twelve-nights-to-trust-a-duke/">Twelve Nights to Trust a Duke</a>.</p>
+      <p><strong>The duke in a marriage of convenience.</strong> An arrangement made for sensible reasons that refuses to stay sensible. See the <a href="../marriage-of-convenience-regency-romance/">marriage of convenience guide</a>.</p>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="dfaq-title">
+    <div class="wrap narrow">
+      <h2 id="dfaq-title" style="font-size:32px;margin-bottom:14px">Questions</h2>
+      <div class="faq">
+{chr(10).join(f'        <details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in DUKE_FAQ)}
+      </div>
       <p style="margin-top:22px"><a class="btn btn-primary" href="../#how">How buying direct works</a></p>
     </div>
   </section>
@@ -1300,11 +1365,39 @@ UPCOMING_XMAS = [
 ]
 
 
+XMAS_OTHERS = [
+    ("A Yuletide Regency", "Regina Scott, Sarah M. Eden and others",
+     "Six sweet Regency Christmas novellas in one anthology, all clean, with mistletoe in plentiful supply."),
+    ("A Country Christmas", "Josi S. Kilpack, Carla Kelly and Jennifer Moore",
+     "Three clean Regency Christmas novellas from the Timeless Regency Collection."),
+    ("Carla Kelly's Christmas Collection", "Carla Kelly",
+     "Gentle, warm-hearted Regency Christmas stories from one of the most beloved names in traditional Regency romance."),
+    ("Christmas Beau", "Mary Balogh",
+     "A traditional Regency from Balogh's early years, with a hero out for revenge and a Christmas house party that has other ideas."),
+    ("An Ivy Hill Christmas", "Julie Klassen",
+     "A cosy, clean Christmas novel in Klassen's Ivy Hill village, ideal if you like a gentle faith element."),
+    ("A Holiday by Gaslight", "Mimi Matthews",
+     "A clean Victorian Christmas romance, for when you fancy a few more decades of history and a lot more gaslight."),
+]
+
+XMAS_FAQ = [
+    ("What is a clean Christmas Regency romance?",
+     "A love story set in Regency England, roughly 1811 to 1820, that takes place over the Christmas season and keeps everything behind closed doors. Expect snow, house parties, Twelfth Night balls and a happily-ever-after."),
+    ("What are the best short Christmas Regency romances?",
+     "Novellas suit the season well. Emma Velott's Hollybourne Christmas Novellas and the six Whitlock Brothers books are all clean Christmas novellas, and anthologies like A Yuletide Regency collect several short stories in one book."),
+    ("Do I need to read the Whitlock Brothers books in order?",
+     "Each book has its own couple and its own happily-ever-after, so they can be read alone. Reading them in order lets you follow the family and the gossip sheet that runs through the series."),
+    ("Can I read Emma Velott's Christmas books on a Kindle?",
+     "Yes. Each ebook comes as an EPUB and a PDF, and Amazon's free Send to Kindle service adds the EPUB to your Kindle library."),
+]
+
+
 def build_xmas_page():
+    from urllib.parse import quote_plus as _qp
     """Seasonal landing page for 'clean Christmas Regency romance' searches."""
     url = f"{SITE}/{XMAS_SLUG}/"
-    title = "Clean Christmas Regency Romance Books | Emma Velott"
-    desc = "Clean Christmas Regency romance from Emma Velott. Snowbound dukes, Yorkshire villages and Twelfth Night happily-ever-afters, plus a winter novella."
+    title = "Clean Christmas Regency Romance Books and Novellas"
+    desc = "Clean Christmas Regency romance books and novellas, from snowbound dukes to Twelfth Night in Yorkshire, plus sweet holiday Regency anthologies by other authors."
     rakish = next(b for b in BOOKS if b["slug"] == "the-rakish-viscounts-pretend-wife")
 
     upcoming = []
@@ -1341,7 +1434,10 @@ def build_xmas_page():
     ld = {
         "@context": "https://schema.org",
         "@graph": [
-            {"@type": "CollectionPage", "name": "Clean Christmas Regency Romance", "url": url, "description": desc},
+            {"@type": "CollectionPage", "name": "Clean Christmas Regency Romance Books", "url": url, "description": desc,
+             "dateModified": TODAY, "author": {"@id": SITE + "/#emma"}},
+            {"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in XMAS_FAQ]},
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": "Clean Christmas Regency Romance", "item": url}]},
@@ -1370,6 +1466,10 @@ def build_xmas_page():
 .xcard p{{margin:0 0 10px}}
 .xlist{{margin:6px 0 0;padding-left:20px}}
 .xlist li{{margin:0 0 4px}}
+.xmore li{{margin:0 0 12px}}
+.xpick{{background:var(--card);border-radius:10px;padding:24px 28px;max-width:46em;margin:28px auto 0}}
+.xpick h2{{font-size:26px;margin:0 0 10px}}
+.xpick p{{margin:0 0 10px}}
 @media (max-width:760px){{.xgrid{{grid-template-columns:1fr}}}}
 </style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -1384,9 +1484,16 @@ def build_xmas_page():
   <section class="section" style="padding-top:36px" aria-labelledby="x-title">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">Regency romance for the festive season</span>
-        <h1 id="x-title" style="font-size:clamp(36px,4.6vw,52px)">Clean Christmas Regency Romance</h1>
+        <span class="kicker">Updated for Christmas {TODAY[:4]}</span>
+        <h1 id="x-title" style="font-size:clamp(36px,4.6vw,52px)">Clean Christmas Regency Romance Books</h1>
         <p>Candlelit drawing rooms, snow on the lanes and a duke who would very much prefer to skip the whole season. Emma's Christmas Regency romances are clean and closed-door, with all the longing of the season and a happily-ever-after by Twelfth Night.</p>
+      </div>
+      <div class="xpick">
+        <h2>Which Christmas read is for you?</h2>
+        <p><strong>Want a series to binge through December?</strong> <a href="../the-duke-hates-christmas/">The Whitlock Brothers</a> runs to six linked books, starting with a grumpy duke who has banned Christmas from his house. Each one is a full novella with its own couple.</p>
+        <p><strong>Want something short and cosy?</strong> <a href="../{HOLLY_SLUG}/">The Hollybourne Christmas Novellas</a> are three quick reads set in one Yorkshire village between Christmas and Twelfth Night.</p>
+        <p><strong>Want a particular trope?</strong> Try <a href="../the-rake-loves-christmas/">The Rake Loves Christmas</a> for a fake betrothal, <a href="../the-captain-comes-home-for-christmas/">The Captain Comes Home for Christmas</a> for a second chance, or <a href="../twelve-days-to-teach-a-marquess/">Twelve Days to Teach a Marquess</a> for a governess and a charming rake. Every book has a free first chapter.</p>
+        <p><a href="../books-in-order/">See every book in reading order</a></p>
       </div>
     </div>
   </section>
@@ -1396,6 +1503,23 @@ def build_xmas_page():
       {('<div class="xgrid">' + chr(10).join(upcoming) + '</div>') if upcoming else ''}
       <div style="margin-top:40px">
       {signup_box("xmas", "../", "Hear first about new books and reader gifts" if not upcoming else "Hear first when the Christmas books are out")}
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="more-x-title">
+    <div class="wrap narrow">
+      <h2 id="more-x-title" style="font-size:32px;margin-bottom:14px">More clean Christmas Regency romance to try</h2>
+      <p>Once you've finished mine, and I do hope you'll finish mine first, these are the holiday Regency reads I'd point you to next. Each title links to Goodreads.</p>
+      <ul class="xlist xmore">
+{chr(10).join(f'        <li><a href="https://www.goodreads.com/search?q={_qp(t + " " + a)}" rel="noopener" target="_blank"><em>{esc(t)}</em></a> by {esc(a)}. {esc(n)}</li>' for t, a, n in XMAS_OTHERS)}
+      </ul>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0" aria-labelledby="xfaq-title">
+    <div class="wrap narrow">
+      <h2 id="xfaq-title" style="font-size:32px;margin-bottom:14px">Questions</h2>
+      <div class="faq">
+{chr(10).join(f'        <details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in XMAS_FAQ)}
       </div>
     </div>
   </section>
@@ -2597,6 +2721,168 @@ def write(path, text):
     open(path, "w", encoding="utf-8").write(text)
 
 
+# ---------- reading order ----------
+
+ORDER_SLUG = "books-in-order"
+
+ORDER_FAQ = [
+    ("What order should I read Emma Velott's books in?",
+     "Each book has its own couple and its own happily-ever-after, so you can start anywhere. For The Whitlock Brothers, read Books One to Six in order to follow the family. The Hollybourne novellas read best as Earl, Duke, Marquess. The three Regency romances are standalones."),
+    ("Do I have to read The Whitlock Brothers in order?",
+     "No, every book stands alone. Books One to Three follow the three Whitlock brothers over one snowed-in Christmas at Averley, and Books Four to Six follow officers from the Captain's old regiment, so reading in order gives you the family cameos and the gossip sheet as they unfold."),
+    ("How many books are in The Whitlock Brothers series?",
+     "Six. The Duke Hates Christmas, The Rake Loves Christmas, The Captain Comes Home for Christmas, The Major Stops a Christmas Elopement, The Lieutenant Courts His Wife for Christmas and The Surgeon Proposes by Christmas."),
+    ("Are Emma Velott's books clean?",
+     "Yes. Every book is a clean, closed-door Regency romance with no explicit scenes."),
+]
+
+
+def build_order_page():
+    url = f"{SITE}/{ORDER_SLUG}/"
+    title = "Emma Velott Books in Order: Whitlock Brothers and Hollybourne"
+    desc = "Every Emma Velott book in reading order, including The Whitlock Brothers series and The Hollybourne Christmas Novellas, with a free first chapter for each."
+
+    def row(n, b):
+        num = f'<span class="onum">{n}</span>' if n else ""
+        sample = f' &#183; <a href="../{b["slug"]}/sample/">Free first chapter</a>' if b["slug"] in SAMPLES else ""
+        return f"""        <li class="orow">
+          {num}<a href="../{b['slug']}/"><img src="../covers/{b['slug']}.jpg" width="500" height="800" loading="lazy" decoding="async" alt="{cover_alt(b)}"></a>
+          <div>
+            <h3><a href="../{b['slug']}/">{esc(b['title'])}</a></h3>
+            <p class="subtitle">{esc(b['subtitle'])}</p>
+            <p>{esc(b['short'])}</p>
+            <p class="small"><a href="../{b['slug']}/">Details and buy</a>{sample}</p>
+          </div>
+        </li>"""
+
+    whit = "\n".join(row(i + 1, x) for i, x in enumerate(WHIT))
+    holly = "\n".join(row(i + 1, x) for i, x in enumerate(HOLLY))
+    core = "\n".join(row("", x) for x in CORE)
+    lists = [("The Whitlock Brothers", WHIT), ("The Hollybourne Christmas Novellas", HOLLY), ("Standalone Regency romances", CORE)]
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "name": "Emma Velott Books in Order", "url": url, "description": desc, "dateModified": TODAY,
+         "author": {"@id": SITE + "/#emma"}},
+        *[{"@type": "ItemList", "name": name, "itemListOrder": "https://schema.org/ItemListOrderAscending",
+           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/{x['slug']}/", "name": x["title"]}
+                               for i, x in enumerate(items)]} for name, items in lists if items],
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in ORDER_FAQ]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Books in Order", "item": url}]}]}
+    faq = "\n".join(f"        <details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in ORDER_FAQ)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Emma Velott">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/covers/{WHIT[0]['slug'] if WHIT else CORE[0]['slug']}.jpg">
+{head_assets('../')}
+<style>
+.olist{{list-style:none;margin:0;padding:0;display:grid;gap:18px}}
+.orow{{display:grid;grid-template-columns:34px 96px 1fr;gap:16px;align-items:start;background:var(--card);border-radius:10px;padding:16px}}
+.orow img{{width:100%;height:auto;border-radius:3px 6px 6px 3px;display:block}}
+.orow h3{{font-size:22px;margin:0 0 2px}}
+.orow h3 a{{color:inherit;text-decoration:none}}
+.orow p{{margin:0 0 6px}}
+.onum{{font-family:var(--display);font-size:30px;line-height:1;color:var(--claret);text-align:center}}
+.olist.nonum .orow{{grid-template-columns:96px 1fr}}
+.ojump{{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 0}}
+.ojump a{{border:2px solid var(--green);color:var(--green);background:#fffdf8;border-radius:8px;padding:10px 16px;font-weight:700;text-decoration:none}}
+.ojump a:hover{{background:var(--green);color:#fffdf8}}
+@media(max-width:560px){{.orow{{grid-template-columns:26px 72px 1fr;gap:12px;padding:12px}}.olist.nonum .orow{{grid-template-columns:72px 1fr}}.orow h3{{font-size:18px}}}}
+</style>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{site_header('../')}
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>&#8250;</span>Books in Order</nav>
+  </div>
+  <section class="section" style="padding-top:36px" aria-labelledby="order-title">
+    <div class="wrap narrow">
+      <div class="section-head">
+        <span class="kicker">A reading order for every book</span>
+        <h1 id="order-title" style="font-size:clamp(34px,4.4vw,48px)">Emma Velott Books in Order</h1>
+        <p>Every book stands on its own, with its own couple and its own happily-ever-after, so you can begin wherever the cover catches your eye. If you like to do things properly, here is the order I'd read them in.</p>
+        <div class="ojump"><a href="#whitlock">The Whitlock Brothers</a><a href="#hollybourne">Hollybourne</a><a href="#standalones">Standalones</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0" id="whitlock" aria-labelledby="ow-title">
+    <div class="wrap narrow">
+      <h2 id="ow-title">The Whitlock Brothers series in order</h2>
+      <p>Six linked Christmas romances. Books One to Three follow the three freckled Whitlock brothers over one snowed-in Christmas at Averley Park. Books Four to Six follow three officers from the Captain's old regiment, each over a Christmas of his own, with the Whitlocks never far away. <a href="../{WHIT_SLUG}/">Get all six in one set</a>.</p>
+      <ol class="olist">
+{whit}
+      </ol>
+    </div>
+  </section>
+  <section class="section" id="hollybourne" aria-labelledby="oh-title">
+    <div class="wrap narrow">
+      <h2 id="oh-title">The Hollybourne Christmas Novellas in order</h2>
+      <p>Three short novellas set in one Yorkshire dale village between Christmas 1815 and Twelfth Night 1816. Each reads alone, though the village cameos land best in this order. <a href="../{HOLLY_SLUG}/">See the series and the three-book set</a>.</p>
+      <ol class="olist">
+{holly}
+      </ol>
+    </div>
+  </section>
+  <section class="section" id="standalones" aria-labelledby="os-title">
+    <div class="wrap narrow">
+      <h2 id="os-title">Standalone Regency romances</h2>
+      <p>Two duke romances and a snowbound novella, readable in any order. <a href="../{BUNDLE_SLUG}/">Get all three together</a>.</p>
+      <ul class="olist nonum">
+{core}
+      </ul>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0" aria-labelledby="ofaq-title">
+    <div class="wrap narrow">
+      <h2 id="ofaq-title">Questions</h2>
+      <div class="faq">
+{faq}
+      </div>
+      <p style="margin-top:22px;text-align:center"><a class="btn btn-primary" href="../{TWELVE_SLUG}/">Get all {len(TWELVE)} books in one set</a></p>
+    </div>
+  </section>
+</main>
+{site_footer('../')}
+</body>
+</html>
+"""
+
+
+REDIRECTS = {
+    "books/emma-velott-collection": f"{SITE}/{BUNDLE_SLUG}/",
+    "l": SITE + "/",
+}
+
+
+def build_redirect(target):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved | Emma Velott</title>
+<link rel="canonical" href="{target}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={target}">
+</head>
+<body><p>This page has moved. <a href="{target}">Continue to the new page</a>.</p></body>
+</html>
+"""
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     if not os.environ.get("SKIP_COVERS"):
@@ -2609,6 +2895,7 @@ def main():
     write(os.path.join(OUT, BOOKS_SLUG, "index.html"), build_books_page())
     write(os.path.join(OUT, DUKE_SLUG, "index.html"), build_duke_page())
     write(os.path.join(OUT, XMAS_SLUG, "index.html"), build_xmas_page())
+    write(os.path.join(OUT, ORDER_SLUG, "index.html"), build_order_page())
     if HOLLY:
         write(os.path.join(OUT, HOLLY_SLUG, "index.html"), build_holly_page())
     if ALL_BUNDLE and HOLLY:
@@ -2627,6 +2914,9 @@ def main():
     if GUIDES:
         write(os.path.join(OUT, GUIDES_SLUG, "index.html"), build_guides_hub())
     write(os.path.join(OUT, "404.html"), build_404())
+    # Old addresses Google still requests: send them on to the right page.
+    for old_path, target in REDIRECTS.items():
+        write(os.path.join(OUT, old_path, "index.html"), build_redirect(target))
     thanks_body = (
         "    <p>Thank you for joining Emma's readers. Here is your free book.</p>\n"
         f"    <p><a class=\"btn btn-primary\" href=\"{FREE_BOOK_URL}\">Get {FREE_BOOK_TITLE} free</a></p>\n"
@@ -2673,7 +2963,7 @@ def main():
     make_icons()
     if not os.environ.get("SKIP_COVERS"):
         make_thumbs()
-    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + [f"{SITE}/{TWELVE_SLUG}/"] + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + ([f"{SITE}/{WHIT_SLUG}/"] if WHIT else []) + [f"{SITE}/{BUNDLE_SLUG}/", f"{SITE}/{ABOUT_SLUG}/", f"{SITE}/{CONTACT_SLUG}/", f"{SITE}/{POLICY_SLUG}/", f"{SITE}/{PRIVACY_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
+    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{ORDER_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + [f"{SITE}/{TWELVE_SLUG}/"] + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + ([f"{SITE}/{WHIT_SLUG}/"] if WHIT else []) + [f"{SITE}/{BUNDLE_SLUG}/", f"{SITE}/{ABOUT_SLUG}/", f"{SITE}/{CONTACT_SLUG}/", f"{SITE}/{POLICY_SLUG}/", f"{SITE}/{PRIVACY_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)
     sm += "</urlset>\n"
