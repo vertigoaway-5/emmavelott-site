@@ -127,6 +127,9 @@ def page_title(b):
 
 # ---------- shared pieces ----------
 
+# Shown under the buy buttons. Gumroad adds tax at checkout once the reader gives a ZIP code or country.
+TAX_NOTE = "Tax may be added at checkout."
+
 META_PIXEL_ID = "1181112837681717"
 BUNDLE = "https://emmavelott.gumroad.com/l/emma-velott-collection"
 BUNDLE_PRICE = 12.99
@@ -1168,7 +1171,7 @@ def build_book(b):
         {offer}
         {sample_link(b)}
         {audio_block(b)}
-        <p class="small">Secure checkout through Gumroad. {'Your book is emailed to you on 5 December 2026.' if b.get('preorder') else 'Your download link is emailed to you straight away.'}</p>
+        <p class="small">Secure checkout through Gumroad. {'Your book is emailed to you on 5 December 2026.' if b.get('preorder') else 'Your download link is emailed to you straight away.'} {TAX_NOTE}</p>
         <p class="hook">{esc(b['hook'])}</p>
         <div class="bp-blurb">
 {blurb}
@@ -1691,7 +1694,7 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
           <span class="all-price"><s>${full:.2f}</s>${price:.2f}<b>Save {save}%</b></span>
           <a class="btn btn-primary all-cta" href="{bundle}">{cta}</a>
         </div>
-        <p class="all-fine">Emailed to you straight away &#183; Reads on Kindle, Kobo, iPad and phone &#183; <a href="../{POLICY_SLUG}/">14-day refund</a></p>"""
+        <p class="all-fine">Emailed to you straight away &#183; Reads on Kindle, Kobo, iPad and phone &#183; <a href="../{POLICY_SLUG}/">14-day refund</a><br>{TAX_NOTE}</p>"""
     items = "\n".join(
         f"""        <a class="all-item" href="../{b['slug']}/">
           <img src="../covers/{b['slug']}.jpg" width="500" height="800" loading="lazy" alt="">
@@ -1770,7 +1773,7 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
       </ol>
       <div style="text-align:center;margin-top:34px">
         <a class="btn btn-primary all-cta" href="{bundle}">{cta}</a>
-        <p class="all-fine">${price:.2f} &#183; <a href="../{POLICY_SLUG}/">14-day refund</a></p>
+        <p class="all-fine">${price:.2f} &#183; <a href="../{POLICY_SLUG}/">14-day refund</a><br>{TAX_NOTE}</p>
       </div>
     </div>
   </section>"""
@@ -1907,7 +1910,7 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
         <p class="all-price"><s>${full:.2f}</s>${price:.2f}<b>Save {save}%</b></p>
         {"" if lean else f'<p class="all-lead">{lead}</p>'}
         <a class="btn btn-primary all-cta" href="{bundle}">{cta}</a>
-        <p class="all-fine">Emailed to you straight away &#183; Secure checkout &#183; <a href="../{POLICY_SLUG}/">14-day refund</a></p>
+        <p class="all-fine">Emailed to you straight away &#183; Secure checkout &#183; <a href="../{POLICY_SLUG}/">14-day refund</a><br>{TAX_NOTE}</p>
         {f'<div class="pp-blurb" id="pp-blurb" aria-live="polite"><p class="all-lead">{lead}</p></div>' if lean else ""}
         <ul class="pp-points" id="pp-points">
           <li>{n_books.capitalize()} complete ebooks, each with its own happily ever after</li>
@@ -3417,11 +3420,11 @@ def main():
                          "", "The six Whitlock Brothers romances", solo=True, count="six"))
     all_set = None
     if ALL_BUNDLE and HOLLY:
-        all_set = {"bundle": ALL_BUNDLE, "full": f"{ALL_FULL:.2f}", "price": f"{ALL_PRICE:.2f}", "save": str(ALL_SAVE),
+        all_set = {"name": ALL_NAME, "bundle": ALL_BUNDLE, "full": f"{ALL_FULL:.2f}", "price": f"{ALL_PRICE:.2f}", "save": str(ALL_SAVE),
                    "covers": ALL_COVER_ORDER, "line": "Three Regency romances and three Christmas novellas"}
     twelve = None
     if WHIT and ALL_BUNDLE and HOLLY:
-        twelve = {"bundle": TWELVE_BUNDLE, "full": f"{TWELVE_FULL:.2f}", "price": f"{TWELVE_PRICE:.2f}", "save": str(TWELVE_SAVE), "six": f"{ALL_PRICE:.2f}",
+        twelve = {"name": TWELVE_NAME, "bundle": TWELVE_BUNDLE, "full": f"{TWELVE_FULL:.2f}", "price": f"{TWELVE_PRICE:.2f}", "save": str(TWELVE_SAVE), "six": f"{ALL_PRICE:.2f}",
                   "sets": [ALL_BUNDLE, WHIT_BUNDLE], "covers": [WHIT[0]["slug"], CORE[0]["slug"], WHIT[1]["slug"], HOLLY[0]["slug"], WHIT[2]["slug"], CORE[1]["slug"]]}
     js = js.replace("__SETS__", json.dumps(sets, ensure_ascii=False)).replace("__ALL__", json.dumps(all_set, ensure_ascii=False)).replace("__TWELVE__", json.dumps(twelve, ensure_ascii=False))
     write(os.path.join(OUT, "bundle-upsell.js"), js)

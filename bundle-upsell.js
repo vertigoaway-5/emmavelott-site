@@ -8,6 +8,8 @@
    "No thanks, just this book" carries on to the original checkout, and only then does the
    site's tracking (InitiateCheckout / begin_checkout) fire for that book.
    A reader who clicks a three-book set instead is offered all six books (once per session).
+   Gumroad keeps earlier picks in its cart, so a reader could pay for the same book twice.
+   See "Double-charge check" below for how that is caught.
    The __PLACEHOLDERS__ are filled in by build.py from books.json and the BUNDLE settings. */
 (function () {
   // One entry per bundle: the Emma Velott Regency Collection and the Hollybourne Christmas set.
@@ -53,6 +55,98 @@
     return u.toString();
   }
 
+  // ---- Double-charge check ----
+  // Every book or set sent to Gumroad's cart is remembered here (30 days, like the cart itself).
+  // We can't see the cart, so a reader may have removed or already bought it: wording stays an "if".
+  var CART = 'ev_sent_to_cart', WHAT = {};   // permalink -> {name, books: [permalinks], url}
+  function put(url, name, keys) { WHAT[perm(url)] = { name: name, books: keys, url: url }; }
+  (function () {
+    var every = [], six = [];
+    SETS.forEach(function (s) {
+      var keys = Object.keys(s.books);
+      keys.forEach(function (k) { WHAT[k] = { name: s.books[k].title, books: [k] }; });
+      put(s.bundle, s.name, keys);
+      every = every.concat(keys);
+      if (!s.solo) six = six.concat(keys);
+    });
+    if (ALL0) put(ALL0.bundle, ALL0.name, six);
+    if (TWELVE) put(TWELVE.bundle, TWELVE.name, every);
+  })();
+  // Links with a discount code on the end are the free novella, which costs nothing twice.
+  function paidPerm(href) { return /\/l\/[^/?#]+\/[^/?#]+/.test(href) ? null : perm(href); }
+  function sent() {
+    try {
+      var p = JSON.parse(localStorage.getItem(CART) || '{}'), now = Date.now();
+      return Object.keys(p).filter(function (k) { return WHAT[k] && now - p[k] < 30 * DAY; });
+    } catch (e) { return []; }
+  }
+  function within(a, b) { return WHAT[a].books.every(function (k) { return WHAT[b].books.indexOf(k) > -1; }); }
+  function em(k) { return '<em>' + WHAT[k].name + '</em>'; }
+  // The biggest set already picked that holds everything in k.
+  function heldBy(k) {
+    return sent().filter(function (s) { return s !== k && within(k, s); })
+      .sort(function (x, y) { return WHAT[y].books.length - WHAT[x].books.length; })[0] || null;
+  }
+  // Smaller picks that k would charge for a second time.
+  function repeats(k) { return sent().filter(function (s) { return s !== k && within(s, k); }); }
+  function names(list) {
+    var n = list.map(em);
+    return n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] : n[0];
+  }
+  // Line for the bottom of an offer, when a set in it holds something picked earlier.
+  function cartNote(offered) {
+    var r = repeats(offered);
+    return r.length ? '<p class="evu-note">You picked ' + names(r) + ' earlier. If you choose a set that includes ' + (r.length > 1 ? 'them' : 'it') +
+      ', press Remove beside ' + (r.length > 1 ? 'them' : 'it') + ' at checkout so you only pay once.</p>' : '';
+  }
+  // Remember a link only when it really opens checkout (offers stop the click before it gets here).
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="gumroad.com/l/"]'), k = a && paidPerm(a.href);
+    if (!k || !WHAT[k]) return;
+    try { var p = JSON.parse(localStorage.getItem(CART) || '{}'); p[k] = Date.now(); localStorage.setItem(CART, JSON.stringify(p)); } catch (x) {}
+  }, true);
+
+  // A set's checkout link, keeping the ad's UTM tags from the link that was clicked.
+  function withTags(fromHref, base) {
+    var u = new URL(base);
+    try { new URL(fromHref).searchParams.forEach(function (v, k) { if (/^utm_/.test(k)) u.searchParams.set(k, v); }); } catch (e) {}
+    return u.toString();
+  }
+  function openCheck(link, k, set, dupes) {
+    addCss();
+    var one = WHAT[k].books.length === 1, them = dupes.length > 1 ? 'them' : 'it';
+    var back = document.createElement('div');
+    back.className = 'evu-back';
+    back.setAttribute('role', 'dialog');
+    back.setAttribute('aria-modal', 'true');
+    back.setAttribute('aria-labelledby', 'evu-title');
+    back.innerHTML = '<div class="evu"><button type="button" class="evu-x" aria-label="Close">&times;</button>' +
+      (set ?
+        '<h3 id="evu-title" class="evu-top">' + (one ? 'This book is' : 'These books are') + ' already in your set.</h3>' +
+        '<p>You picked ' + em(set) + ' earlier, and ' + (one ? 'this book is' : 'these books are') + ' part of it.</p>' +
+        '<a class="evu-yes" href="' + withTags(link.href, WHAT[set].url) + '">Go to my set</a>' +
+        '<button type="button" class="evu-no">Buy ' + (one ? 'this book' : 'these') + ' instead</button>' +
+        '<p class="evu-note">Switching? Press Remove beside the set at checkout so you only pay once.</p>'
+      :
+        '<h3 id="evu-title" class="evu-top">This set includes ' + (dupes.length > 1 || WHAT[dupes[0]].books.length > 1 ? 'books' : 'a book') + ' you picked earlier.</h3>' +
+        '<p>If ' + names(dupes) + ' ' + (dupes.length > 1 ? 'are' : 'is') + ' still in your cart, press Remove beside ' + them + ' at checkout so you only pay once.</p>' +
+        '<button type="button" class="evu-yes evu-go">Continue to checkout</button>') +
+      '</div>';
+    document.body.appendChild(back);
+    requestAnimationFrame(function () { back.classList.add('on'); });
+    back.querySelector('.evu-yes').focus();
+    function close() { back.remove(); document.removeEventListener('keydown', esc); link.focus(); }
+    function esc(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', esc);
+    back.querySelector('.evu-x').onclick = close;
+    back.addEventListener('click', function (e) { if (e.target === back) close(); });
+    back.querySelector('.evu-no,.evu-go').onclick = function () { close(); passthrough = true; link.click(); passthrough = false; };
+  }
+  function addCss() {
+    if (document.getElementById('evu-css')) return;
+    var st = document.createElement('style'); st.id = 'evu-css'; st.textContent = css; document.head.appendChild(st);
+  }
+
   var css =
     '.evu-back{position:fixed;inset:0;background:rgba(30,26,22,.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:18px;opacity:0;transition:opacity .2s}' +
     '.evu-back.on{opacity:1}' +
@@ -89,8 +183,11 @@
     '.evu-tag{position:absolute;top:-9px;left:14px;background:var(--claret,#7a2e33);color:#fbf0dc;font:700 10.5px/1 var(--body,Arial);letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:20px}' +
     '.evu-yes{display:block;background:var(--green,#2f4a3f);color:#fff;font:700 16px/1 var(--body,Arial);padding:17px 20px;border-radius:6px;text-decoration:none;margin:0 0 12px;transition:background .2s}' +
     '.evu-yes:hover{background:var(--green-2,#3c5c4f);color:#fff}' +
-    '.evu-note{font-size:13px!important;margin:12px 0 0!important;color:#8a8076!important}' +
-    '.evu-no{background:none;border:0;font:400 14.5px var(--body,Arial);color:#7d746b;text-decoration:underline;cursor:pointer;padding:6px}' +
+    '.evu-note{font-size:15px!important;margin:14px 0 0!important;color:var(--ink-soft,#544c45)!important}' +
+    '.evu-no{display:block;width:100%;box-sizing:border-box;background:#fff;border:1.5px solid var(--green,#2f4a3f);border-radius:6px;font:700 16px/1.2 var(--body,Arial);color:var(--green,#2f4a3f);cursor:pointer;padding:15px 20px}' +
+    '.evu-no:hover{background:#f1f4f0}' +
+    'button.evu-yes{width:100%;border:0;cursor:pointer}' +
+    '.evu .evu-top{padding:14px 12px 0}' +
     '@media (max-height:600px){.evu{padding-top:24px}.evu-covers{height:110px;margin-bottom:10px}.evu-covers img{width:62px;height:93px}.evu-covers:not(.evu-six) img:nth-child(2){width:72px;height:108px}.evu-six{height:84px}.evu-six img{width:50px;height:75px}.evu p{margin-bottom:12px}}' +
     '@media (max-width:480px){.evu{padding:30px 20px 22px}.evu h3{font-size:23px}.evu-six img{width:54px;height:81px;margin:0 -6px}.evu-opt{padding:14px 13px}.evu-best{padding-top:21px}.evu-opt b{font-size:16.5px}.evu-opt u{font-size:17px}}';
 
@@ -112,11 +209,9 @@
         title = (COUNT === 'three' ? 'Add the third book' : 'Get the whole set') + ' for <em>just ' + money(bundle - singles) + ' more.</em>';
         body = 'You already picked ' + names + '. For ' + money(bundle) + ' you get all ' + COUNT + ', this one included.';
       }
-      note = '<p class="evu-note">Switching? Remove the single books from your Gumroad cart so you only pay for the bundle.</p>';
     }
-    if (!document.getElementById('evu-css')) {
-      var st = document.createElement('style'); st.id = 'evu-css'; st.textContent = css; document.head.appendChild(st);
-    }
+    note = cartNote(perm(ALL ? ALL.bundle : BUNDLE));
+    addCss();
     var back = document.createElement('div');
     back.className = 'evu-back';
     back.setAttribute('role', 'dialog');
@@ -169,9 +264,7 @@
   function upSeen() { try { return sessionStorage.getItem('ev_all_offer_seen') === '1'; } catch (e) { return false; } }
   function openUpgrade(link, set) {
     try { sessionStorage.setItem('ev_all_offer_seen', '1'); } catch (e) {}
-    if (!document.getElementById('evu-css')) {
-      var st = document.createElement('style'); st.id = 'evu-css'; st.textContent = css; document.head.appendChild(st);
-    }
+    addCss();
     var extra = money(parseFloat(ALL.price) - parseFloat(set.price)).replace(/\.00$/, '');
     var back = document.createElement('div');
     back.className = 'evu-back';
@@ -189,7 +282,7 @@
         '<p>Six Emma Velott romances in one set, the three in ' + set.name + ' included.</p>' +
         '<div class="evu-price"><s>$' + ALL.full + '</s>$' + ALL.price + '<span>SAVE ' + ALL.save + '%</span></div>' +
         '<a class="evu-yes" href="' + bundleUrl(link.href, ALL.bundle, 'upsell-3to6') + '">Yes, I want all six</a>' +
-        '<button type="button" class="evu-no">No thanks, just these three</button>' +
+        '<button type="button" class="evu-no">No thanks, just these three</button>' + cartNote(perm(ALL.bundle)) +
       '</div>';
     document.body.appendChild(back);
     requestAnimationFrame(function () { back.classList.add('on'); });
@@ -211,9 +304,7 @@
   function twSeen() { try { return sessionStorage.getItem('ev_twelve_offer_seen') === '1'; } catch (e) { return false; } }
   function openTwelve(link) {
     try { sessionStorage.setItem('ev_twelve_offer_seen', '1'); } catch (e) {}
-    if (!document.getElementById('evu-css')) {
-      var st = document.createElement('style'); st.id = 'evu-css'; st.textContent = css; document.head.appendChild(st);
-    }
+    addCss();
     var extra = money(parseFloat(TWELVE.price) - parseFloat(TWELVE.six)).replace(/\.00$/, '');
     var back = document.createElement('div');
     back.className = 'evu-back';
@@ -231,7 +322,7 @@
         '<p>Get both six-book sets together. Twelve clean Regency romances, the six you picked included.</p>' +
         '<div class="evu-price"><s>$' + TWELVE.full + '</s>$' + TWELVE.price + '<span>SAVE ' + TWELVE.save + '%</span></div>' +
         '<a class="evu-yes" href="' + bundleUrl(link.href, TWELVE.bundle, 'upsell-6to12') + '">Yes, I want all twelve</a>' +
-        '<button type="button" class="evu-no">No thanks, just these six</button>' +
+        '<button type="button" class="evu-no">No thanks, just these six</button>' + cartNote(perm(TWELVE.bundle)) +
       '</div>';
     document.body.appendChild(back);
     requestAnimationFrame(function () { back.classList.add('on'); });
@@ -258,20 +349,29 @@
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest('a[href*="gumroad.com/l/"]');
     if (!a || a.closest('.evu')) return;
-    var here = perm(a.href), set = null, i;
+    var here = perm(a.href), set = null, i, pay = paidPerm(a.href), held;
+    if (pay && WHAT[pay] && !passthrough && !e.defaultPrevented && (held = heldBy(pay))) {
+      e.preventDefault(); e.stopPropagation(); openCheck(a, pay, held, []); return;
+    }
+    // Opens the reminder when this set would go to checkout with no offer in front of it.
+    function remind() {
+      var d = pay && WHAT[pay] && !passthrough && !e.defaultPrevented ? repeats(pay) : [];
+      if (d.length) { e.preventDefault(); e.stopPropagation(); openCheck(a, pay, null, d); }
+    }
     if (TWELVE && !passthrough && !e.defaultPrevented && !twSeen() && TWELVE.sets.some(function (b) { return a.href.indexOf(b) === 0; })) {
       e.preventDefault(); e.stopPropagation(); openTwelve(a); return;
     }
-    if (ALL0 && a.href.indexOf(ALL0.bundle) === 0) { for (i = 0; i < SETS.length; i++) { use(SETS[i]); forget(); } return; }
+    if (ALL0 && a.href.indexOf(ALL0.bundle) === 0) { for (i = 0; i < SETS.length; i++) { use(SETS[i]); forget(); } remind(); return; }
     for (i = 0; i < SETS.length; i++) {
       if (a.href.indexOf(SETS[i].bundle) === 0) {
         use(SETS[i]); forget();
         if (ALL && !passthrough && !e.defaultPrevented && !upSeen()) { e.preventDefault(); e.stopPropagation(); openUpgrade(a, SETS[i]); }
+        else remind();
         return;
       }
     }
     for (i = 0; i < SETS.length; i++) { if (here && SETS[i].books[here]) set = SETS[i]; }
-    if (!set) return;   // not one of our single books: no offer
+    if (!set) { remind(); return; }   // not one of our single books: no offer
     use(set);
     if (passthrough || e.defaultPrevented) { if (here) remember(here); return; }
     var others = Object.keys(picks()).filter(function (k) { return k !== here; });
