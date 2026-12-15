@@ -151,7 +151,7 @@ TWELVE = CORE + HOLLY + WHIT
 TWELVE_SLUG = "emma-velott-twelve-book-collection"
 TWELVE_NAME = "The Emma Velott Twelve-Book Collection"
 TWELVE_BUNDLE = "https://emmavelott.gumroad.com/l/emma-velott-twelve-book-collection"
-TWELVE_PRICE = 39.99
+TWELVE_PRICE = 34.99
 TWELVE_FULL = round(sum(float(x["price"]) for x in TWELVE), 2)
 TWELVE_SAVE = int(100 * (1 - TWELVE_PRICE / TWELVE_FULL))
 SET_SKU[TWELVE_SLUG] = "EV-AHYQQ"
@@ -1687,8 +1687,10 @@ def build_holly_page():
 # ---------- The Complete Emma Velott Collection (all six books, ad landing page) ----------
 
 def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cover_slugs, item_slugs, price, full, save,
-                   bundle, cta, slogan, inside_lead, smaller, reviews_from, lean=False):
-    """Landing page for a Gumroad bundle (the six-book set or the three-book Collection)."""
+                   bundle, cta, slogan, inside_lead, smaller, reviews_from, lean=False, offer_only=False):
+    """Landing page for a Gumroad bundle (the six-book set or the three-book Collection).
+    offer_only: covers do not link to the book pages and blurbs sit behind "Read more",
+    so ad visitors stay on the offer."""
     url = f"{SITE}/{slug}/"
     by_slug = {b["slug"]: b for b in BOOKS}
     order = [by_slug[x] for x in cover_slugs if x in by_slug]
@@ -1701,6 +1703,8 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
             {"@type": "ListItem", "position": 2, "name": product_name.split(":")[0], "item": url}]},
     ]}
     covers = "\n".join(f'        <a href="../{b["slug"]}/"><img src="../covers/{b["slug"]}.jpg" width="500" height="800" alt="{cover_alt(b)}"{" " + PRIORITY.strip() if i < 3 else ""}></a>' for i, b in enumerate(order))
+    if offer_only:
+        covers = re.sub(r"</?a\b[^>]*>", "", covers)
     buy = f"""<div class="all-buy">
           <span class="all-price"><s>${full:.2f}</s>${price:.2f}<b>Save {save}%</b></span>
           <a class="btn btn-primary all-cta" href="{bundle}">{cta}</a>
@@ -1737,12 +1741,14 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
         slides = "\n".join(
             f'            <div class="gal-slide" data-cap="{esc(b["title"])}"><a class="big" href="../{b["slug"]}/"><img src="../covers/{b["slug"]}.jpg" width="500" height="800" loading="lazy" decoding="async" alt="{cover_alt(b)}"></a></div>'
             for b in item_books)
+        if offer_only:
+            slides = re.sub(r'<a class="big"[^>]*>', '<span class="big">', slides).replace("</a>", "</span>")
         def _blurb_html(b):
             paras = b["blurb"] if isinstance(b["blurb"], list) else [str(b["blurb"])]
             body = "".join(f"<p>{esc(x)}</p>" for x in paras)
             return (f'<h2 class="pb-title">{esc(b["title"])}</h2>'
                     f'<p class="pb-hook">{esc(b["hook"].strip(chr(8220) + chr(8221)))}</p>{body}'
-                    f'<a class="pb-more" href="../{b["slug"]}/">See this book&#8217;s details</a>')
+                    + ("" if offer_only else f'<a class="pb-more" href="../{b["slug"]}/">See this book&#8217;s details</a>'))
         blurb_tpls = "\n".join(f'        <template class="pb-tpl">{_blurb_html(b)}</template>' for b in item_books)
         media_html = f"""<div class="gal" id="gal">
           <div class="gal-track" tabindex="0" aria-label="Book covers, swipe or use the arrows">
@@ -1766,10 +1772,13 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
             <p class="b">{esc(_sent(b))}</p>
           </div>
         </article>""" for b in item_books)
+        if offer_only:
+            cards = re.sub(r'<a href="[^"]*">(<img [^>]*>)</a>', r"\1", cards)
+            cards = re.sub(r'<p class="b">(.*?)</p>', r'<details class="cat-more"><summary>Read more</summary><p class="b">\1</p></details>', cards, flags=re.S)
         inside_html = f"""  <section class="section cat-sec" aria-labelledby="all-inside-title">
     <div class="wrap">
       <div class="section-head"><h2 id="all-inside-title">The {n_books} books in this set</h2></div>
-      <div class="cat">
+      <div class="cat{' cat-compact' if offer_only else ''}">
 {cards}
       </div>
     </div>
@@ -1877,8 +1886,8 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
 .gal-track::-webkit-scrollbar{{display:none}}
 .gal-slide{{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center}}
 .gal-slide .pp-covers{{width:100%}}
-.gal-slide a.big{{width:62%;max-width:330px}}
-.gal-slide a.big img{{width:100%;height:auto;border-radius:3px 6px 6px 3px;box-shadow:0 14px 22px -10px rgba(0,0,0,.6)}}
+.gal-slide .big{{width:62%;max-width:330px}}
+.gal-slide .big img{{width:100%;height:auto;border-radius:3px 6px 6px 3px;box-shadow:0 14px 22px -10px rgba(0,0,0,.6)}}
 .gal-btn{{position:absolute;top:calc(50% - 46px);width:46px;height:46px;border-radius:50%;border:0;background:#fbf3e6;color:#2b2622;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}}
 .gal-prev{{left:-12px}}
 .gal-next{{right:-12px}}
@@ -1894,8 +1903,16 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
 .cat-hook{{font-family:var(--display);font-style:italic;font-size:19px;color:var(--green);margin:0 0 10px}}
 .cat-tropes{{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--claret);margin:0 0 12px}}
 .cat-card p.b{{margin:0;font-size:18px}}
-@media (max-width:820px){{.lean .pp-covers.pp-n6{{grid-template-columns:repeat(3,1fr);gap:8px;width:66%;margin:0 auto}}.gal-slide a.big{{width:44%}}.gal-prev{{left:-6px}}.gal-next{{right:-6px}}}}
+@media (max-width:820px){{.lean .pp-covers.pp-n6{{grid-template-columns:repeat(3,1fr);gap:8px;width:66%;margin:0 auto}}.gal-slide .big{{width:44%}}.gal-prev{{left:-6px}}.gal-next{{right:-6px}}}}
 @media (max-width:640px){{.cat-card{{grid-template-columns:1fr;text-align:center;padding:22px 18px}}.cat-card img{{max-width:220px;margin:0 auto}}}}
+.lean .pp-covers.pp-n12{{grid-template-columns:repeat(4,1fr);gap:10px;width:82%;margin:0 auto}}
+.cat-compact{{gap:16px}}
+.cat-compact .cat-card{{grid-template-columns:130px 1fr;gap:22px;padding:18px;text-align:left}}
+.cat-compact .cat-card img{{margin:0}}
+.cat-more summary{{cursor:pointer;font-weight:600;color:var(--claret);font-size:17px;padding:8px 0}}
+.cat-more p.b{{padding-top:4px}}
+@media (max-width:820px){{.lean .pp-covers.pp-n12{{gap:7px;width:70%;margin:0 auto}}}}
+@media (max-width:640px){{.cat-compact .cat-card{{grid-template-columns:92px 1fr;gap:16px;padding:16px}}.cat-compact .cat-card h3{{font-size:21px}}.cat-compact .cat-hook{{font-size:17px}}.cat-compact .cat-tropes{{font-size:12px;margin-bottom:4px}}}}
 .pp-blurb{{margin:24px 0 0}}
 .pp-blurb .all-lead{{margin:0}}
 .pp-blurb p{{margin:0 0 12px}}
@@ -1967,13 +1984,13 @@ def build_twelve_page():
         TWELVE_SLUG, TWELVE_SLUG, TWELVE_NAME + ": twelve clean Regency romances",
         "The Emma Velott Twelve-Book Collection | Twelve Clean Regency Romances",
         "Twelve clean Regency romances by Emma Velott in one set: The Whitlock Brothers, three Regency romances and three Hollybourne Christmas novellas. EPUB and PDF.",
-        "Best value &#183; both six-book sets together", "Twelve clean Regency romances. <em>One set.</em>",
-        "Dukes, rakes, officers and the ladies who will not be managed. Both six-book collections, delivered together, for less than the price of seven books.",
-        slugs[:6], slugs,
-        TWELVE_PRICE, TWELVE_FULL, TWELVE_SAVE, TWELVE_BUNDLE, "Buy", "Twelve books for less than the price of seven.",
+        "Best value &#183; all twelve books", "Twelve clean Regency romances. <em>One set.</em>",
+        "Dukes, rakes, officers and the ladies who will not be managed. All twelve books, delivered together, for less than the price of six.",
+        slugs, slugs,
+        TWELVE_PRICE, TWELVE_FULL, TWELVE_SAVE, TWELVE_BUNDLE, "Buy", "Twelve books for less than the price of six.",
         "The six Whitlock Brothers Christmas romances, three Regency romances and three Hollybourne Christmas novellas. Clean, closed-door, and every one ends happily.",
         f'Prefer a smaller set? <a href="../{WHIT_SLUG}/">{WHIT_NAME}</a> and <a href="../{ALL_SLUG}/">{ALL_NAME}</a> are ${ALL_PRICE:.2f} each.',
-        {b["slug"] for b in TWELVE}, lean=True)
+        {b["slug"] for b in TWELVE}, lean=True, offer_only=True)
 
 
 def build_whit_page():
