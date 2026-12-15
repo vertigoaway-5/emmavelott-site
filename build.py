@@ -2051,11 +2051,11 @@ def build_binge_page():
 .xb-list h3{{font-size:23px;margin:0 0 6px}}
 .xb-list p{{margin:0 0 6px;font-size:18px;line-height:1.5}}
 .xb-list cite{{font-size:16px;color:var(--claret)}}
-.xb-sample{{text-align:center;margin:36px 0 0}}
+.xb-sample{{margin:16px 0 0;font-size:16px}}
 .xb-sample a{{color:var(--claret);font-weight:600}}
 .xb-how{{margin:0 auto;max-width:560px;padding-left:26px}}
 .xb-how li{{padding:6px 0}}
-.xb-end{{text-align:center;margin-top:30px}}
+.xb-end{{text-align:center;margin-top:36px}}
 .xb-end .btn-gold{{margin:0 auto;background:var(--claret);color:#fff}}
 .xb-end .btn-gold:hover{{background:var(--claret-2)}}
 .lean-mast{{padding:16px 0 10px}}
@@ -2076,7 +2076,7 @@ def build_binge_page():
 @media (max-width:640px){{.xb,.xb-list p{{font-size:18px}}.xb-list li{{grid-template-columns:88px 1fr;gap:16px}}.xb .section{{padding:42px 0}}}}
 </style>
 </head>
-<body>
+<body data-quick>
 <a class="skip" href="#main">Skip to content</a>
 {lean_header('../')}
 <main id="main" class="xb">
@@ -2086,13 +2086,13 @@ def build_binge_page():
         <h1 id="xb-title">Your Christmas binge read</h1>
         <p>Six clean Regency romances. One set.</p>
       </div>
-      <div class="xb-covers">
+      <a class="xb-covers" href="{WHIT_BUNDLE}" aria-label="Get all six books">
 {covers}
-      </div>
+      </a>
       <div class="xb-buy">
         <p class="xb-price"><s>${WHIT_FULL:.2f}</s>${WHIT_PRICE:.2f}<span>Save {WHIT_SAVE}%</span></p>
         <a class="btn btn-gold" href="{WHIT_BUNDLE}">Get all six books</a>
-        <p class="xb-fine">Ebooks, emailed to you straight away.<br>Read on Kindle, Kobo, iPad or phone.</p>
+        <p class="xb-fine">Ebooks, emailed to you straight away.<br>Read on Kindle, Kobo, iPad or phone.<br>Secure checkout. Full refund within 14 days.</p>
       </div>
     </div>
   </section>
@@ -2102,7 +2102,10 @@ def build_binge_page():
       <ul class="xb-list">
 {rows}
       </ul>
-      {sample}
+      <div class="xb-end">
+        <a class="btn btn-gold" href="{WHIT_BUNDLE}">Get all six for ${WHIT_PRICE:.2f}</a>
+        {sample}
+      </div>
     </div>
   </section>
   <section class="section tinted" aria-labelledby="xb-reviews">
@@ -2129,7 +2132,7 @@ def build_binge_page():
   </section>
 </main>
 {sticky_buy("All six books", f"{WHIT_PRICE:.2f}", WHIT_BUNDLE, "Buy now", f"{WHIT_FULL:.2f}")}
-<footer class="xb-foot">Questions? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> &#183; <a href="../{PRIVACY_SLUG}/">Privacy</a> &#183; <a href="../">emmavelott.com</a></footer>
+<footer class="xb-foot">Questions? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> &#183; <a href="../{PRIVACY_SLUG}/">Privacy</a></footer>
 </body>
 </html>
 """

@@ -358,7 +358,8 @@
       var d = pay && WHAT[pay] && !passthrough && !e.defaultPrevented ? repeats(pay) : [];
       if (d.length) { e.preventDefault(); e.stopPropagation(); openCheck(a, pay, null, d); }
     }
-    if (TWELVE && !passthrough && !e.defaultPrevented && !twSeen() && TWELVE.sets.some(function (b) { return a.href.indexOf(b) === 0; })) {
+    // A page marked data-quick (the Christmas ad landing page) goes straight to payment, with no twelve-book offer.
+    if (TWELVE && !document.body.hasAttribute('data-quick') && !passthrough && !e.defaultPrevented && !twSeen() && TWELVE.sets.some(function (b) { return a.href.indexOf(b) === 0; })) {
       e.preventDefault(); e.stopPropagation(); openTwelve(a); return;
     }
     if (ALL0 && a.href.indexOf(ALL0.bundle) === 0) { for (i = 0; i < SETS.length; i++) { use(SETS[i]); forget(); } remind(); return; }
