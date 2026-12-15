@@ -156,7 +156,7 @@ TWELVE_FULL = round(sum(float(x["price"]) for x in TWELVE), 2)
 TWELVE_SAVE = int(100 * (1 - TWELVE_PRICE / TWELVE_FULL))
 SET_SKU[TWELVE_SLUG] = "EV-AHYQQ"
 # Book pages whose checkout offer is the twelve-book or six-book set (instead of six only).
-OFFER_6_12 = {"a-jilted-bride-for-the-battle-scarred-duke"}
+OFFER_6_12 = {x["slug"] for x in CORE + HOLLY}
 assert TWELVE_PRICE < 6 * min(float(x["price"]) for x in BOOKS), "twelve-book set no longer costs less than six singles: reword the 6-12 offer in bundle-upsell.js"
 # Headline of the checkout offer. Only true while the set costs less than four single books.
 assert ALL_PRICE < 4 * min(float(x["price"]) for x in BOOKS), "six-book set no longer costs less than four singles: reword ALL_SLOGAN"
