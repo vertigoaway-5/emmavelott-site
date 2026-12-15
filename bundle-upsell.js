@@ -1,8 +1,6 @@
 /* Bundle offer at checkout.
-   When a reader clicks a single book's Gumroad buy link, show a short offer first with two
-   choices: all six books (the Complete Emma Velott Collection) or the matching three-book
-   bundle (the Emma Velott Regency Collection, or the Hollybourne Christmas set for a Hollybourne
-   novella). Shown once per browser session, and shown again when a
+   When a reader clicks a single book's Gumroad buy link, show a short offer first: the six-book
+   set that book belongs to. The three-book sets are never offered here. Shown once per browser session, and shown again when a
    reader who already picked a different book (it is sitting in their Gumroad cart) picks
    another, because by then the bundle costs about the same or less than the singles.
    Pages marked data-offer="6-12" (OFFER_6_12 in build.py) offer all twelve or six books instead.
@@ -14,9 +12,9 @@
    The __PLACEHOLDERS__ are filled in by build.py from books.json and the BUNDLE settings. */
 (function () {
   // One entry per bundle: the Emma Velott Regency Collection and the Hollybourne Christmas set.
-  // A single book is only ever offered the bundle it belongs to.
+  // A book in a three-book bundle is offered ALL (six books); a Whitlock book is offered its own set.
   var SETS = __SETS__;
-  var ALL = __ALL__;   // the six-book set, offered beside every three-book bundle
+  var ALL = __ALL__;   // the six-book set, offered to single-book and three-book buyers
   var TWELVE = __TWELVE__;   // the twelve-book set, offered to anyone buying a six-book set
   var ALL0 = ALL;      // Whitlock books are offered only their own set, so ALL is switched off for them
   var BUNDLE, FULL, PRICE, SAVE, COVERS, BOOKS, COPY, NAME, COUNT;
@@ -45,7 +43,7 @@
   function markSeen() { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} }
 
   // Keeps the ad's own utm_content (so a sale still shows which ad brought the reader)
-  // and adds which offer was taken on the end: "--upsell-all6" or "--upsell-set3".
+  // and adds which offer was taken on the end, such as "--upsell-all6".
   function bundleUrl(fromHref, base, mark) {
     var u = new URL(base), ad = '';
     try {
@@ -195,7 +193,7 @@
   function openOffer(link, others) {
     markSeen();
     var here = perm(link.href), chosen = others.concat([here]).filter(function (k) { return BOOKS[k]; });
-    var singles = chosen.reduce(function (t, k) { return t + BOOKS[k].price; }, 0), bundle = parseFloat(PRICE);
+    var singles = chosen.reduce(function (t, k) { return t + BOOKS[k].price; }, 0), bundle = parseFloat(ALL ? ALL.price : PRICE), count = ALL ? 'six' : COUNT;
     var kicker = 'Before you go',
         title = ALL ? COPY.titleAll : COPY.title,
         body = ALL ? COPY.bodyAll : COPY.body,
@@ -213,10 +211,10 @@
       kicker = 'A better deal';
       if (singles >= bundle) {
         title = 'The bundle is <em>' + money(singles - bundle) + ' cheaper</em> than buying these separately.';
-        body = 'You already picked ' + names + '. Get all ' + COUNT + ' together for ' + money(bundle) + ' instead.';
+        body = 'You already picked ' + names + '. Get all ' + count + ' together for ' + money(bundle) + ' instead.';
       } else {
-        title = (COUNT === 'three' ? 'Add the third book' : 'Get the whole set') + ' for <em>just ' + money(bundle - singles) + ' more.</em>';
-        body = 'You already picked ' + names + '. For ' + money(bundle) + ' you get all ' + COUNT + ', this one included.';
+        title = (count === 'three' ? 'Add the third book' : ALL ? 'Get all six books' : 'Get the whole set') + ' for <em>just ' + money(bundle - singles) + ' more.</em>';
+        body = 'You already picked ' + names + '. For ' + money(bundle) + ' you get all ' + count + ', this one included.';
       }
     }
     note = cartNote(perm(big ? TWELVE.bundle : ALL ? ALL.bundle : BUNDLE));
@@ -245,14 +243,8 @@
             '<u><s>$' + ALL.full + '</s>$' + ALL.price + '<em>SAVE ' + ALL.save + '%</em></u></a>' +
         '</div>'
         : ALL ?
-        '<div class="evu-opts">' +
-          '<a class="evu-opt evu-best evu-yes-all" href="' + bundleUrl(link.href, ALL.bundle, 'upsell-all6') + '"><span class="evu-tag">Best value</span>' +
-            '<b>All six books</b><i>' + ALL.line + '</i>' +
-            '<u><s>$' + ALL.full + '</s>$' + ALL.price + '<em>SAVE ' + ALL.save + '%</em></u></a>' +
-          '<a class="evu-opt evu-yes-set" href="' + bundleUrl(link.href, BUNDLE, 'upsell-set3') + '">' +
-            '<b>' + COPY.three + '</b><i>' + NAME + '</i>' +
-            '<u><s>$' + FULL + '</s>$' + PRICE + '<em>SAVE ' + SAVE + '%</em></u></a>' +
-        '</div>'
+        '<div class="evu-price"><s>$' + ALL.full + '</s>$' + ALL.price + '<span>SAVE ' + ALL.save + '%</span></div>' +
+        '<a class="evu-yes" href="' + bundleUrl(link.href, ALL.bundle, 'upsell-all6') + '">Yes, I want all six</a>'
         :
         '<div class="evu-price"><s>$' + FULL + '</s>$' + PRICE + '<span>SAVE ' + SAVE + '%</span></div>' +
         '<a class="evu-yes" href="' + bundleUrl(link.href, BUNDLE, 'upsell-set3') + '">Yes, I want all ' + COUNT + '</a>') +

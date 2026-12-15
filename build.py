@@ -155,7 +155,7 @@ TWELVE_PRICE = 34.99
 TWELVE_FULL = round(sum(float(x["price"]) for x in TWELVE), 2)
 TWELVE_SAVE = int(100 * (1 - TWELVE_PRICE / TWELVE_FULL))
 SET_SKU[TWELVE_SLUG] = "EV-AHYQQ"
-# Book pages whose checkout offer is the twelve-book or six-book set (instead of six or three).
+# Book pages whose checkout offer is the twelve-book or six-book set (instead of six only).
 OFFER_6_12 = {"a-jilted-bride-for-the-battle-scarred-duke"}
 assert TWELVE_PRICE < 6 * min(float(x["price"]) for x in BOOKS), "twelve-book set no longer costs less than six singles: reword the 6-12 offer in bundle-upsell.js"
 # Headline of the checkout offer. Only true while the set costs less than four single books.
@@ -3593,7 +3593,7 @@ def main():
         return {"key": key, "solo": solo, "count": count, "name": name, "bundle": bundle, "full": f"{full:.2f}", "price": f"{price:.2f}", "save": str(save), "covers": covers,
                 "books": {x["buy"].rstrip("/").rsplit("/l/", 1)[1]: {"slug": x["slug"], "title": x["title"], "price": float(x["price"])} for x in books},
                 "copy": {"title": title, "body": body, "titleAll": title_all, "three": three,
-                         "bodyAll": "Take all six books, or just the three in this set. This book is included either way."}}
+                         "bodyAll": "Three Regency romances and three Christmas novellas in one set, this book included."}}
     sets = [_set("", "The Emma Velott Regency Collection", BUNDLE, BUNDLE_FULL, BUNDLE_PRICE, BUNDLE_SAVE, BUNDLE_COVER_ORDER, CORE,
                  "Why stop at one duke when you could have <em>all three love stories?</em>",
                  "Get all three Regency romances in one bundle, this book included.",
