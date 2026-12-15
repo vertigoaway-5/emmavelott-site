@@ -155,6 +155,9 @@ TWELVE_PRICE = 34.99
 TWELVE_FULL = round(sum(float(x["price"]) for x in TWELVE), 2)
 TWELVE_SAVE = int(100 * (1 - TWELVE_PRICE / TWELVE_FULL))
 SET_SKU[TWELVE_SLUG] = "EV-AHYQQ"
+# Book pages whose checkout offer is the twelve-book or six-book set (instead of six or three).
+OFFER_6_12 = {"a-jilted-bride-for-the-battle-scarred-duke"}
+assert TWELVE_PRICE < 6 * min(float(x["price"]) for x in BOOKS), "twelve-book set no longer costs less than six singles: reword the 6-12 offer in bundle-upsell.js"
 # Headline of the checkout offer. Only true while the set costs less than four single books.
 assert ALL_PRICE < 4 * min(float(x["price"]) for x in BOOKS), "six-book set no longer costs less than four singles: reword ALL_SLOGAN"
 ALL_SLOGAN = "Six books for <em>less than the price of four.</em>"
@@ -1076,6 +1079,7 @@ def build_home():
 # ---------- book pages ----------
 
 def build_book(b):
+    offer_attr = ' data-offer="6-12"' if b["slug"] in OFFER_6_12 else ""
     url = f"{SITE}/{b['slug']}/"
     img = f"{SITE}/covers/{b['slug']}.jpg"
     in_holly = b.get("series") == "hollybourne"
@@ -1163,7 +1167,7 @@ def build_book(b):
 {head_assets('../')}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
-<body>
+<body{offer_attr}>
 <a class="skip" href="#main">Skip to content</a>
 {site_header('../')}
 <main id="main">

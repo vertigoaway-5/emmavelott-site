@@ -5,6 +5,7 @@
    novella). Shown once per browser session, and shown again when a
    reader who already picked a different book (it is sitting in their Gumroad cart) picks
    another, because by then the bundle costs about the same or less than the singles.
+   Pages marked data-offer="6-12" (OFFER_6_12 in build.py) offer all twelve or six books instead.
    "No thanks, just this book" carries on to the original checkout, and only then does the
    site's tracking (InitiateCheckout / begin_checkout) fire for that book.
    A reader who clicks a three-book set instead is offered all six books (once per session).
@@ -199,7 +200,15 @@
         title = ALL ? COPY.titleAll : COPY.title,
         body = ALL ? COPY.bodyAll : COPY.body,
         note = '';
-    if (others.length) {
+    var big = ALL && TWELVE && document.body.getAttribute('data-offer') === '6-12';
+    if (big) {
+      title = 'Twelve books for <em>less than the price of six.</em>';
+      body = 'Take all twelve books, or the six in ' + ALL.name + '. This book is included either way.';
+    }
+    if (big && others.length) {
+      kicker = 'A better deal';
+      body = 'You already picked ' + others.map(function (k) { return '<em>' + BOOKS[k].title + '</em>'; }).join(' and ') + '. Both sets include ' + (others.length > 1 ? 'them' : 'it') + ', and this book too.';
+    } else if (others.length) {
       var names = others.map(function (k) { return '<em>' + BOOKS[k].title + '</em>'; }).join(' and ');
       kicker = 'A better deal';
       if (singles >= bundle) {
@@ -210,7 +219,7 @@
         body = 'You already picked ' + names + '. For ' + money(bundle) + ' you get all ' + COUNT + ', this one included.';
       }
     }
-    note = cartNote(perm(ALL ? ALL.bundle : BUNDLE));
+    note = cartNote(perm(big ? TWELVE.bundle : ALL ? ALL.bundle : BUNDLE));
     addCss();
     var back = document.createElement('div');
     back.className = 'evu-back';
@@ -221,12 +230,21 @@
       '<div class="evu">' +
         '<button type="button" class="evu-x" aria-label="Close">&times;</button>' +
         '<div class="evu-covers' + (ALL || COVERS.length > 3 ? ' evu-six' : '') + '" aria-hidden="true">' +
-          (ALL ? ALL.covers : COVERS).map(function (s) { return '<img src="/covers/' + s + '.jpg" alt="">'; }).join('') +
+          (big ? TWELVE.covers : ALL ? ALL.covers : COVERS).map(function (s) { return '<img src="/covers/' + s + '.jpg" alt="">'; }).join('') +
         '</div>' +
         '<p class="evu-k">' + kicker + '</p>' +
         '<h3 id="evu-title">' + title + '</h3>' +
         '<p>' + body + '</p>' +
-        (ALL ?
+        (big ?
+        '<div class="evu-opts">' +
+          '<a class="evu-opt evu-best evu-yes-twelve" href="' + bundleUrl(link.href, TWELVE.bundle, 'upsell-all12') + '"><span class="evu-tag">Best value</span>' +
+            '<b>All twelve books</b><i>The six below, plus the six Whitlock Brothers romances</i>' +
+            '<u><s>$' + TWELVE.full + '</s>$' + TWELVE.price + '<em>SAVE ' + TWELVE.save + '%</em></u></a>' +
+          '<a class="evu-opt evu-yes-all" href="' + bundleUrl(link.href, ALL.bundle, 'upsell-all6') + '">' +
+            '<b>Six books</b><i>' + ALL.line + '</i>' +
+            '<u><s>$' + ALL.full + '</s>$' + ALL.price + '<em>SAVE ' + ALL.save + '%</em></u></a>' +
+        '</div>'
+        : ALL ?
         '<div class="evu-opts">' +
           '<a class="evu-opt evu-best evu-yes-all" href="' + bundleUrl(link.href, ALL.bundle, 'upsell-all6') + '"><span class="evu-tag">Best value</span>' +
             '<b>All six books</b><i>' + ALL.line + '</i>' +
