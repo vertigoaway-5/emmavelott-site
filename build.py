@@ -50,6 +50,7 @@ HOLLY_SAVE = int(100 * (1 - HOLLY_PRICE / HOLLY_FULL)) if HOLLY else 0
 WHIT = [b for b in BOOKS if b.get("series") == "whitlock"]
 WHIT_SLUG = "whitlock-brothers-collection"
 WHIT_NAME = "The Whitlock Brothers Collection"
+BINGE_SLUG = "christmas-binge-read"  # landing page for the "Christmas video 1" Meta ad
 WHIT_BUNDLE = "https://emmavelott.gumroad.com/l/whitlock-brothers-collection"
 WHIT_PRICE = 21.49
 WHIT_FULL = round(sum(float(x["price"]) for x in WHIT), 2)
@@ -193,6 +194,8 @@ if HOLLY:
     GUMROAD_PRODUCTS[HOLLY_BUNDLE.rsplit("/l/", 1)[1]] = {"id": HOLLY_SLUG, "name": HOLLY_NAME, "value": HOLLY_PRICE}
 if ALL_BUNDLE and HOLLY:
     GUMROAD_PRODUCTS[ALL_BUNDLE.rsplit("/l/", 1)[1]] = {"id": ALL_SLUG, "name": ALL_NAME, "value": ALL_PRICE}
+if WHIT:
+    GUMROAD_PRODUCTS[WHIT_BUNDLE.rsplit("/l/", 1)[1]] = {"id": WHIT_SLUG, "name": WHIT_NAME, "value": WHIT_PRICE}
 
 # Which product each page on this site shows, keyed by the page's path.
 # Used for ViewContent (Meta) and view_item (GA4), with the same IDs as InitiateCheckout.
@@ -202,6 +205,8 @@ if HOLLY:
     PAGE_PRODUCTS[HOLLY_SLUG] = GUMROAD_PRODUCTS[HOLLY_BUNDLE.rsplit("/l/", 1)[1]]
 if ALL_BUNDLE and HOLLY:
     PAGE_PRODUCTS[ALL_SLUG] = GUMROAD_PRODUCTS[ALL_BUNDLE.rsplit("/l/", 1)[1]]
+if WHIT:
+    PAGE_PRODUCTS[WHIT_SLUG] = PAGE_PRODUCTS[BINGE_SLUG] = GUMROAD_PRODUCTS[WHIT_BUNDLE.rsplit("/l/", 1)[1]]
 
 # Sale attribution.
 # 1. When a visitor arrives with UTM tags (or a Meta/Bing/Pinterest click ID),
@@ -1980,6 +1985,156 @@ def build_whit_page():
         set(slugs), lean=True)
 
 
+def build_binge_page():
+    """Landing page for the "Christmas video 1" Meta ad. It repeats the video: same headline, same
+    covers in the same order, one offer. Kept out of Google, because the Whitlock set page is the one to rank."""
+    url = f"{SITE}/{BINGE_SLUG}/"
+    title = "Your Christmas Binge Read | The Whitlock Brothers by Emma Velott"
+    desc = "Six clean Regency Christmas romances in one set. EPUB and PDF, delivered by email."
+    lines = {
+        "the-duke-hates-christmas": "A duke who hates Christmas",
+        "the-rake-loves-christmas": "A wicked rake",
+        "the-captain-comes-home-for-christmas": "A captain coming home",
+        "the-major-stops-a-christmas-elopement": "A major in pursuit",
+        "the-lieutenant-courts-his-wife-for-christmas": "A lieutenant courting his own wife",
+        "the-surgeon-proposes-by-christmas": "A surgeon with a deadline",
+    }
+    covers = "\n".join(f'        <img src="../covers/{b["slug"]}.jpg" width="500" height="800" alt="{cover_alt(b)}" {PRIORITY.strip() if i < 3 else ""}>' for i, b in enumerate(WHIT))
+    rows = "\n".join(f"""        <li>
+          <img src="../covers/{b['slug']}.jpg" width="500" height="800" loading="lazy" decoding="async" alt="">
+          <div><h3>{lines[b['slug']]}</h3><p>{esc(b['hook'].strip(chr(8220) + chr(8221)))}</p><cite>{esc(b['title'])}</cite></div>
+        </li>""" for b in WHIT)
+    # These are reviews of Emma's earlier books, and the heading and captions say so.
+    picks = [("@readwithamy84", "the-rakish-viscounts-pretend-wife"), ("@be_bookish_book_", "a-jilted-bride-for-the-battle-scarred-duke"),
+             ("@the.data.reader", "a-fiery-widow-for-the-cold-duke")]
+    names = {b["slug"]: b["title"] for b in BOOKS}
+    chosen = [r for who, slug in picks for r in REVIEWS if r["name"] == who and r["book"] == slug]
+    quotes = "\n".join(f"""        <figure class="review"><blockquote>&#8220;{esc(r['quote'])}&#8221;</blockquote><figcaption>{esc(r['name'])}, about <em>{esc(names[r['book']])}</em></figcaption></figure>""" for r in chosen)
+    first = WHIT[0]["slug"]
+    sample = f'<p class="xb-sample">Want a taste first? <a href="../{first}/sample/">Read the opening of Book One free</a></p>' if first in SAMPLES else ""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Emma Velott">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/thumbs/{WHIT_SLUG}.jpg">
+{head_assets('../')}
+<style>
+.xb{{font-size:19px}}
+.xb-hero{{background:#5a1a1f;color:#fbf3e6;padding:48px 0 56px}}
+.xb-grid{{display:grid;grid-template-columns:1fr 1.05fr;gap:12px 60px;align-items:center;grid-template-areas:"head covers" "buy covers";grid-template-rows:auto 1fr}}
+.xb-head{{grid-area:head;align-self:end}}
+.xb-covers{{grid-area:covers;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}}
+.xb-buy{{grid-area:buy;align-self:start}}
+.xb-covers img{{width:100%;border-radius:2px 5px 5px 2px;box-shadow:0 12px 20px -10px rgba(0,0,0,.65)}}
+.xb h1{{color:#fff;font-size:clamp(34px,5vw,58px);margin:0 0 14px}}
+.xb-head p{{margin:0;font-size:21px;line-height:1.5}}
+.xb-price{{font-family:var(--display);font-size:42px;line-height:1;margin:14px 0 18px}}
+.xb-price s{{font:400 20px var(--body);color:#e3c9bd;margin-right:10px}}
+.xb-price span{{font:600 17px var(--body);color:var(--gold-soft);margin-left:10px;white-space:nowrap}}
+.xb .btn-gold{{display:flex;background:var(--gold-soft);color:#2b2622;font-size:21px;font-weight:700;min-height:62px;max-width:440px}}
+.xb .btn-gold:hover{{background:#e6cd98}}
+.xb-fine{{font-size:16px;margin:14px 0 0}}
+.xb .section{{padding:56px 0}}
+.xb .section-head{{margin-bottom:32px}}
+.xb-list{{list-style:none;margin:0 auto;padding:0;max-width:980px;display:grid;grid-template-columns:1fr 1fr;gap:30px 44px}}
+.xb-list li{{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:start}}
+.xb-list img{{width:100%;border-radius:2px 4px 4px 2px}}
+.xb-list h3{{font-size:23px;margin:0 0 6px}}
+.xb-list p{{margin:0 0 6px;font-size:18px;line-height:1.5}}
+.xb-list cite{{font-size:16px;color:var(--claret)}}
+.xb-sample{{text-align:center;margin:36px 0 0}}
+.xb-sample a{{color:var(--claret);font-weight:600}}
+.xb-how{{margin:0 auto;max-width:560px;padding-left:26px}}
+.xb-how li{{padding:6px 0}}
+.xb-end{{text-align:center;margin-top:30px}}
+.xb-end .btn-gold{{margin:0 auto;background:var(--claret);color:#fff}}
+.xb-end .btn-gold:hover{{background:var(--claret-2)}}
+.lean-mast{{padding:16px 0 10px}}
+.lean-mast .name{{font-size:clamp(32px,5vw,44px);margin:0 0 4px}}
+.xb-foot{{text-align:center;font-size:16px;color:#f3ecdd;padding:26px 20px 34px}}
+.xb-foot a{{color:#f3ecdd}}
+.has-sticky .xb-foot{{padding-bottom:110px}}
+@media (max-width:820px){{
+.xb-hero{{padding:22px 0 34px}}
+.xb-grid{{grid-template-columns:1fr;grid-template-areas:"head" "covers" "buy";grid-template-rows:auto;gap:16px;text-align:center;justify-items:center}}
+.xb h1{{margin-bottom:8px}}
+.xb-head p{{font-size:18px}}
+.xb-covers{{gap:8px;width:76%;max-width:400px}}
+.xb-buy{{width:100%;max-width:440px}}
+.xb-price{{margin:4px 0 14px;font-size:36px}}
+.xb-list{{grid-template-columns:1fr;max-width:560px}}
+}}
+@media (max-width:640px){{.xb,.xb-list p{{font-size:18px}}.xb-list li{{grid-template-columns:88px 1fr;gap:16px}}.xb .section{{padding:42px 0}}}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{lean_header('../')}
+<main id="main" class="xb">
+  <section class="xb-hero" aria-labelledby="xb-title">
+    <div class="wrap xb-grid">
+      <div class="xb-head">
+        <h1 id="xb-title">Your Christmas binge read</h1>
+        <p>Six clean Regency romances. One set.</p>
+      </div>
+      <div class="xb-covers">
+{covers}
+      </div>
+      <div class="xb-buy">
+        <p class="xb-price"><s>${WHIT_FULL:.2f}</s>${WHIT_PRICE:.2f}<span>Save {WHIT_SAVE}%</span></p>
+        <a class="btn btn-gold" href="{WHIT_BUNDLE}">Get all six books</a>
+        <p class="xb-fine">Ebooks, emailed to you straight away.<br>Read on Kindle, Kobo, iPad or phone.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="xb-books">
+    <div class="wrap">
+      <div class="section-head"><h2 id="xb-books">Who will you fall for first?</h2></div>
+      <ul class="xb-list">
+{rows}
+      </ul>
+      {sample}
+    </div>
+  </section>
+  <section class="section tinted" aria-labelledby="xb-reviews">
+    <div class="wrap">
+      <div class="section-head"><h2 id="xb-reviews">Readers on Emma&#8217;s earlier romances</h2></div>
+      <div class="reviews">
+{quotes}
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="xb-how">
+    <div class="wrap">
+      <div class="section-head"><h2 id="xb-how">How it works</h2></div>
+      <ol class="xb-how">
+        <li>Press the button and pay by card or PayPal.</li>
+        <li>All six books arrive by email straight away, as EPUB and PDF.</li>
+        <li>Make some tea and start with the duke.</li>
+      </ol>
+      <div class="xb-end">
+        <a class="btn btn-gold" href="{WHIT_BUNDLE}">Get all six books</a>
+        <p class="xb-fine">${WHIT_PRICE:.2f} for the set. <a href="../{POLICY_SLUG}/">14-day refund</a>. {TAX_NOTE}</p>
+      </div>
+    </div>
+  </section>
+</main>
+{sticky_buy("All six books", f"{WHIT_PRICE:.2f}", WHIT_BUNDLE, "Buy now", f"{WHIT_FULL:.2f}")}
+<footer class="xb-foot">Questions? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> &#183; <a href="../{PRIVACY_SLUG}/">Privacy</a> &#183; <a href="../">emmavelott.com</a></footer>
+</body>
+</html>
+"""
+
+
 def build_collection_page():
     core = [b["slug"] for b in CORE]
     return build_set_page(
@@ -3362,6 +3517,7 @@ def main():
     write(os.path.join(OUT, BUNDLE_SLUG, "index.html"), build_collection_page())
     if WHIT:
         write(os.path.join(OUT, WHIT_SLUG, "index.html"), build_whit_page())
+        write(os.path.join(OUT, BINGE_SLUG, "index.html"), build_binge_page())
         write(os.path.join(OUT, TWELVE_SLUG, "index.html"), build_twelve_page())
     write(os.path.join(OUT, POLICY_SLUG, "index.html"), build_policy_page())
     write(os.path.join(OUT, PRIVACY_SLUG, "index.html"), build_privacy_page())
