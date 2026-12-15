@@ -319,18 +319,24 @@ BUNDLE_FULL = round(sum(float(x["price"]) for x in CORE), 2)
 BUNDLE_SAVE = int(100 * (1 - BUNDLE_PRICE / BUNDLE_FULL))
 
 
-def bundle_feature():
+def stack_cover(slug, prefix=""):
+    """One cover in a set banner, linked to its own book page."""
+    b = next(x for x in BOOKS if x["slug"] == slug)
+    return f'      <a href="{prefix}{slug}/"><img src="{prefix}covers/{slug}.jpg" width="500" height="800" alt="{cover_alt(b)}"></a>'
+
+
+def bundle_feature(prefix=""):
     """Home-page bundle feature, placed straight under the hero."""
-    covers = "\n".join(f'      <img src="covers/{s}.jpg" width="500" height="800" alt="">' for s in BUNDLE_COVER_ORDER)
+    covers = "\n".join(stack_cover(s, prefix) for s in BUNDLE_COVER_ORDER)
     by_slug = {x["slug"]: x for x in BOOKS}
     items = "\n".join(
         f'        <li>{esc(by_slug[s]["title"])} <i>&#183; {esc(", ".join(t.lower() for t in by_slug[s]["tropes"][:2]))}</i></li>'
         for s in [BUNDLE_COVER_ORDER[1], BUNDLE_COVER_ORDER[0], BUNDLE_COVER_ORDER[2]] if s in by_slug)  # centre book listed first
     return f"""  <section class="evb" id="bundle" aria-labelledby="bundle-title">
   <div class="wrap"><div class="evb-card">
-    <div class="evb-stack" aria-hidden="true">
+    <div class="evb-stack">
 {covers}
-      <div class="evb-seal"><small>Save</small><strong>{BUNDLE_SAVE}%</strong></div>
+      <div class="evb-seal" aria-hidden="true"><small>Save</small><strong>{BUNDLE_SAVE}%</strong></div>
     </div>
     <div>
       <p class="evb-kicker">The Emma Velott Regency Collection</p>
@@ -340,7 +346,7 @@ def bundle_feature():
 {items}
       </ul>
       <div class="evb-buy"><span class="evb-price"><s>${BUNDLE_FULL:.2f}</s>${BUNDLE_PRICE:.2f}</span><a class="btn-gold" href="{BUNDLE}">Get all three books</a></div>
-      <p class="evb-fine">Kindle-friendly EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly &#183; <a href="{BUNDLE_SLUG}/">What's inside</a></p>
+      <p class="evb-fine">Kindle-friendly EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly &#183; <a href="{prefix}{BUNDLE_SLUG}/">What's inside</a></p>
     </div>
   </div></div>
   </section>"""
@@ -348,7 +354,7 @@ def bundle_feature():
 
 def all_feature():
     """Home-page feature for the six-book Complete Emma Velott Collection, straight under the hero."""
-    covers = "\n".join(f'      <img src="covers/{s}.jpg" width="500" height="800" alt="">' for s in ALL_COVER_ORDER)
+    covers = "\n".join(stack_cover(s) for s in ALL_COVER_ORDER)
     by_slug = {x["slug"]: x for x in BOOKS}
     order = [x["slug"] for x in CORE] + [x["slug"] for x in HOLLY]
     items = "\n".join(
@@ -356,9 +362,9 @@ def all_feature():
         for s in order if s in by_slug)
     return f"""  <section class="evb evb-six" id="bundle" aria-labelledby="bundle-title">
   <div class="wrap"><div class="evb-card">
-    <div class="evb-stack" aria-hidden="true">
+    <div class="evb-stack">
 {covers}
-      <div class="evb-seal"><small>Save</small><strong>{ALL_SAVE}%</strong></div>
+      <div class="evb-seal" aria-hidden="true"><small>Save</small><strong>{ALL_SAVE}%</strong></div>
     </div>
     <div>
       <p class="evb-kicker">{ALL_NAME}</p>
@@ -392,15 +398,15 @@ def whit_feature(prefix=""):
     if not WHIT:
         return ""
     order = [WHIT[i]["slug"] for i in (3, 1, 0, 2, 4, 5)] if len(WHIT) == 6 else [b["slug"] for b in WHIT]
-    covers = "\n".join(f'      <img src="{prefix}covers/{s}.jpg" width="500" height="800" alt="">' for s in order)
+    covers = "\n".join(stack_cover(s, prefix) for s in order)
     items = "\n".join(
         f'        <li><a href="{prefix}{b["slug"]}/">{esc(b["title"])}</a> <i>&#183; {esc(", ".join(t.lower() for t in b["tropes"][:2]))}</i></li>'
         for b in WHIT)
     return f"""  <section class="evb evb-six" id="whitlock" aria-labelledby="whitlock-title">
   <div class="wrap"><div class="evb-card">
-    <div class="evb-stack" aria-hidden="true">
+    <div class="evb-stack">
 {covers}
-      <div class="evb-seal"><small>Save</small><strong>{WHIT_SAVE}%</strong></div>
+      <div class="evb-seal" aria-hidden="true"><small>Save</small><strong>{WHIT_SAVE}%</strong></div>
     </div>
     <div>
       <p class="evb-kicker">New for Christmas</p>
@@ -551,7 +557,7 @@ def holly_feature(prefix="", h="h2", ident="hollybourne"):
     the series page and the Christmas page."""
     if not HOLLY:
         return ""
-    covers = "\n".join(f'      <img src="{prefix}covers/{b["slug"]}.jpg" width="500" height="800" alt="">' for b in HOLLY)
+    covers = "\n".join(stack_cover(b["slug"], prefix) for b in HOLLY)
     items = "\n".join(
         f'        <li><a href="{prefix}{b["slug"]}/">{esc(b["title"])}</a> <i>&#183; {esc(", ".join(t.lower() for t in b["tropes"][:2]))}</i></li>'
         for b in HOLLY)
@@ -560,9 +566,9 @@ def holly_feature(prefix="", h="h2", ident="hollybourne"):
             else "Kindle-friendly EPUB &amp; PDF &#183; DRM free &#183; emailed to you instantly")
     return f"""  <section class="evb evb-xmas" id="{ident}" aria-labelledby="{ident}-title">
   <div class="wrap"><div class="evb-card">
-    <div class="evb-stack" aria-hidden="true">
+    <div class="evb-stack">
 {covers}
-      <div class="evb-seal"><small>Save</small><strong>{HOLLY_SAVE}%</strong></div>
+      <div class="evb-seal" aria-hidden="true"><small>Save</small><strong>{HOLLY_SAVE}%</strong></div>
     </div>
     <div>
       <p class="evb-kicker">New for Christmas &#183; {HOLLY_NAME}</p>
@@ -590,7 +596,7 @@ def audio_block(b, prefix="../"):
     if not a:
         return ""
     return f"""<div class="audio-box">
-          <img src="{prefix}audio/{b['slug']}-audiobook.jpg" width="110" height="110" loading="lazy" alt="{esc(b['title'])} audiobook cover">
+          <a class="audio-cover" href="{a['buy']}"><img src="{prefix}audio/{b['slug']}-audiobook.jpg" width="110" height="110" loading="lazy" alt="{esc(b['title'])} audiobook cover"></a>
           <div>
             <h2>Prefer to listen?</h2>
             <p>The audiobook edition, {esc(a['length'])}. M4B with chapters and MP3 files, DRM free.</p>
@@ -784,7 +790,7 @@ def build_books_page():
   </section>
 {holly}
 {whit_feature('../')}
-{bundle_feature().replace('src="covers/', 'src="../covers/')}
+{bundle_feature("../")}
   <section class="section" style="padding-top:0">
     <div class="wrap narrow">
       {signup_box("books", "../")}
@@ -889,7 +895,7 @@ def _home_shelf(ident, title, sub, books):
 
 def _home_set(slug, name, desc, bundle):
     return f"""        <article class="hs">
-          <img src="thumbs/{slug}.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="{esc(name)}">
+          <a href="{slug}/"><img src="thumbs/{slug}.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="{esc(name)}"></a>
           <div>
             <h3>{esc(name)}</h3>
             <p>{desc}</p>
@@ -900,7 +906,7 @@ def _home_set(slug, name, desc, bundle):
 
 def home_feature():
     return f"""  <section class="hw hfeat" id="top" aria-labelledby="home-title">
-    <img src="thumbs/{TWELVE_SLUG}.jpg" width="1000" height="1000" {PRIORITY}alt="The twelve books in {TWELVE_NAME}">
+    <a href="{TWELVE_SLUG}/"><img src="thumbs/{TWELVE_SLUG}.jpg" width="1000" height="1000" {PRIORITY}alt="The twelve books in {TWELVE_NAME}"></a>
     <div>
       <h1 class="kicker" id="home-title">Clean Regency Romance Books by Emma Velott</h1>
       <p class="hhead">Twelve clean Regency romances in one set.</p>
@@ -1601,7 +1607,7 @@ def build_holly_page():
         ],
     }
     picks = "\n".join(
-        f"""        <a class="hb-pick" href="#{s}">
+        f"""        <a class="hb-pick" href="../{s}/">
           <img src="../covers/{s}.jpg" width="500" height="800" loading="lazy" alt="{cover_alt(by_slug[s])}">
           <strong>{esc(head)}</strong>
           <span>{esc(text)}</span>
@@ -1694,7 +1700,7 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": product_name.split(":")[0], "item": url}]},
     ]}
-    covers = "\n".join(f'        <img src="../covers/{b["slug"]}.jpg" width="500" height="800" alt="{cover_alt(b)}"{" " + PRIORITY.strip() if i < 3 else ""}>' for i, b in enumerate(order))
+    covers = "\n".join(f'        <a href="../{b["slug"]}/"><img src="../covers/{b["slug"]}.jpg" width="500" height="800" alt="{cover_alt(b)}"{" " + PRIORITY.strip() if i < 3 else ""}></a>' for i, b in enumerate(order))
     buy = f"""<div class="all-buy">
           <span class="all-price"><s>${full:.2f}</s>${price:.2f}<b>Save {save}%</b></span>
           <a class="btn btn-primary all-cta" href="{bundle}">{cta}</a>
@@ -1729,7 +1735,7 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
             parts = _re.findall(r"[^.!?]+[.!?]+[\u201d\"]?", first) or [first]
             return " ".join(p.strip() for p in parts[:3])
         slides = "\n".join(
-            f'            <div class="gal-slide" data-cap="{esc(b["title"])}"><img class="big" src="../covers/{b["slug"]}.jpg" width="500" height="800" loading="lazy" decoding="async" alt="{cover_alt(b)}"></div>'
+            f'            <div class="gal-slide" data-cap="{esc(b["title"])}"><a class="big" href="../{b["slug"]}/"><img src="../covers/{b["slug"]}.jpg" width="500" height="800" loading="lazy" decoding="async" alt="{cover_alt(b)}"></a></div>'
             for b in item_books)
         def _blurb_html(b):
             paras = b["blurb"] if isinstance(b["blurb"], list) else [str(b["blurb"])]
@@ -1752,7 +1758,7 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
         </div>"""
         cards = "\n".join(
             f"""        <article class="cat-card">
-          <img src="../covers/{b['slug']}.jpg" width="500" height="800" loading="lazy" decoding="async" alt="{cover_alt(b)}">
+          <a href="../{b['slug']}/"><img src="../covers/{b['slug']}.jpg" width="500" height="800" loading="lazy" decoding="async" alt="{cover_alt(b)}"></a>
           <div>
             <h3>{esc(b['title'])}</h3>
             <p class="cat-hook">{esc(b['hook'].strip(chr(8220) + chr(8221)))}</p>
@@ -1871,7 +1877,8 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
 .gal-track::-webkit-scrollbar{{display:none}}
 .gal-slide{{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center}}
 .gal-slide .pp-covers{{width:100%}}
-.gal-slide img.big{{height:auto;width:62%;max-width:330px;border-radius:3px 6px 6px 3px;box-shadow:0 14px 22px -10px rgba(0,0,0,.6)}}
+.gal-slide a.big{{width:62%;max-width:330px}}
+.gal-slide a.big img{{width:100%;height:auto;border-radius:3px 6px 6px 3px;box-shadow:0 14px 22px -10px rgba(0,0,0,.6)}}
 .gal-btn{{position:absolute;top:calc(50% - 46px);width:46px;height:46px;border-radius:50%;border:0;background:#fbf3e6;color:#2b2622;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}}
 .gal-prev{{left:-12px}}
 .gal-next{{right:-12px}}
@@ -1887,7 +1894,7 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
 .cat-hook{{font-family:var(--display);font-style:italic;font-size:19px;color:var(--green);margin:0 0 10px}}
 .cat-tropes{{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--claret);margin:0 0 12px}}
 .cat-card p.b{{margin:0;font-size:18px}}
-@media (max-width:820px){{.lean .pp-covers.pp-n6{{grid-template-columns:repeat(3,1fr);gap:8px;width:66%;margin:0 auto}}.gal-slide img.big{{width:44%}}.gal-prev{{left:-6px}}.gal-next{{right:-6px}}}}
+@media (max-width:820px){{.lean .pp-covers.pp-n6{{grid-template-columns:repeat(3,1fr);gap:8px;width:66%;margin:0 auto}}.gal-slide a.big{{width:44%}}.gal-prev{{left:-6px}}.gal-next{{right:-6px}}}}
 @media (max-width:640px){{.cat-card{{grid-template-columns:1fr;text-align:center;padding:22px 18px}}.cat-card img{{max-width:220px;margin:0 auto}}}}
 .pp-blurb{{margin:24px 0 0}}
 .pp-blurb .all-lead{{margin:0}}
@@ -2001,7 +2008,7 @@ def build_binge_page():
     }
     covers = "\n".join(f'        <img src="../covers/{b["slug"]}.jpg" width="500" height="800" alt="{cover_alt(b)}" {PRIORITY.strip() if i < 3 else ""}>' for i, b in enumerate(WHIT))
     rows = "\n".join(f"""        <li>
-          <img src="../covers/{b['slug']}.jpg" width="500" height="800" loading="lazy" decoding="async" alt="">
+          <a href="../{b['slug']}/"><img src="../covers/{b['slug']}.jpg" width="500" height="800" loading="lazy" decoding="async" alt="{cover_alt(b)}"></a>
           <div><h3>{lines[b['slug']]}</h3><p>{esc(b['hook'].strip(chr(8220) + chr(8221)))}</p><cite>{esc(b['title'])}</cite></div>
         </li>""" for b in WHIT)
     # These are reviews of Emma's earlier books, and the heading and captions say so.
@@ -2352,7 +2359,10 @@ def build_guide(g):
                 cap = esc(grp.get("img_caption", ""))
                 if grp.get("img_link"):
                     cap = f'<a href="{grp["img_link"]}">{cap}</a>'
-                fig = f"""        <figure class="oimg"><img src="../{grp['img']}" width="1000" height="1500" loading="lazy" alt="{esc(grp['img_alt'])}"><figcaption>{cap}</figcaption></figure>"""
+                pic = f'''<img src="../{grp['img']}" width="1000" height="1500" loading="lazy" alt="{esc(grp['img_alt'])}">'''
+                if grp.get("img_link"):
+                    pic = f'<a href="{grp["img_link"]}">{pic}</a>'
+                fig = f"""        <figure class="oimg">{pic}<figcaption>{cap}</figcaption></figure>"""
             items = []
             start = n + 1
             for ob in grp["books"]:
@@ -2618,7 +2628,7 @@ def build_free_page():
 {site_header('../')}
 <main id="main" class="section">
   <div class="wrap narrow" style="text-align:center">
-    <img src="../covers/twelve-days-to-teach-a-marquess.jpg" width="500" height="800" fetchpriority="high" alt="{esc(FREE_BOOK_TITLE)} by Emma Velott" style="width:min(260px,62vw);height:auto;border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.25);margin:0 auto 22px;display:block">
+    <a href="../twelve-days-to-teach-a-marquess/"><img src="../covers/twelve-days-to-teach-a-marquess.jpg" width="500" height="800" fetchpriority="high" alt="{esc(FREE_BOOK_TITLE)} by Emma Velott" style="width:min(260px,62vw);height:auto;border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.25);margin:0 auto 22px;display:block"></a>
     <h1 style="font-size:clamp(32px,4.4vw,46px);margin-bottom:12px">A free Christmas romance, on me</h1>
     <p style="font-size:1.15em;max-width:560px;margin:0 auto 6px">Twelve days to turn a rake into a husband. The governess never planned on wanting the job herself.</p>
     <p style="max-width:560px;margin:0 auto 18px">A clean, closed-door Regency Christmas novella you can finish in one cosy evening. EPUB and PDF, and it works on Kindle too.</p>
