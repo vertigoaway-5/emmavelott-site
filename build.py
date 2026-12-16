@@ -218,6 +218,8 @@ if WHIT:
 # 2. Every Gumroad link on the page gets those UTM tags added, plus
 #    utm_term = the page the buy button was on, so each Gumroad sale shows
 #    the ad/campaign that brought the reader and the page they bought from.
+#    Gumroad ignores all the tags unless source, medium AND campaign are present,
+#    so visitors who did not come from an ad get a campaign name too.
 # 3. Buy links get wanted=true, which skips Gumroad's product page and opens
 #    the payment form straight away (one less click before paying).
 # 4. InitiateCheckout carries the book's ID, name and price.
@@ -243,6 +245,7 @@ if(r&&r!==location.hostname){var s=/facebook|fb\\.|instagram|pinterest|pin\\.it/
 if(n){n.at=Date.now();t=n;try{localStorage.setItem(S,JSON.stringify(t));}catch(e){}}
 try{localStorage.removeItem('ev_fbclid');}catch(e){}
 if(!t)t={utm_source:'emmavelott.com',utm_medium:'website'};
+if(!t.utm_campaign)t.utm_campaign=t.utm_medium==='website'?'direct_visit':/^(social|referral)$/.test(t.utm_medium||'')?'organic':'no_campaign_name';
 var page=location.pathname.replace(/^\\/|\\/$|\\.html$/g,'')||'home';
 var vp=__VIEW__[page];
 if(vp){if(window.fbq)fbq('track','ViewContent',{content_ids:[vp.id],content_type:'product',content_name:vp.name,value:vp.value,currency:'USD'});
