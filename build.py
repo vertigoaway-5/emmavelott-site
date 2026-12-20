@@ -849,6 +849,8 @@ HOME_CSS = """<style>
 .hmood a{min-height:58px;font-size:17px;font-weight:700;border-radius:8px;padding:8px;text-align:center}
 .hm .nl-band{margin-top:40px}
 .hm .faq{max-width:40em;margin:0 auto 40px}
+.hk-cover{position:relative;display:block}
+.hk-audio{position:absolute;top:10px;left:-6px;background:#2f4a3a;color:#f6efe2;font:600 13px/1 "Open Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:7px 10px;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.3);border-left:3px solid #c9a24a}
 @media(max-width:640px){.hfeat{grid-template-columns:1fr;text-align:center;gap:16px;padding-top:14px}.hfeat img{max-width:280px;margin:0 auto}.hs{grid-template-columns:1fr;text-align:center}.hs img{max-width:200px;margin:0 auto}.hmood,.hguides{grid-template-columns:1fr}.hgrid{grid-template-columns:1fr 1fr;gap:16px 12px}.hk{padding:10px}.hk h3{font-size:16px}.hb .btn{font-size:17px;flex-basis:120px}.hk .hb .btn{min-height:50px}}
 </style>"""
 
@@ -878,7 +880,7 @@ def _home_btns(buy, details, label="Buy", preorder=False):
 
 def _home_book(b):
     return f"""        <article class="hk">
-          <a href="{b['slug']}/"><img src="covers/{b['slug']}.jpg" width="500" height="800" loading="lazy" decoding="async" alt="{cover_alt(b)}"></a>
+          <a class="hk-cover" href="{b['slug']}/"><img src="covers/{b['slug']}.jpg" width="500" height="800" loading="lazy" decoding="async" alt="{cover_alt(b)}">{'<span class="hk-audio">Now in audio</span>' if b.get('audiobook') else ''}</a>
           <h3><a href="{b['slug']}/">{esc(b['title'])}</a></h3>
           {_home_btns(b['buy'], b['slug'] + '/', preorder=b.get('preorder'))}
         </article>"""
