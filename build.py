@@ -1157,7 +1157,10 @@ def build_book(b):
 <title>{t}</title>
 <meta name="description" content="{esc(b['meta'])}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="book">
+<meta property="og:type" content="product">
+<meta property="product:price:amount" content="{float(b['price']):.2f}">
+<meta property="product:price:currency" content="USD">
+<meta property="og:availability" content="instock">
 <meta property="og:site_name" content="Emma Velott">
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{esc(b['meta'])}">
@@ -1840,7 +1843,10 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="product">
+<meta property="product:price:amount" content="{price:.2f}">
+<meta property="product:price:currency" content="USD">
+<meta property="og:availability" content="instock">
 <meta property="og:site_name" content="Emma Velott">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
