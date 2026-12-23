@@ -2265,12 +2265,15 @@ GUIDE_CSS = """<style>
 .obooks p{margin:0 0 6px}
 .obooks .heat{font-size:14px!important;letter-spacing:.04em;color:var(--claret);margin:0}
 @media (max-width:640px){.oimg{float:none;width:62%;margin:16px auto 6px}}
+.gsec{overflow:hidden}
+.gsec .oimg{margin-top:6px}
 .gtable{overflow-x:auto;margin:22px 0 10px}
 .gtable table{width:100%;border-collapse:collapse;font-size:16px;background:var(--card);border-radius:8px;overflow:hidden}
 .gtable caption{text-align:left;font-size:14px;color:var(--ink-soft);padding:0 0 8px;font-style:italic}
 .gtable th,.gtable td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #eadfc6}
 .gtable thead th{font-family:var(--display);font-size:17px;background:#f3e7cb}
 .gtable tbody th{font-family:var(--display);font-size:17px;white-space:nowrap}
+@media (max-width:640px){.gtable table{font-size:15px}.gtable th,.gtable td{padding:10px 9px}.gtable tbody th{white-space:normal;font-size:15px}.gtable thead th{font-size:15px}}
 .quiz{background:var(--card);border-radius:10px;padding:30px 32px;margin:48px 0}
 .quiz fieldset{border:0;padding:0;margin:0 0 22px}
 .quiz legend{font-family:var(--display);font-size:21px;font-weight:600;margin-bottom:8px}
@@ -2312,6 +2315,14 @@ document.querySelectorAll('.ticks').forEach(function(box){
 </script>"""
 
 
+def _guide_para(p):
+    """Escape a guide paragraph, then turn [text](address) into a link."""
+    def link(m):
+        ext = ' target="_blank" rel="noopener"' if m.group(2).startswith("http") else ""
+        return f'<a href="{m.group(2)}"{ext}>{m.group(1)}</a>'
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, esc(p))
+
+
 def build_guide(g):
     url = f"{SITE}/{g['slug']}/"
     by_slug = {b["slug"]: b for b in BOOKS}
@@ -2331,12 +2342,19 @@ def build_guide(g):
         </div>
       </article>"""
 
+    share_img = f"{SITE}/" + (g.get("og_image") or f"covers/{picks[0][0]['slug']}.jpg")
     sections = []
     quotes = list(g.get("quotes", []))
     for i, sec in enumerate(g["sections"]):
-        paras = "\n".join(f"      <p>{esc(p)}</p>" for p in sec["paras"])
+        paras = "\n".join(f"      <p>{_guide_para(p)}</p>" for p in sec["paras"])
         sid = f' id="{sec["id"]}"' if sec.get("id") else ""
-        sections.append(f"      <h2{sid}>{esc(sec['h2'])}</h2>\n{paras}")
+        if sec.get("img"):
+            im = sec["img"]
+            pic = (f'      <figure class="oimg"><img src="../{im["src"]}" width="{im["w"]}" height="{im["h"]}" loading="lazy" alt="{esc(im["alt"])}">'
+                   f'<figcaption>{esc(im["caption"])}</figcaption></figure>')
+            sections.append(f"""      <div class="gsec"><h2{sid}>{esc(sec['h2'])}</h2>\n{pic}\n{paras}</div>""")
+        else:
+            sections.append(f"      <h2{sid}>{esc(sec['h2'])}</h2>\n{paras}")
         if sec.get("table"):
             t = sec["table"]
             head = "".join(f"<th scope=\"col\">{esc(c)}</th>" for c in t["head"])
@@ -2431,7 +2449,7 @@ def build_guide(g):
             {"@type": "Article", "headline": g["h1"], "description": g["desc"], "url": url,
              "author": {"@type": "Person", "name": "Emma Velott", "url": SITE + "/"},
              "publisher": {"@type": "Person", "name": "Emma Velott"},
-             "dateModified": TODAY, "image": f"{SITE}/covers/{picks[0][0]['slug']}.jpg",
+             "dateModified": TODAY, "image": f"{share_img}",
              "mentions": [{"@type": "Book", "name": b["title"], "url": f"{SITE}/{b['slug']}/",
                            "author": {"@type": "Person", "name": "Emma Velott"}} for b, _ in picks]},
             {"@type": "FAQPage", "mainEntity": [
@@ -2443,6 +2461,39 @@ def build_guide(g):
                 {"@type": "ListItem", "position": 3, "name": g["h1"], "item": url}]},
         ] + ([{"@type": "ItemList", "name": g["others"]["heading"], "itemListElement": more_items}] if more_items else []),
     }
+    picks_html = f"""  <section class="section tinted" aria-labelledby="picks-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="picks-title">{esc(g['books_heading'])}</h2>{('<p>' + esc(g['books_intro']) + '</p>') if g.get('books_intro') else ''}</div>
+{chr(10).join(card(b, why) for b, why in picks)}
+    </div>
+  </section>"""
+    faq_html = f"""      <div class="faq">
+        <h2 id="faq">Questions readers ask</h2>
+{faq}
+      </div>"""
+    body_text = chr(10).join(sections)
+    if g.get("article_first"):  # an explainer: the answer first, then the books
+        middle = f"""  <section class="section" style="padding-top:0">
+    <div class="wrap narrow gbody">
+{body_text}
+    </div>
+  </section>
+{more_html}
+{picks_html}
+  <section class="section">
+    <div class="wrap narrow gbody">
+{faq_html}
+    </div>
+  </section>"""
+    else:
+        middle = f"""{picks_html}
+{more_html}
+  <section class="section">
+    <div class="wrap narrow gbody">
+{body_text}
+{faq_html}
+    </div>
+  </section>"""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2456,7 +2507,7 @@ def build_guide(g):
 <meta property="og:title" content="{esc(g['title'])}">
 <meta property="og:description" content="{esc(g['desc'])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/covers/{picks[0][0]['slug']}.jpg">
+<meta property="og:image" content="{share_img}">
 <meta name="twitter:card" content="summary_large_image">
 {head_assets('../')}
 {GUIDE_CSS}
@@ -2484,22 +2535,7 @@ def build_guide(g):
 {gossip}
     </div>
   </section>
-  <section class="section tinted" aria-labelledby="picks-title">
-    <div class="wrap">
-      <div class="section-head"><h2 id="picks-title">{esc(g['books_heading'])}</h2>{('<p>' + esc(g['books_intro']) + '</p>') if g.get('books_intro') else ''}</div>
-{chr(10).join(card(b, why) for b, why in picks)}
-    </div>
-  </section>
-{more_html}
-  <section class="section">
-    <div class="wrap narrow gbody">
-{chr(10).join(sections)}
-      <div class="faq">
-        <h2 id="faq">Questions readers ask</h2>
-{faq}
-      </div>
-    </div>
-  </section>
+{middle}
   <section class="section" style="padding-top:0">
     <div class="wrap narrow">
       {signup_box(g["slug"][:10], "../")}
@@ -3593,6 +3629,8 @@ def main():
     write(os.path.join(OUT, VALENTINES_SLUG, "index.html"), build_valentines_page())
     if os.path.isdir("pins"):  # Pinterest pin images, served at /pins/
         shutil.copytree("pins", os.path.join(OUT, "pins"), dirs_exist_ok=True)
+    if os.path.isdir("guide-images"):  # pictures inside the reading guides
+        shutil.copytree("guide-images", os.path.join(OUT, "guide-images"), dirs_exist_ok=True)
     if os.path.isdir("free"):  # free reader downloads (2027 reading tracker), served at /free/
         shutil.copytree("free", os.path.join(OUT, "free"), dirs_exist_ok=True)
     if os.path.isdir("audio"):  # audiobook samples and covers, served at /audio/
