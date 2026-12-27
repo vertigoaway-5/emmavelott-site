@@ -2934,7 +2934,9 @@ def build_privacy_page():
 
 def build_merchant_feed():
     """Google Merchant Center product file, served at /merchant-feed.tsv and fetched daily.
-    Lists the six-book set, which Google's website scan missed."""
+    Lists the products Google's website scan missed: the six-book sets, the twelve-book set
+    and the single Whitlock Brothers books. The other singles and three-book sets are kept by hand
+    in Merchant Center, and the audiobook is left out because it has no page of its own."""
     cols = ["id", "title", "description", "link", "image_link", "availability", "price",
             "brand", "condition", "identifier_exists"]
     rows = []
@@ -2955,6 +2957,20 @@ def build_merchant_feed():
             "in every book. EPUB and PDF, DRM free, emailed instantly after purchase.",
             f"{SITE}/{WHIT_SLUG}/", f"{SITE}/thumbs/{WHIT_SLUG}.jpg", "in_stock", f"{WHIT_PRICE:.2f} USD",
             "Emma Velott", "new", "no"])
+        rows.append([
+            SET_SKU[TWELVE_SLUG], "Clean Regency Romance Box Set: " + TWELVE_NAME,
+            "Twelve clean Regency romances by Emma Velott in one ebook set: " + ", ".join(b["title"] for b in TWELVE) + ". "
+            "Clean, closed-door romance with a happily ever after in every book. "
+            "EPUB and PDF, DRM free, emailed instantly after purchase.",
+            f"{SITE}/{TWELVE_SLUG}/", f"{SITE}/thumbs/{TWELVE_SLUG}.jpg", "in_stock", f"{TWELVE_PRICE:.2f} USD",
+            "Emma Velott", "new", "no"])
+        for n, b in enumerate(WHIT, 1):
+            rows.append([
+                b["sku"], f"{b['title']}: A Clean Regency Christmas Romance (Whitlock Brothers {n})",
+                " ".join(b["blurb"]) + " EPUB and PDF ebook, DRM free, emailed instantly after purchase.",
+                f"{SITE}/{b['slug']}/", f"{SITE}/covers/{b['slug']}.jpg", "in_stock", f"{float(b['price']):.2f} USD",
+                "Emma Velott", "new", "no"])
+    assert not any(c in v for r in rows for v in r for c in "\t\n\r\""), "tab, line break or double quote in the merchant feed"
     return "\t".join(cols) + "\n" + "".join("\t".join(r) + "\n" for r in rows)
 
 
