@@ -316,7 +316,7 @@ def signup_box(uid, home, heading=f"Get <em>{FREE_BOOK_TITLE}</em> free", extra_
     return f"""<div class="newsletter is-live {extra_class}" id="newsletter{'' if uid == 'home' else '-' + uid}">
         <span class="kicker">Free for Emma's readers</span>
         <h3>{heading}</h3>
-        <p>Join Emma's reader list and get <a href="{home}twelve-days-to-teach-a-marquess/"><em>{FREE_BOOK_TITLE}</em></a>, a clean Regency Christmas novella, as a free gift. You'll also hear first about new books and sales.</p>
+        <p>Join Emma's reader list and get <a href="{home}twelve-days-to-teach-a-marquess/"><em>{FREE_BOOK_TITLE}</em></a>, a clean Regency winter novella, as a free gift. You'll also hear first about new books and sales.</p>
         {signup_form(uid)}
       </div>"""
 
@@ -415,7 +415,7 @@ def whit_feature(prefix=""):
       <div class="evb-seal" aria-hidden="true"><small>Save</small><strong>{WHIT_SAVE}%</strong></div>
     </div>
     <div>
-      <p class="evb-kicker">New for Christmas</p>
+      <p class="evb-kicker">New this winter</p>
       <h2 id="whitlock-title">The Whitlock Brothers Series, <em>six Christmas Regency romances.</em></h2>
       <p class="evb-lead">Three brothers, three officers and six clean Christmas love stories. Get the whole series for less than the price of four books.</p>
       <div class="evb-buy"><span class="evb-price"><s>${WHIT_FULL:.2f}</s>${WHIT_PRICE:.2f}</span><a class="btn-gold" href="{WHIT_BUNDLE}">Get all six Whitlock books</a></div>
@@ -577,7 +577,7 @@ def holly_feature(prefix="", h="h2", ident="hollybourne"):
       <div class="evb-seal" aria-hidden="true"><small>Save</small><strong>{HOLLY_SAVE}%</strong></div>
     </div>
     <div>
-      <p class="evb-kicker">New for Christmas &#183; {HOLLY_NAME}</p>
+      <p class="evb-kicker">New this winter &#183; {HOLLY_NAME}</p>
       <{h} id="{ident}-title">An earl, a duke and a marquess, <em>one snowbound village</em> and twelve days of Christmas.</{h}>
       <p class="evb-lead">Three light-hearted, clean Regency Christmas novellas set in the same Yorkshire dale. Each stands alone, so start with whichever hero you like best.</p>
       <ul class="evb-list">
@@ -929,10 +929,10 @@ def home_body():
     hq = next((r for r in REVIEWS if r["name"] == "@readwithamy84"), None)
     quote = (f'  <p class="hq">&#8220;{esc(hq["quote"])}&#8221;<span>{esc(hq["name"])}, on Instagram</span></p>' if hq else "")
     moods = "".join(f'<a class="btn hb-o" href="#{i}">{t}</a>' for i, t in (
-        ("whitlock", "The Whitlock Brothers"), ("regency", "Regency romances"), ("holly", "Christmas novellas")))
+        ("whitlock", "The Whitlock Brothers"), ("regency", "Regency romances"), ("holly", "Winter novellas")))
     sets = "\n".join([
-        _home_set(WHIT_SLUG, "The Whitlock Brothers", "Six Christmas romances", WHIT_BUNDLE),
-        _home_set(ALL_SLUG, "The Titled Gentlemen Collection", "Three Regency romances and three Christmas novellas", ALL_BUNDLE)])
+        _home_set(WHIT_SLUG, "The Whitlock Brothers", "Six winter romances", WHIT_BUNDLE),
+        _home_set(ALL_SLUG, "The Titled Gentlemen Collection", "Three Regency romances and three winter novellas", ALL_BUNDLE)])
     return f"""  <section class="hsec" id="browse" aria-labelledby="browse-title">
     <div class="hw">
       <h2 id="browse-title">Browse</h2>
@@ -951,9 +951,9 @@ def home_body():
   </section>
 {quote}
   <div id="books"></div>
-{_home_shelf("whitlock", "The Whitlock Brothers", "Six Christmas romances. Every ebook is $5.99.", WHIT)}
+{_home_shelf("whitlock", "The Whitlock Brothers", "Six winter romances. Every ebook is $5.99.", WHIT)}
 {_home_shelf("regency", "Regency romances", "Scarred dukes, a fiery widow and a snowbound inn.", CORE)}
-{_home_shelf("holly", "Hollybourne Christmas novellas", "Three novellas from one Yorkshire village.", HOLLY)}
+{_home_shelf("holly", "Hollybourne winter novellas", "Three novellas from one snowbound Yorkshire village.", HOLLY)}
 {home_guides()}"""
 
 
@@ -1512,7 +1512,7 @@ def build_xmas_page():
   <section class="section" style="padding-top:36px" aria-labelledby="x-title">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">Updated for Christmas {TODAY[:4]}</span>
+        <span class="kicker">Updated this winter</span>
         <h1 id="x-title" style="font-size:clamp(36px,4.6vw,52px)">Clean Christmas Regency Romance Books</h1>
         <p>Candlelit drawing rooms, snow on the lanes and a duke who would very much prefer to skip the whole season. Emma's Christmas Regency romances are clean and closed-door, with all the longing of the season and a happily-ever-after by Twelfth Night.</p>
       </div>
@@ -2014,7 +2014,7 @@ def build_whit_page():
         WHIT_SLUG, WHIT_SLUG, WHIT_NAME + ": all six clean Regency Christmas romances",
         "The Whitlock Brothers Collection | Six Clean Regency Christmas Romances",
         "All six Whitlock Brothers Christmas romances by Emma Velott in one set: a duke, a rake, a captain and the three officers he brought home. EPUB and PDF.",
-        "New for Christmas &#183; The Whitlock Brothers", "Six Christmas love stories. <em>One family.</em>",
+        "New this winter &#183; The Whitlock Brothers", "Six Christmas love stories. <em>One family.</em>",
         "A duke who has banned Christmas, a rake with a pretend betrothal, a captain home at last, and the major, the lieutenant and the surgeon who served beside him. One meddling Dowager Duchess has a list.",
         [slugs[i] for i in (3, 1, 0, 2, 4, 5)] if len(slugs) == 6 else slugs,
         slugs,
@@ -2028,8 +2028,8 @@ def build_binge_page():
     """Landing page for the "Christmas video 1" Meta ad. It repeats the video: same headline, same
     covers in the same order, one offer. Kept out of Google, because the Whitlock set page is the one to rank."""
     url = f"{SITE}/{BINGE_SLUG}/"
-    title = "Your Christmas Binge Read | The Whitlock Brothers by Emma Velott"
-    desc = "Six clean Regency Christmas romances in one set. EPUB and PDF, delivered by email."
+    title = "Your Winter Binge Read | The Whitlock Brothers by Emma Velott"
+    desc = "Six clean Regency winter romances in one set. EPUB and PDF, delivered by email."
     lines = {
         "the-duke-hates-christmas": "A duke who hates Christmas",
         "the-rake-loves-christmas": "A wicked rake",
@@ -2122,7 +2122,7 @@ def build_binge_page():
   <section class="xb-hero" aria-labelledby="xb-title">
     <div class="wrap xb-grid">
       <div class="xb-head">
-        <h1 id="xb-title">Your Christmas binge read</h1>
+        <h1 id="xb-title">Your winter binge read</h1>
         <p>Six clean Regency romances. One set.</p>
       </div>
       <a class="xb-covers" href="{WHIT_BUNDLE}" aria-label="Get all six books">
