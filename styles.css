@@ -330,3 +330,10 @@ body.has-sticky{padding-bottom:76px}
 @media (max-width:560px){.audio-box{flex-direction:column}.audio-box img{width:90px;height:90px}}
 .btn-audio{background:var(--gold-soft);color:#2b2622;font-weight:600;padding:11px 20px;border-radius:6px;text-decoration:none;display:inline-block;line-height:1.2}
 .btn-audio:hover{background:#e6cd98}
+
+.listen{margin:18px 0 14px}
+.listen h2{font-size:20px;margin:0 0 8px}
+.listen audio{width:100%;max-width:420px;height:40px}
+.audio-box.read-box{margin-top:28px}
+.audio-box.read-box img{width:88px;height:auto}
+.bp-cover.sq img{aspect-ratio:1}

@@ -203,6 +203,11 @@ if WHIT:
 # Which product each page on this site shows, keyed by the page's path.
 # Used for ViewContent (Meta) and view_item (GA4), with the same IDs as InitiateCheckout.
 PAGE_PRODUCTS = {b["slug"]: {"id": b["slug"], "name": b["title"], "value": float(b["price"])} for b in BOOKS}
+for _b in BOOKS:  # audiobook pages, at /<book>/audiobook/
+    if _b.get("audiobook"):
+        _a = _b["audiobook"]
+        GUMROAD_PRODUCTS[_a["buy"].rsplit("/l/", 1)[1]] = PAGE_PRODUCTS[_b["slug"] + "/audiobook"] = {
+            "id": _b["slug"] + "-audiobook", "name": _b["title"] + " (Audiobook)", "value": float(_a["price"])}
 PAGE_PRODUCTS[BUNDLE_SLUG] = GUMROAD_PRODUCTS[BUNDLE.rsplit("/l/", 1)[1]]
 if HOLLY:
     PAGE_PRODUCTS[HOLLY_SLUG] = GUMROAD_PRODUCTS[HOLLY_BUNDLE.rsplit("/l/", 1)[1]]
@@ -507,11 +512,11 @@ btns.forEach(function(b){io.observe(b);});})();
 </script>"""
 
 
-def sticky_buy(name, price, href, cta, was=""):
+def sticky_buy(name, price, href, cta, was="", fmt="Kindle-friendly EPUB &amp; PDF"):
     was = f"<s>${was}</s>" if was else ""
     return f"""<div class="ev-sticky" id="ev-sticky">
   <div class="ev-sticky-in">
-    <span class="ev-sticky-txt"><strong>{name}</strong><span>{was}${price} &#183; Kindle-friendly EPUB &amp; PDF</span></span>
+    <span class="ev-sticky-txt"><strong>{name}</strong><span>{was}${price} &#183; {fmt}</span></span>
     <a class="btn btn-primary" href="{href}">{cta}</a>
   </div>
 </div>
@@ -523,7 +528,7 @@ def buy_row(b, extra=""):
     if b.get("kobo"):
         kobo = f'\n            <a class="store-link" href="{b["kobo"]}" target="_blank" rel="noopener">Also on Kobo</a>'
     if b.get("audiobook"):
-        kobo += f'\n            <a class="store-link" href="{b["audiobook"]["buy"]}">Also an audiobook</a>'
+        kobo += f'\n            <a class="store-link" href="/{b["slug"]}/audiobook/">Also an audiobook</a>'
     label = "Pre-order the ebook" if b.get("preorder") else "Buy the ebook"
     fmt = f"Kindle-friendly EPUB &amp; PDF &#183; {RELEASE_NOTE}" if b.get("preorder") else "Kindle-friendly EPUB &amp; PDF"
     # "list" is the regular price; while it is set the page shows it crossed out beside the launch price.
@@ -602,14 +607,110 @@ def audio_block(b, prefix="../"):
     if not a:
         return ""
     return f"""<div class="audio-box">
-          <a class="audio-cover" href="{a['buy']}"><img src="{prefix}audio/{b['slug']}-audiobook.jpg" width="110" height="110" loading="lazy" alt="{esc(b['title'])} audiobook cover"></a>
+          <a class="audio-cover" href="{prefix}{b['slug']}/audiobook/"><img src="{prefix}audio/{b['slug']}-audiobook.jpg" width="110" height="110" loading="lazy" alt="{esc(b['title'])} audiobook cover"></a>
           <div>
             <h2>Prefer to listen?</h2>
-            <p>The audiobook edition, {esc(a['length'])}. M4B with chapters and MP3 files, DRM free.</p>
+            <p>The <a href="{prefix}{b['slug']}/audiobook/">audiobook edition</a>, {esc(a['length'])}. M4B with chapters and MP3 files, DRM free.</p>
             <audio controls preload="none" src="{prefix}{a['sample']}">Your browser cannot play the sample.</audio>
             <p class="audio-buy"><span class="price">${a['price']}</span> <a class="btn btn-audio" href="{a['buy']}">Buy the audiobook</a></p>
           </div>
         </div>"""
+
+
+def build_audiobook(b):
+    """The audiobook's own page at /<book>/audiobook/, with the ebook offered underneath."""
+    a = b["audiobook"]
+    url = f"{SITE}/{b['slug']}/audiobook/"
+    img = f"{SITE}/audio/{b['slug']}-audiobook.jpg"
+    alt = f"{esc(b['title'])} audiobook cover"
+    title = f"{b['title']} Audiobook | Emma Velott"
+    node = product_node(url, f"{b['title']} (Audiobook)", " ".join(a["blurb"]), [img], a["sku"], a["price"], a["buy"],
+                        alternativeHeadline="A Clean Regency Christmas Romance Audiobook", datePublished=a["date"],
+                        duration=a["duration"], publisher={"@type": "Person", "name": "Emma Velott"})
+    node["@type"] = ["Audiobook", "Product"]
+    node["bookFormat"] = "https://schema.org/AudiobookFormat"
+    ld = {"@context": "https://schema.org", "@graph": [node, {
+        "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": b["title"], "item": f"{SITE}/{b['slug']}/"},
+            {"@type": "ListItem", "position": 3, "name": "Audiobook", "item": url}]}]}
+    blurb = "\n".join(f"          <p>{esc(p)}</p>" for p in a["blurb"])
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(a['meta'])}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="product">
+<meta property="product:price:amount" content="{float(a['price']):.2f}">
+<meta property="product:price:currency" content="USD">
+<meta property="og:availability" content="instock">
+<meta property="og:site_name" content="Emma Velott">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(a['meta'])}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{img}">
+<meta property="og:image:alt" content="{alt}">
+<meta name="twitter:card" content="summary_large_image">
+{head_assets('../../')}
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{site_header('../../')}
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span>&#8250;</span><a href="../">{esc(b['title'])}</a><span>&#8250;</span>Audiobook</nav>
+  </div>
+  <article class="bp">
+    <div class="wrap bp-grid">
+      <div class="bp-cover sq"><img src="../../audio/{b['slug']}-audiobook.jpg" width="600" height="600" fetchpriority="high" alt="{alt}"></div>
+      <div>
+        <span class="kicker">Audiobook</span>
+        <h1>{esc(b['title'])}</h1>
+        <p class="subtitle">A clean Regency Christmas romance audiobook by Emma Velott</p>
+        <p class="tropes">{tropes_html(b['tropes'])}</p>
+        <div class="buy-row">
+          <span class="price">${a['price']}</span>
+          <a class="btn btn-primary" href="{a['buy']}">Buy the audiobook</a>
+          <span class="format">{esc(a['length'])} &#183; M4B &amp; MP3</span>
+        </div>
+        <div class="listen">
+          <h2>Listen to a free sample</h2>
+          <audio controls preload="none" src="../../{a['sample']}">Your browser cannot play the sample.</audio>
+        </div>
+        <p class="small">Secure checkout through Gumroad. Your download link is emailed to you straight away. {TAX_NOTE}</p>
+        <p class="hook">{esc(a['hook'])}</p>
+        <div class="bp-blurb">
+{blurb}
+        </div>
+        <ul class="facts">
+          <li><strong>Running time</strong>{esc(a['length'])}, in 14 tracks</li>
+          <li><strong>Files</strong>One M4B with chapter markers, plus all 14 tracks as MP3s. DRM free</li>
+          <li><strong>Plays on</strong>Apple Books, most audiobook apps, and any phone or computer that plays MP3s</li>
+          <li><strong>Series</strong><a href="../../{HOLLY_SLUG}/">{HOLLY_NAME}</a>. It stands alone, so you can start here.</li>
+          <li><strong>Heat level</strong>Clean and closed-door</li>
+          <li><strong>Ending</strong>Happily ever after</li>
+        </ul>
+        <div class="audio-box read-box">
+          <a class="audio-cover" href="../"><img src="../../covers/{b['slug']}.jpg" width="500" height="800" loading="lazy" alt="{cover_alt(b)}"></a>
+          <div>
+            <h2>Prefer to read it?</h2>
+            <p>The <a href="../">{esc(b['title'])} ebook</a>, {esc(b['length'][0].lower() + b['length'][1:])}. Kindle-friendly EPUB and PDF, DRM free.</p>
+            <p class="audio-buy"><span class="price">${b['price']}</span> <a class="btn btn-audio" href="{b['buy']}">Buy the ebook</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+{sticky_buy(esc(b['title']), a['price'], a['buy'], 'Buy the audiobook', fmt='Audiobook, M4B &amp; MP3')}
+{site_footer('../../')}
+</body>
+</html>
+"""
 
 
 def build_sample(b):
@@ -2935,8 +3036,8 @@ def build_privacy_page():
 def build_merchant_feed():
     """Google Merchant Center product file, served at /merchant-feed.tsv and fetched daily.
     Lists the products Google's website scan missed: the six-book sets, the twelve-book set
-    and the single Whitlock Brothers books. The other singles and three-book sets are kept by hand
-    in Merchant Center, and the audiobook is left out because it has no page of its own."""
+    the single Whitlock Brothers books and the audiobooks. The other singles and three-book sets
+    are kept by hand in Merchant Center."""
     cols = ["id", "title", "description", "link", "image_link", "availability", "price",
             "brand", "condition", "identifier_exists"]
     rows = []
@@ -2969,6 +3070,14 @@ def build_merchant_feed():
                 b["sku"], f"{b['title']}: A Clean Regency Christmas Romance (Whitlock Brothers {n})",
                 " ".join(b["blurb"]) + " EPUB and PDF ebook, DRM free, emailed instantly after purchase.",
                 f"{SITE}/{b['slug']}/", f"{SITE}/covers/{b['slug']}.jpg", "in_stock", f"{float(b['price']):.2f} USD",
+                "Emma Velott", "new", "no"])
+    for b in BOOKS:
+        if b.get("audiobook"):
+            a = b["audiobook"]
+            rows.append([
+                a["sku"], f"{b['title']} Audiobook: A Clean Regency Christmas Romance",
+                a["hook"] + " " + " ".join(a["blurb"]) + f" Audiobook, {a['length']}. M4B and MP3 files, DRM free, emailed instantly after purchase.",
+                f"{SITE}/{b['slug']}/audiobook/", f"{SITE}/audio/{b['slug']}-audiobook.jpg", "in_stock", f"{float(a['price']):.2f} USD",
                 "Emma Velott", "new", "no"])
     assert not any(c in v for r in rows for v in r for c in "\t\n\r\""), "tab, line break or double quote in the merchant feed"
     return "\t".join(cols) + "\n" + "".join("\t".join(r) + "\n" for r in rows)
@@ -3601,6 +3710,8 @@ def main():
         write(os.path.join(OUT, b["slug"], "index.html"), build_book(b))
         if b["slug"] in SAMPLES:
             write(os.path.join(OUT, b["slug"], "sample", "index.html"), build_sample(b))
+        if b.get("audiobook"):
+            write(os.path.join(OUT, b["slug"], "audiobook", "index.html"), build_audiobook(b))
     write(os.path.join(OUT, BOOKS_SLUG, "index.html"), build_books_page())
     write(os.path.join(OUT, DUKE_SLUG, "index.html"), build_duke_page())
     write(os.path.join(OUT, XMAS_SLUG, "index.html"), build_xmas_page())
@@ -3686,7 +3797,7 @@ def main():
     make_icons()
     if not os.environ.get("SKIP_COVERS"):
         make_thumbs()
-    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{ORDER_SLUG}/", f"{SITE}/{QUIZ_SLUG}/", f"{SITE}/{NAMEGEN_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/", f"{SITE}/{FREE_SLUG}/", f"{SITE}/{TRACKER_SLUG}/", f"{SITE}/{VALENTINES_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + [f"{SITE}/{TWELVE_SLUG}/"] + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + ([f"{SITE}/{WHIT_SLUG}/"] if WHIT else []) + [f"{SITE}/{BUNDLE_SLUG}/", f"{SITE}/{ABOUT_SLUG}/", f"{SITE}/{CONTACT_SLUG}/", f"{SITE}/{POLICY_SLUG}/", f"{SITE}/{PRIVACY_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
+    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{ORDER_SLUG}/", f"{SITE}/{QUIZ_SLUG}/", f"{SITE}/{NAMEGEN_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/", f"{SITE}/{FREE_SLUG}/", f"{SITE}/{TRACKER_SLUG}/", f"{SITE}/{VALENTINES_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + [f"{SITE}/{TWELVE_SLUG}/"] + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + ([f"{SITE}/{WHIT_SLUG}/"] if WHIT else []) + [f"{SITE}/{BUNDLE_SLUG}/", f"{SITE}/{ABOUT_SLUG}/", f"{SITE}/{CONTACT_SLUG}/", f"{SITE}/{POLICY_SLUG}/", f"{SITE}/{PRIVACY_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + [f"{SITE}/{b['slug']}/audiobook/" for b in BOOKS if b.get("audiobook")] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)
     sm += "</urlset>\n"
