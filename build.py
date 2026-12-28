@@ -433,7 +433,7 @@ def whit_feature(prefix=""):
 
 def site_header(home):
     return f"""<div class="ev-ribbon"><a href="{TWELVE_BUNDLE}"><span class="long"><b>Best value</b> {TWELVE_NAME}, twelve books in one set, {TWELVE_SAVE}% off</span><span class="short"><b>Twelve books</b> in one set, {TWELVE_SAVE}% off</span><span class="go">Get the set &#8594;</span></a></div>
-<div class="strip"><a href="{home or './'}#newsletter">Get a free Christmas novella</a><span>&#183;</span>Ebooks delivered in moments<span>&#183;</span>Read on any device</div>
+<div class="strip"><a href="{home or './'}#newsletter">Get a free winter novella</a><span>&#183;</span>Ebooks delivered in moments<span>&#183;</span>Read on any device</div>
 <header class="masthead">
   <div class="wrap">
     <p class="tag">Clean Regency Romance</p>
@@ -443,7 +443,7 @@ def site_header(home):
     <ul>
       <li><a href="{home}books/"><span class="nl-long">The </span>Books</a></li>
       <li><a href="{home}{WHIT_SLUG}/"><span class="nl-long">The </span>Whitlocks</a></li>
-      <li><a href="{home}{HOLLY_SLUG}/">Christmas<span class="nl-long"> Novellas</span></a></li>
+      <li><a href="{home}{HOLLY_SLUG}/">Winter<span class="nl-long"> Novellas</span></a></li>
       <li><a href="{home}#how">How It Works</a></li>
       <li><a href="{home}about/"><span class="nl-long">A Note from Emma</span><span class="nl-short">About</span></a></li>
       <li><a href="{home}about/#follow">Follow</a></li>
