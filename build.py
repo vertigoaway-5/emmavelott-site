@@ -469,29 +469,27 @@ def site_footer(home):
     return f"""<footer>
   <div class="wrap">
     <a class="name" href="{home or './'}">Emma Velott</a>
-    <ul>
-      <li><a href="{home}books/">The Books</a></li>
-      <li><a href="{home}books-in-order/">Books in Order</a></li>
-      <li><a href="{home}regency-romance-quiz/">Which Hero Should You Marry?</a></li>
-      <li><a href="{home}regency-name-generator/">Regency Name Generator</a></li>
-      <li><a href="{home}clean-duke-romance-books/">Clean Duke Romances</a></li>
-      <li><a href="{home}{WHIT_SLUG}/">The Whitlock Brothers</a></li>
-      <li><a href="{home}{HOLLY_SLUG}/">Hollybourne Christmas Novellas</a></li>
-      <li><a href="{home}clean-christmas-regency-romance/">Christmas Romances</a></li>
-      <li><a href="{home}reading-guides/">Reading Guides</a></li>
-      <li><a href="{home}#how">How It Works</a></li>
-      <li><a href="{home}about/">About Emma</a></li>
-      <li><a href="https://www.instagram.com/emmavelott/" target="_blank" rel="noopener">Instagram</a></li>
-      <li><a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a></li>
-      <li><a href="{PINTEREST}" target="_blank" rel="noopener">Pinterest</a></li>
-      <li><a href="{GOODREADS}" target="_blank" rel="noopener">Goodreads</a></li>
-      <li><a href="https://emmavelott.gumroad.com/" target="_blank" rel="noopener">Shop</a></li>
-      <li><a href="{home}{CONTACT_SLUG}/">Contact</a></li>
-      <li><a href="{home}{POLICY_SLUG}/">Refunds</a></li>
-      <li><a href="{home}{PRIVACY_SLUG}/">Privacy</a></li>
-    </ul>
-    <p class="footer-contact">Questions? Email Emma at <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></p>
-    <small>&#169; {datetime.date.today().year} Emma Velott. Payments are handled securely by Gumroad, and your ebook is emailed to you right after purchase.</small>
+    <nav class="fcols" aria-label="Footer">
+      <ul>
+        <li><a href="{home}books/">All the books</a></li>
+        <li><a href="{home}books-in-order/">Books in order</a></li>
+        <li><a href="{home}{WHIT_SLUG}/">The Whitlock Brothers</a></li>
+        <li><a href="{home}{HOLLY_SLUG}/">Hollybourne novellas</a></li>
+      </ul>
+      <ul>
+        <li><a href="{home}reading-guides/">Reading guides</a></li>
+        <li><a href="{home}regency-romance-quiz/">Hero quiz</a></li>
+        <li><a href="{home}regency-name-generator/">Name generator</a></li>
+        <li><a href="{home}about/">About Emma</a></li>
+      </ul>
+      <ul>
+        <li><a href="https://www.instagram.com/emmavelott/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="{PINTEREST}" target="_blank" rel="noopener">Pinterest</a></li>
+        <li><a href="{GOODREADS}" target="_blank" rel="noopener">Goodreads</a></li>
+      </ul>
+    </nav>
+    <p class="fbase"><span>&#169; {datetime.date.today().year} Emma Velott</span> <a href="{home}{CONTACT_SLUG}/">Contact</a> <a href="{home}{POLICY_SLUG}/">Refunds</a> <a href="{home}{PRIVACY_SLUG}/">Privacy</a></p>
   </div>
 </footer>"""
 
@@ -2325,11 +2323,10 @@ GUIDE_CSS = """<style>
 .gossip p{font-family:var(--display);font-size:18px;line-height:1.65;margin:0}
 .gossip p::first-letter{font-size:46px;float:left;line-height:.9;padding:4px 8px 0 0;color:var(--claret)}
 .gossip .sig{display:block;text-align:right;font-style:italic;margin-top:10px;color:var(--ink-soft);font-family:var(--display)}
-.pq{margin:56px auto 40px;max-width:640px;text-align:center;padding:40px 28px 28px;border-top:1px solid #d8bd85;border-bottom:1px solid #d8bd85;position:relative}
-.pq::before{content:"\\201C";font-family:var(--display);font-size:64px;line-height:56px;height:44px;overflow:hidden;color:#d8bd85;position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:var(--paper);padding:0 14px}
-.pq blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:24px;line-height:1.45;color:var(--ink)}
-.pq figcaption{margin-top:12px;font-size:15px;color:var(--ink-soft)}
-.pq figcaption a{color:var(--claret)}
+.pq{margin:34px 0 36px;padding:0 0 0 clamp(18px,7%,54px);max-width:640px}
+.pq blockquote{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(22px,3vw,27px);line-height:1.4;color:var(--claret);text-indent:-.42em}
+.pq figcaption{margin-top:10px;font-size:16px;line-height:1.5;color:var(--ink-soft)}
+.pq figcaption a{color:var(--ink);text-underline-offset:3px}
 .ticks{background:var(--card);border-radius:10px;padding:24px 28px;margin:40px 0}
 .ticks h2{margin-top:0!important;font-size:26px!important}
 .ticks label{display:flex;gap:12px;align-items:flex-start;padding:7px 0;cursor:pointer;font-size:17px}
@@ -2339,21 +2336,24 @@ GUIDE_CSS = """<style>
 .gpin img{width:100%;max-width:340px;height:auto;border-radius:8px;box-shadow:0 10px 30px rgba(60,30,30,.18)}
 .gpin figcaption{margin-top:14px;font-size:15px;color:var(--ink-soft)}
 .gpin .btn{margin-top:10px;background:#bd2c35;color:#fff}
-.ghub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.ghub article{background:var(--card);border-radius:8px;padding:26px 28px}
+.ghub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px}
+.ghub article{padding:0}
 .ghub article svg{width:64px;height:64px;margin-bottom:8px}
 .ghub h2{font-size:26px;margin:0 0 8px}
 .ghub h2 a{text-decoration:none;color:inherit}
 @media (max-width:760px){.ghub{grid-template-columns:1fr}}
 .glead2{font-size:18px!important;color:var(--ink-soft)}
-.gjump{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:26px 0 4px;font-size:15px}
-.gjump span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-right:4px}
-.gjump a{color:var(--claret);border:1px solid #d8bd85;border-radius:999px;padding:5px 14px;text-decoration:none;background:#fbf6ea}
-.gjump a:hover{background:#f3e7cb}
+.gjump{display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline;margin:24px 0 4px;font-size:16px}
+.gjump span{font-family:var(--display);font-style:italic;color:var(--ink-soft)}
+.gjump a{color:var(--claret);text-underline-offset:4px;padding:4px 0}
+.gjump a:hover{color:var(--ink)}
 .ogroup{margin:40px 0 8px;overflow:hidden}
 .ogroup h3{font-size:25px;margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid #e6d6b0}
 .oimg{float:right;width:210px;margin:18px 0 18px 30px}
-.oimg img{width:100%;height:auto;border-radius:8px;box-shadow:0 8px 24px rgba(60,30,30,.16)}
+.oimg img{width:100%;height:auto;mix-blend-mode:multiply}
+.gbanner{margin:30px 0 0}
+.gbanner img{width:100%;height:auto;mix-blend-mode:multiply}
+.gbanner figcaption{font-size:15px;line-height:1.45;margin-top:10px;color:var(--ink-soft);font-style:italic}
 .oimg figcaption{font-size:14px;line-height:1.45;margin-top:8px;color:var(--ink-soft);font-style:italic}
 .oimg figcaption a{color:var(--claret)}
 .obooks{padding-left:2.1em;margin:14px 0 0}
@@ -2367,14 +2367,26 @@ GUIDE_CSS = """<style>
 .obooks .heat{font-size:14px!important;letter-spacing:.04em;color:var(--claret);margin:0}
 @media (max-width:640px){.oimg{float:none;width:62%;margin:16px auto 6px}}
 .gsec{overflow:hidden}
+.rcards{clear:both;margin:30px 0 20px;display:grid;gap:34px}
+.rcard{display:grid;grid-template-columns:128px 1fr;gap:26px;align-items:center}
+.rcard img{width:100%;height:auto;display:block;box-shadow:0 16px 26px -16px rgba(43,38,34,.6)}
+.rcard .rk{display:block;font-family:var(--display);font-style:italic;font-size:17px;color:var(--claret)}
+.rcard .rt{font-family:var(--display);font-size:24px;line-height:1.2;font-weight:600;margin:2px 0 8px}
+.rcard .rt a{color:var(--ink);text-decoration:none}
+.rcard .rt a:hover{color:var(--claret)}
+.rcard p{font-size:17px;line-height:1.55;margin:0 0 8px}
+.rcard .rl{display:flex;flex-wrap:wrap;gap:2px 22px;font-size:16px}
+.rcard .rl a{color:var(--green);text-underline-offset:4px;padding:4px 0}
+@media (max-width:640px){.rcard{grid-template-columns:96px 1fr;gap:18px;align-items:start}.rcard .rt{font-size:21px}}
 .gsec .oimg{margin-top:6px}
 .gtable{overflow-x:auto;margin:22px 0 10px}
-.gtable table{width:100%;border-collapse:collapse;font-size:16px;background:var(--card);border-radius:8px;overflow:hidden}
+.gtable table{width:100%;border-collapse:collapse;font-size:17px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
 .gtable caption{text-align:left;font-size:14px;color:var(--ink-soft);padding:0 0 8px;font-style:italic}
-.gtable th,.gtable td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #eadfc6}
-.gtable thead th{font-family:var(--display);font-size:17px;background:#f3e7cb}
+.gtable th,.gtable td{padding:10px 14px 10px 0;text-align:left;vertical-align:baseline}
+.gtable tbody tr:first-child>*{padding-top:14px}
+.gtable thead th{font-family:var(--display);font-size:16px;font-style:italic;font-weight:500;color:var(--ink-soft);border-bottom:1px solid var(--ink)}
 .gtable tbody th{font-family:var(--display);font-size:17px;white-space:nowrap}
-@media (max-width:640px){.gtable table{font-size:15px}.gtable th,.gtable td{padding:10px 9px}.gtable tbody th{white-space:normal;font-size:15px}.gtable thead th{font-size:15px}}
+@media (max-width:640px){.gtable table{font-size:15px}.gtable th,.gtable td{padding:9px 10px 9px 0}.gtable tbody th{white-space:normal;font-size:15px}.gtable thead th{font-size:15px}}
 .quiz{background:var(--card);border-radius:10px;padding:30px 32px;margin:48px 0}
 .quiz fieldset{border:0;padding:0;margin:0 0 22px}
 .quiz legend{font-family:var(--display);font-size:21px;font-weight:600;margin-bottom:8px}
@@ -2401,8 +2413,8 @@ def _quote_html(q, prefix="../"):
     by_slug = {b["slug"]: b for b in BOOKS}
     b = by_slug[q["book"]]
     return f"""      <figure class="pq">
-        <blockquote>{esc(q['text'])}</blockquote>
-        <figcaption>{esc(q['who'])}, in <a href="{prefix}{b['slug']}/"><em>{esc(b['title'])}</em></a></figcaption>
+        <blockquote>&#8220;{esc(q['text'])}&#8221;</blockquote>
+        <figcaption>{esc(q['who'])}. From <a href="{prefix}{b['slug']}/"><em>{esc(b['title'])}</em></a></figcaption>
       </figure>"""
 
 
@@ -2463,6 +2475,19 @@ def build_guide(g):
                 (f"<th scope=\"row\">{esc(c)}</th>" if j == 0 else f"<td>{esc(c)}</td>") for j, c in enumerate(r)) + "</tr>"
                 for r in t["rows"])
             sections.append(f"""      <div class="gtable"><table><caption>{esc(t['caption'])}</caption><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>""")
+        if sec.get("quote"):
+            sections.append(_quote_html(sec["quote"]))
+        if sec.get("cards"):  # her own books, placed right under the section they belong to
+            rc = "\n".join(f"""        <article class="rcard">
+          <a href="../{x['slug']}/"><img src="../covers/{x['slug']}.jpg" width="500" height="800" loading="lazy" alt="{cover_alt(by_slug[x['slug']])}"></a>
+          <div><span class="rk">{esc(x['label'])}</span>
+            <h3 class="rt"><a href="../{x['slug']}/">{esc(by_slug[x['slug']]['title'])}</a></h3>
+            <p>{esc(x['why'])}</p>
+            <div class="rl"><a href="../{x['slug']}/">See the book</a>{f'<a href="../{x["slug"]}/sample/">Read chapter one free</a>' if x['slug'] in SAMPLES else ''}</div></div>
+        </article>""" for x in sec["cards"])
+            sections.append(f"""      <div class="rcards">
+{rc}
+      </div>""")
         if i in (0, 2) and quotes:
             sections.append(_quote_html(quotes.pop(0)))
         if i == 1 and g.get("checklist"):
@@ -2539,6 +2564,10 @@ def build_guide(g):
     </div>
   </section>"""
     lead_more = "\n".join(f'      <p class="glead2">{esc(p)}</p>' for p in g.get("lead_more", []))
+    if g.get("banner"):
+        bn = g["banner"]
+        lead_more += (f'\n      <figure class="gbanner"><img src="../{bn["src"]}" width="{bn["w"]}" height="{bn["h"]}" alt="{esc(bn["alt"])}">'
+                      f'<figcaption>{esc(bn["caption"])}</figcaption></figure>')
     jump = ""
     if g.get("jump"):
         jump = '      <nav class="gjump" aria-label="On this page"><span>On this page</span>' + "".join(
@@ -2568,6 +2597,8 @@ def build_guide(g):
 {chr(10).join(card(b, why) for b, why in picks)}
     </div>
   </section>"""
+    if g.get("cards_inline"):  # every book already has a card in its own section
+        picks_html = ""
     faq_html = f"""      <div class="faq">
         <h2 id="faq">Questions readers ask</h2>
 {faq}
@@ -2624,7 +2655,6 @@ def build_guide(g):
   <section class="section" style="padding-top:36px">
     <div class="wrap narrow gbody">
       <div class="ghero">
-        {ICONS.get(g.get("icon", "fan"), "")}
         <div>
           <span class="kicker">{esc(g['kicker'])}</span>
           <h1 style="font-size:clamp(36px,4.6vw,52px)">{esc(g['h1'])}</h1>
@@ -2665,7 +2695,6 @@ def build_guides_hub():
     title = "Clean Regency Romance Reading Guides | Emma Velott"
     desc = "Witty guides to clean Regency romance. Books like Bridgerton, Georgette Heyer and Jane Austen, plus marriage of convenience, scarred and grumpy dukes."
     cards = "\n".join(f"""      <article>
-        {ICONS.get(g.get('icon', 'fan'), '')}
         <h2><a href="../{g['slug']}/">{esc(g['h1'])}</a></h2>
         <p>{esc(g['desc'])}</p>
         <a class="more-link" href="../{g['slug']}/">Read the guide</a>

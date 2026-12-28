@@ -56,7 +56,8 @@
         "h2": "Then there are the dukes",
         "paras": [
           "Dukes, viscounts, and the occasional rake who has been running from something for years and is at last run to ground by a woman with better aim. Readers return again and again for the moment such a man realises that the lady before him has seen straight through his armour, has found it poorly made, and is not in the least impressed.",
-          "Mothers of the ton will tell you that a duke is the highest prize of the season. Readers of romance know better. The prize is the duke who has been brought, quite against his will, to say something sincere."
+          "Mothers of the ton will tell you that a duke is the highest prize of the season. Readers of romance know better. The prize is the duke who has been brought, quite against his will, to say something sincere.",
+          "If you can never remember whether an earl outranks a viscount, I have [Regency titles explained](../regency-titles-explained/) in order, with a hero for each."
         ]
       },
       {
@@ -804,7 +805,8 @@
         "h2": "Why Austen readers are so hard to please",
         "paras": [
           "Jane Austen wrote during the Regency itself, so her novels are not historical romance at all but sharp, funny portraits of her own world. That gives them an ease and an irony no modern writer can quite copy. Her heroines are clever, her villains are charming, and her love stories turn on character, on pride and prejudice and persuasion, rather than on grand gestures. The romance arrives late and quietly and lands like a thunderclap.",
-          "Austen is also, of course, entirely clean. Her couples rarely so much as kiss on the page, and the longing is all the stronger for it."
+          "Austen is also, of course, entirely clean. Her couples rarely so much as kiss on the page, and the longing is all the stronger for it.",
+          "For why Lady Catherine is never Lady de Bourgh, see my guide to [Regency titles](../regency-titles-explained/)."
         ]
       },
       {
@@ -1385,5 +1387,384 @@
       }
     ],
     "og_image": "guide-images/stack-of-vintage-books-with-rose.jpg"
+  },
+  {
+    "slug": "regency-titles-explained",
+    "nav": "Regency titles explained",
+    "icon": "quill",
+    "article_first": true,
+    "cards_inline": true,
+    "og_image": "guide-images/regency-ball-at-almacks.jpg",
+    "title": "Duke, Marquess, Earl, Viscount, Baron: Regency Titles Explained",
+    "h1": "Dukes, Earls and Viscounts: Regency Titles Explained",
+    "kicker": "Who bows to whom, and what to call him",
+    "desc": "What is the difference between a duke, marquess, earl, viscount and baron? The ranks in order, what to call each one, and a clean Regency romance to match.",
+    "lead": "The order goes duke, marquess, earl, viscount, baron. A duke is Your Grace, and the other four are all called Lord. If that is all you came for, you may go back to your book with my blessing.",
+    "lead_more": [
+      "If you have ever wondered why one duke's brother is Lord Sebastian while the viscount next door is Lord Ashford, stay a little longer. I have put my own heroes in as examples, since I had a full set of them lying about. Well, nearly full."
+    ],
+    "banner": {
+      "src": "guide-images/regency-ball-at-almacks.jpg",
+      "w": 1200,
+      "h": 727,
+      "alt": "Regency print of gentlemen in tailcoats and ladies in ballgowns dancing under chandeliers at Almack's",
+      "caption": "A ball at Almack's, where everybody knew exactly who outranked whom. George Cruikshank."
+    },
+    "jump": [
+      [
+        "duke",
+        "Duke"
+      ],
+      [
+        "marquess",
+        "Marquess"
+      ],
+      [
+        "earl",
+        "Earl"
+      ],
+      [
+        "viscount",
+        "Viscount"
+      ],
+      [
+        "baron",
+        "Baron"
+      ],
+      [
+        "younger-sons",
+        "Younger sons"
+      ],
+      [
+        "baronet",
+        "Sirs"
+      ],
+      [
+        "untitled",
+        "No title"
+      ],
+      [
+        "faq",
+        "Questions"
+      ]
+    ],
+    "books_heading": "",
+    "books": [
+      {
+        "slug": "a-jilted-bride-for-the-battle-scarred-duke",
+        "why": "Ronan came home from the war scarred and shut himself in the east wing. His sister's new companion can be heard through the wall."
+      },
+      {
+        "slug": "a-fiery-widow-for-the-cold-duke",
+        "why": "Alexander expects his new housekeeper to last a week. On the third day she tells him what she thinks of him."
+      },
+      {
+        "slug": "twelve-nights-to-trust-a-duke",
+        "why": "Harriet is snowed in with the duke's library, a forged Sophocles and a stranger who goes quiet whenever His Grace is mentioned."
+      },
+      {
+        "slug": "the-duke-hates-christmas",
+        "why": "Gabriel has banned Christmas for five years. Merry arrives with a cartload of holly and a wager."
+      },
+      {
+        "slug": "twelve-days-to-teach-a-marquess",
+        "why": "Felix can charm a whole room and has never meant a word of it. His grandmother hires a governess to make him fit to propose by Twelfth Night."
+      },
+      {
+        "slug": "twelve-days-to-keep-an-earl",
+        "why": "Jules has a village to win back and twelve days to do it. Goldie has an unwanted suitor. They agree on a pretend courtship."
+      },
+      {
+        "slug": "the-rakish-viscounts-pretend-wife",
+        "why": "Delilah finds a stranger asleep in the bed she paid for. The innkeeper thinks they are married, and the snow is not going anywhere."
+      },
+      {
+        "slug": "the-rake-loves-christmas",
+        "why": "He panics at breakfast and announces that he is engaged to the vicar's daughter. She is sitting at the same table."
+      },
+      {
+        "slug": "the-captain-comes-home-for-christmas",
+        "why": "He comes home after five years with a child, a dog and a tin of letters to Rosalind that he never posted."
+      },
+      {
+        "slug": "the-major-stops-a-christmas-elopement",
+        "why": "His brother has run off with Lady Caroline's sister. The two of them go after the pair through the snow, and she is an earl's daughter who has never misbehaved before."
+      },
+      {
+        "slug": "the-lieutenant-courts-his-wife-for-christmas",
+        "why": "He asks the handsomest woman at the ball for her name and finds out that he married her eight years ago."
+      },
+      {
+        "slug": "the-surgeon-proposes-by-christmas",
+        "why": "Hetty must marry by noon on Christmas Day or lose her house to a stranger. He is the stranger, and he is very sorry about it."
+      }
+    ],
+    "sections": [
+      {
+        "id": "ladder",
+        "h2": "The five ranks, from top to bottom",
+        "paras": [
+          "Dukes, marquesses, earls, viscounts and barons are together called the peerage. When a peer died, his title went to his heir, usually his eldest son. Everybody else in the family had to make do with a courtesy title or a good marriage.",
+          "Romance novels are packed with dukes, but real ones were scarce. [In 1818 there were 25](https://www.kristenkoster.com/a-primer-on-regency-peerage-and-precedence/) in England, Scotland and Ireland, leaving out the royal ones. There were more than eight times as many earls."
+        ],
+        "table": {
+          "caption": "The Regency peerage, highest rank first.",
+          "head": [
+            "Rank",
+            "His wife",
+            "Called",
+            "In 1818"
+          ],
+          "rows": [
+            [
+              "Duke",
+              "Duchess",
+              "Your Grace",
+              "25"
+            ],
+            [
+              "Marquess",
+              "Marchioness",
+              "Lord Stratton",
+              "31"
+            ],
+            [
+              "Earl",
+              "Countess",
+              "Lord Wintermere",
+              "212"
+            ],
+            [
+              "Viscount",
+              "Viscountess",
+              "Lord Ashford",
+              "69"
+            ],
+            [
+              "Baron",
+              "Baroness",
+              "Lord Byron",
+              "193"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "duke",
+        "h2": "Duke",
+        "paras": [
+          "A duke is the highest rank below the royal family. The first English one was the Black Prince, [made Duke of Cornwall in 1337](https://www.historic-uk.com/CultureUK/The-British-Peerage/) by his father, Edward III. A duke takes his title from a place, so he is the Duke of Somewhere and his surname hardly comes into it.",
+          "Servants, tenants and nervous governesses call him Your Grace. His social equals may call him Duke. Nobody should call him Lord Anything. His wife is a duchess and she is Your Grace too, even if she was a vicar's daughter last Tuesday."
+        ],
+        "quote": {
+          "book": "the-duke-hates-christmas",
+          "who": "Merry Quince, when the Duke of Averley asks if she should be up a tree at her age",
+          "text": "I am four and twenty, Duke, and in possession of both knees. People climb trees."
+        },
+        "cards_heading": "My dukes",
+        "cards": [
+          {
+            "slug": "a-jilted-bride-for-the-battle-scarred-duke",
+            "label": "The Duke of Penwythe",
+            "why": "Ronan came home from the war scarred and shut himself in the east wing. His sister's new companion can be heard through the wall."
+          },
+          {
+            "slug": "a-fiery-widow-for-the-cold-duke",
+            "label": "The Duke of Wrenwick",
+            "why": "Alexander expects his new housekeeper to last a week. On the third day she tells him what she thinks of him."
+          },
+          {
+            "slug": "twelve-nights-to-trust-a-duke",
+            "label": "The Duke of Ravensmoor",
+            "why": "Harriet is snowed in with the duke's library, a forged Sophocles and a stranger who goes quiet whenever His Grace is mentioned."
+          },
+          {
+            "slug": "the-duke-hates-christmas",
+            "label": "The Duke of Averley",
+            "why": "Gabriel has banned Christmas for five years. Merry arrives with a cartload of holly and a wager."
+          }
+        ]
+      },
+      {
+        "id": "marquess",
+        "h2": "Marquess",
+        "img": {
+          "src": "guide-images/first-quadrille-at-almacks-marquess-of-worcester.jpg",
+          "w": 552,
+          "h": 362,
+          "alt": "Coloured print of the Marquis of Worcester, Lady Jersey, Clanronald Macdonald and Lady Worcester dancing the first quadrille at Almack's",
+          "caption": "The first quadrille at Almack's. The Marquis of Worcester, far left, was a duke's eldest son."
+        },
+        "paras": [
+          "A marquess comes second, and his title is the hardest one to pronounce with confidence. Say it MAR-kwess. The French spelling, marquis, turns up in the period as well. The word is connected with the marches, or borderlands, that such men were once meant to guard.",
+          "He is the Marquess of Stratton on an envelope and Lord Stratton to his face. His wife has the loveliest title of the lot, which is marchioness, and she is called Lady Stratton. If you meet a very young marquess, look for a duke nearby. [A duke's eldest son borrows one of his father's lesser titles](https://www.regencyhistory.net/2018/08/dukes-marquesses-and-other-titles.html) until he inherits. There is a baby marquess in The Surgeon Proposes by Christmas, and he tries to eat a powder flask."
+        ],
+        "cards_heading": "My marquess",
+        "cards": [
+          {
+            "slug": "twelve-days-to-teach-a-marquess",
+            "label": "The Marquess of Stratton",
+            "why": "Felix can charm a whole room and has never meant a word of it. His grandmother hires a governess to make him fit to propose by Twelfth Night."
+          }
+        ]
+      },
+      {
+        "id": "earl",
+        "h2": "Earl",
+        "paras": [
+          "Earl is the oldest title of the five and goes back to Anglo-Saxon times. In 1818 there were 212 of them, so an earl is a sensible choice if you want your hero grand and also want him to be plausible.",
+          "He is Lord Wintermere in conversation and the Earl of Wintermere when he is being announced. His wife is a countess, since English never came up with an earless. All of his daughters are Lady with their first names, like Lady Caroline. His younger sons get much less out of it, and are plain Mr. in company with \"the Honourable\" written on their letters."
+        ],
+        "quote": {
+          "book": "twelve-days-to-keep-an-earl",
+          "who": "Goldie Peverell, in a churchyard, to the Earl of Wintermere",
+          "text": "And you, my lord? Earls do not commonly lurk under trees on Christmas Eve."
+        },
+        "cards_heading": "My earl",
+        "cards": [
+          {
+            "slug": "twelve-days-to-keep-an-earl",
+            "label": "The Earl of Wintermere",
+            "why": "Jules has a village to win back and twelve days to do it. Goldie has an unwanted suitor. They agree on a pretend courtship."
+          }
+        ]
+      },
+      {
+        "id": "viscount",
+        "h2": "Viscount",
+        "paras": [
+          "Say VYE-count, with a silent S. The rank arrived in England in 1440 and sits just below an earl. A viscount usually goes without the \"of\", so he is Viscount Ashford and you call him Lord Ashford.",
+          "His title and his surname are often different, and that is a gift to a novelist. The hero of my snowbound novella introduces himself as Simon Cathcart, which is perfectly true. He is also Viscount Ashford, and he takes a while to mention it."
+        ],
+        "quote": {
+          "book": "the-rakish-viscounts-pretend-wife",
+          "who": "A viscount, leaving something out",
+          "text": "Simon Cathcart. At your service, madam, evidently in a more permanent capacity than either of us anticipated."
+        },
+        "cards_heading": "My viscount",
+        "cards": [
+          {
+            "slug": "the-rakish-viscounts-pretend-wife",
+            "label": "Viscount Ashford",
+            "why": "Delilah finds a stranger asleep in the bed she paid for. The innkeeper thinks they are married, and the snow is not going anywhere."
+          }
+        ]
+      },
+      {
+        "id": "baron",
+        "h2": "Baron",
+        "paras": [
+          "A baron is the lowest rank of the peerage, although he is every bit a lord. In England you would hardly ever hear the word baron spoken to him. He is simply Lord Byron, or Lord Whoever He Is, and his wife is Lady Byron.",
+          "I have not written a baron hero yet. I feel rather bad about it now that I have seen there were 193 of them."
+        ]
+      },
+      {
+        "id": "younger-sons",
+        "h2": "Why is a duke's brother called Lord Sebastian?",
+        "paras": [
+          "This is the one that trips up everybody. The younger sons of dukes and marquesses are called Lord with their first names. Sebastian Whitlock is a duke's younger brother and the son of a duke, so he is Lord Sebastian. He is never Lord Whitlock.",
+          "The rule carries on into marriage. A woman who marries Lord Sebastian becomes Lady Sebastian, first name and all. These are courtesy titles, which means that the gentleman has the manners and the invitations of a lord and none of the land. It makes younger sons very useful in a romance, because they have to think about money. Some of them join the army, and then you get a Captain Lord Nathaniel."
+        ],
+        "cards_heading": "My younger sons",
+        "cards": [
+          {
+            "slug": "the-rake-loves-christmas",
+            "label": "Lord Sebastian Whitlock",
+            "why": "He panics at breakfast and announces that he is engaged to the vicar's daughter. She is sitting at the same table."
+          },
+          {
+            "slug": "the-captain-comes-home-for-christmas",
+            "label": "Captain Lord Nathaniel Whitlock",
+            "why": "He comes home after five years with a child, a dog and a tin of letters to Rosalind that he never posted."
+          }
+        ]
+      },
+      {
+        "id": "baronet",
+        "h2": "Baronets and knights",
+        "img": {
+          "src": "guide-images/sir-william-lucas-and-mr-darcy.jpg",
+          "w": 640,
+          "h": 745,
+          "alt": "Pen and ink drawing of Sir William Lucas bowing and smiling at Mr. Darcy during a dance",
+          "caption": "Sir William Lucas, a knight, being delighted with Mr. Darcy. Hugh Thomson, 1894."
+        },
+        "paras": [
+          "Neither of these is a peer. A baronet's title passes down through the family and a knight's dies with him, but both are called Sir with their first name. Sir Walter Elliot in Persuasion is a baronet, and he is always Sir Walter. Sir Elliot would have made him faint.",
+          "Their wives are Lady with the surname, as in Lady Lucas. If you see a Lady with her first name instead, like Lady Catherine de Bourgh, [her father was an earl or higher](https://jasna.org/publications-2/persuasions/no12/austen-leigh/) and she would like you to remember it."
+        ]
+      },
+      {
+        "id": "untitled",
+        "h2": "And the men with no title at all",
+        "img": {
+          "src": "guide-images/mr-darcy-not-handsome-enough.jpg",
+          "w": 640,
+          "h": 896,
+          "alt": "Colour illustration of Mr. Darcy at a ball telling Mr. Bingley that Elizabeth Bennet, seated nearby, is not handsome enough to tempt him",
+          "caption": "Mr. Darcy, who has no title and does not seem to have noticed. C. E. Brock."
+        },
+        "paras": [
+          "Mr. Darcy is a plain Mr. He has a great estate, ten thousand a year and an earl for an uncle, and none of it makes him a lord. Jane Austen was careful with rank. The grandest person who walks into any of her six finished novels is a viscount's widow, Lady Dalrymple in Persuasion, and she is a bore.",
+          "I am very fond of a hero who has to manage without a coronet. If you are too, I have an army major, a lieutenant and a surgeon for you."
+        ],
+        "cards_heading": "My untitled gentlemen",
+        "cards": [
+          {
+            "slug": "the-major-stops-a-christmas-elopement",
+            "label": "Major Gideon Thrale",
+            "why": "His brother has run off with Lady Caroline's sister. The two of them go after the pair through the snow, and she is an earl's daughter who has never misbehaved before."
+          },
+          {
+            "slug": "the-lieutenant-courts-his-wife-for-christmas",
+            "label": "Lieutenant Kit Hallam",
+            "why": "He asks the handsomest woman at the ball for her name and finds out that he married her eight years ago."
+          },
+          {
+            "slug": "the-surgeon-proposes-by-christmas",
+            "label": "Dr. Hugh Calloway",
+            "why": "Hetty must marry by noon on Christmas Day or lose her house to a stranger. He is the stranger, and he is very sorry about it."
+          }
+        ]
+      },
+      {
+        "id": "remember",
+        "h2": "If you only remember two things",
+        "paras": [
+          "Among these five ranks, only a duke and duchess are Your Grace. Lord with a first name means a younger son, while Lord with a title usually means the man who owns the house. Those two will get you through nearly any ballroom.",
+          "If you would like a title of your own, my [Regency name generator](../regency-name-generator/) hands them out free. And if you have decided that only a duke will do, here are [all of my clean duke romances](../clean-duke-romance-books/)."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the order of British noble titles?",
+        "a": "From highest to lowest, the five ranks of the peerage are duke, marquess, earl, viscount and baron. Baronets and knights come below them and are not peers."
+      },
+      {
+        "q": "Is a duke higher than an earl?",
+        "a": "Yes. A duke is the highest rank and an earl is the third, with the marquess in between."
+      },
+      {
+        "q": "What is the difference between an earl and a viscount?",
+        "a": "An earl ranks one step above a viscount. Both are called Lord with their title. An earl's wife is a countess and a viscount's wife is a viscountess. An earl's daughters are called Lady with their first names, while a viscount's daughters are Miss."
+      },
+      {
+        "q": "Is a marquess higher than an earl?",
+        "a": "Yes. A marquess is the second rank of the peerage, below a duke and above an earl."
+      },
+      {
+        "q": "How do you address a duke in the Regency?",
+        "a": "Most people would call him Your Grace. His social equals could call him Duke. He is never called Lord with his title."
+      },
+      {
+        "q": "Why is a duke's younger son called Lord with his first name?",
+        "a": "It is a courtesy title. The younger sons of dukes and marquesses are Lord with their first name and surname, such as Lord Sebastian Whitlock, and are called Lord Sebastian in conversation."
+      },
+      {
+        "q": "Is a baronet a lord?",
+        "a": "No. A baronet has a title that passes down the family, but he is not a peer. He is called Sir with his first name."
+      }
+    ]
   }
 ]
