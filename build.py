@@ -521,10 +521,22 @@ def sticky_buy(name, price, href, cta, was="", fmt="Kindle-friendly EPUB &amp; P
 {STICKY_JS}"""
 
 
+KOBO_GUIDE_SLUG = "what-is-kobo"
+KOBO_LOGO = "store-logos/rakuten-kobo.png"  # official logo from Kobo Writing Life
+
+
+def kobo_link(b):
+    """Quiet 'Also on Kobo' line with the official logo, plus a link to the Kobo guide."""
+    mark = (f'<img src="/{KOBO_LOGO}" width="1062" height="254" alt="Rakuten Kobo">' if os.path.exists(KOBO_LOGO) else "Kobo")
+    return (f'\n            <span class="kobo-line"><a class="kobo-link" href="{b["kobo"]}" target="_blank" rel="noopener" '
+            f'aria-label="{esc(b["title"])} on Rakuten Kobo"><span>Also on</span> {mark}</a>'
+            f'<a class="kobo-what" href="/{KOBO_GUIDE_SLUG}/">What is Kobo?</a></span>')
+
+
 def buy_row(b, extra=""):
     kobo = ""
     if b.get("kobo"):
-        kobo = f'\n            <a class="store-link" href="{b["kobo"]}" target="_blank" rel="noopener">Also on Kobo</a>'
+        kobo = kobo_link(b)
     if b.get("audiobook"):
         kobo += f'\n            <a class="store-link" href="/{b["slug"]}/audiobook/">Also an audiobook</a>'
     label = "Pre-order the ebook" if b.get("preorder") else "Buy the ebook"
@@ -2367,6 +2379,10 @@ GUIDE_CSS = """<style>
 .obooks .heat{font-size:14px!important;letter-spacing:.04em;color:var(--claret);margin:0}
 @media (max-width:640px){.oimg{float:none;width:62%;margin:16px auto 6px}}
 .gsec{overflow:hidden}
+.gsteps{padding-left:1.5em;margin:6px 0 18px;font-size:18px}
+.gsteps li{margin:0 0 10px;padding-left:4px}
+.oimg.appicon{width:112px}
+@media (max-width:640px){.oimg.appicon{float:right;width:84px;margin:6px 0 10px 18px}}
 .rcards{clear:both;margin:30px 0 20px;display:grid;gap:34px}
 .rcard{display:grid;grid-template-columns:128px 1fr;gap:26px;align-items:center}
 .rcard img{width:100%;height:auto;display:block;box-shadow:0 16px 26px -16px rgba(43,38,34,.6)}
@@ -2461,10 +2477,13 @@ def build_guide(g):
     for i, sec in enumerate(g["sections"]):
         paras = "\n".join(f"      <p>{_guide_para(p)}</p>" for p in sec["paras"])
         sid = f' id="{sec["id"]}"' if sec.get("id") else ""
-        if sec.get("img"):
+        if sec.get("steps"):
+            paras += "\n      <ol class=\"gsteps\">" + "".join(f"<li>{_guide_para(p)}</li>" for p in sec["steps"]) + "</ol>"
+        paras += "".join(f"\n      <p>{_guide_para(p)}</p>" for p in sec.get("after", []))
+        if sec.get("img") and os.path.exists(sec["img"]["src"]):
             im = sec["img"]
-            pic = (f'      <figure class="oimg"><img src="../{im["src"]}" width="{im["w"]}" height="{im["h"]}" loading="lazy" alt="{esc(im["alt"])}">'
-                   f'<figcaption>{esc(im["caption"])}</figcaption></figure>')
+            pic = (f'      <figure class="oimg{" " + im["cls"] if im.get("cls") else ""}"><img src="../{im["src"]}" width="{im["w"]}" height="{im["h"]}" loading="lazy" alt="{esc(im["alt"])}">'
+                   + (f'<figcaption>{esc(im["caption"])}</figcaption>' if im.get("caption") else "") + '</figure>')
             sections.append(f"""      <div class="gsec"><h2{sid}>{esc(sec['h2'])}</h2>\n{pic}\n{paras}</div>""")
         else:
             sections.append(f"      <h2{sid}>{esc(sec['h2'])}</h2>\n{paras}")
@@ -3787,6 +3806,8 @@ def main():
         shutil.copytree("pins", os.path.join(OUT, "pins"), dirs_exist_ok=True)
     if os.path.isdir("guide-images"):  # pictures inside the reading guides
         shutil.copytree("guide-images", os.path.join(OUT, "guide-images"), dirs_exist_ok=True)
+    if os.path.isdir("store-logos"):  # official shop logos beside the buy buttons
+        shutil.copytree("store-logos", os.path.join(OUT, "store-logos"), dirs_exist_ok=True)
     if os.path.isdir("free"):  # free reader downloads (2027 reading tracker), served at /free/
         shutil.copytree("free", os.path.join(OUT, "free"), dirs_exist_ok=True)
     if os.path.isdir("audio"):  # audiobook samples and covers, served at /audio/
