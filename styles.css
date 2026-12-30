@@ -76,6 +76,8 @@ em.flourish{font-style:italic;font-weight:500;color:var(--green)}
 .price{font-family:var(--display);font-size:32px;font-weight:600;color:var(--green)}
 .format{font-size:15px;color:var(--ink-soft);font-style:italic}
 .store-link{font-size:15px;color:var(--ink-soft);text-underline-offset:4px}
+.reads-on{font-size:15px;color:var(--ink-soft);margin:0 0 12px}
+.reads-on a{color:var(--ink-soft);text-underline-offset:4px}
 .kobo-line{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:15px}
 .kobo-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink-soft);text-decoration:none}
 .kobo-link:hover span{text-decoration:underline;text-underline-offset:4px}

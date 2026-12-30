@@ -522,6 +522,7 @@ def sticky_buy(name, price, href, cta, was="", fmt="Kindle-friendly EPUB &amp; P
 
 
 KOBO_GUIDE_SLUG = "what-is-kobo"
+KOBO_WHAT = f'<a class="kobo-what" href="/{KOBO_GUIDE_SLUG}/">What is Kobo?</a>'  # left off book pages, where "See how" goes to the same guide
 KOBO_LOGO = "store-logos/rakuten-kobo.png"  # official logo from Kobo Writing Life
 
 
@@ -530,7 +531,7 @@ def kobo_link(b):
     mark = (f'<img src="/{KOBO_LOGO}" width="1062" height="254" alt="Rakuten Kobo">' if os.path.exists(KOBO_LOGO) else "Kobo")
     return (f'\n            <span class="kobo-line"><a class="kobo-link" href="{b["kobo"]}" target="_blank" rel="noopener" '
             f'aria-label="{esc(b["title"])} on Rakuten Kobo"><span>Also on</span> {mark}</a>'
-            f'<a class="kobo-what" href="/{KOBO_GUIDE_SLUG}/">What is Kobo?</a></span>')
+            f'{KOBO_WHAT}</span>')
 
 
 def buy_row(b, extra=""):
@@ -1301,7 +1302,8 @@ def build_book(b):
         <h1>{esc(b['title'])}</h1>
         <p class="subtitle">{esc(b['subtitle'])} by Emma Velott</p>
         <p class="tropes">{tropes_html(b['tropes'])}</p>
-        {buy_row(b)}
+        {buy_row(b).replace(KOBO_WHAT, "")}
+        <p class="reads-on">Reads on Kindle, Kobo, iPhone, iPad and Android. <a href="../{KOBO_GUIDE_SLUG}/#which">See how</a></p>
         {offer}
         {sample_link(b)}
         {audio_block(b)}
@@ -2614,7 +2616,7 @@ def build_guide(g):
     }
     cards_html = chr(10).join(card(b, why) for b, why in picks)
     if g["slug"] == KOBO_GUIDE_SLUG:  # no link from the Kobo guide to itself
-        cards_html = cards_html.replace(f'<a class="kobo-what" href="/{KOBO_GUIDE_SLUG}/">What is Kobo?</a>', "")
+        cards_html = cards_html.replace(KOBO_WHAT, "")
     picks_html = f"""  <section class="section tinted" aria-labelledby="picks-title">
     <div class="wrap">
       <div class="section-head"><h2 id="picks-title">{esc(g['books_heading'])}</h2>{('<p>' + esc(g['books_intro']) + '</p>') if g.get('books_intro') else ''}</div>
