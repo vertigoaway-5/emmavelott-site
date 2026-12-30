@@ -1185,7 +1185,7 @@ def home_guides():
     return f"""  <section class="hsec" id="guides" aria-labelledby="guides-title">
     <div class="hw">
       <h2 id="guides-title">Reading guides</h2>
-      <p class="sub">Not sure where to start? These might help. <a href="reading-guides/">See all the guides</a></p>
+      <p class="sub">Not sure where to start? These might help. <a href="reading-guides/">See all the guides</a>, or choose <a href="clean-romance-books-for-valentines-day/">a clean romance for Valentine's Day</a>.</p>
       <div class="hguides">{links}</div>
     </div>
   </section>"""
@@ -2477,6 +2477,11 @@ GUIDE_CSS = """<style>
 .obooks li{margin:0 0 22px;padding-left:4px}
 .obooks li::marker{font-family:var(--display);font-weight:600;color:var(--claret);font-size:20px}
 .obooks h4{font-family:var(--display);font-size:21px;margin:0 0 4px;line-height:1.3}
+.oreads{list-style:none;padding:0;margin:26px 0 0}
+.oreads li{padding:0}
+.obooks h3{font-family:var(--display);font-size:21px;margin:0 0 4px;line-height:1.3}
+.obooks h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid #d8bd85}
+.obooks h3 a:hover{color:var(--claret)}
 .obooks h4 a{color:var(--ink);text-decoration:none;border-bottom:1px solid #d8bd85}
 .obooks h4 a:hover{color:var(--claret)}
 .obooks .by{font-size:16px;font-weight:400;font-style:italic;color:var(--ink-soft)}
@@ -2584,6 +2589,7 @@ def build_guide(g):
     share_img = f"{SITE}/" + (g.get("og_image") or f"covers/{picks[0][0]['slug']}.jpg")
     sections = []
     quotes = list(g.get("quotes", []))
+    read_items = []
     for i, sec in enumerate(g["sections"]):
         paras = "\n".join(f"      <p>{_guide_para(p)}</p>" for p in sec["paras"])
         sid = f' id="{sec["id"]}"' if sec.get("id") else ""
@@ -2617,6 +2623,17 @@ def build_guide(g):
             sections.append(f"""      <div class="rcards">
 {rc}
       </div>""")
+        if sec.get("reads"):  # books by other authors, listed right under the section they belong to
+            from urllib.parse import quote_plus
+            rows = []
+            for ob in sec["reads"]:
+                gr = "https://www.goodreads.com/search?q=" + quote_plus(ob["title"] + " " + ob["author"])
+                read_items.append({"@type": "ListItem", "position": len(read_items) + 1, "item": {
+                    "@type": "Book", "name": ob["title"], "author": {"@type": "Person", "name": ob["author"]}}})
+                rows.append(f"""        <li><h3><a href="{gr}" target="_blank" rel="noopener">{esc(ob['title'])}</a> <span class="by">by {esc(ob['author'])}</span></h3>
+          <p>{esc(ob['take'])}</p>
+          <p class="heat">Heat level: {esc(ob['heat'])}</p></li>""")
+            sections.append('      <ul class="obooks oreads">\n' + chr(10).join(rows) + "\n      </ul>")
         if i in (0, 2) and quotes:
             sections.append(_quote_html(quotes.pop(0)))
         if i == 1 and g.get("checklist"):
@@ -2718,7 +2735,8 @@ def build_guide(g):
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": "Reading Guides", "item": f"{SITE}/{GUIDES_SLUG}/"},
                 {"@type": "ListItem", "position": 3, "name": g["h1"], "item": url}]},
-        ] + ([{"@type": "ItemList", "name": g["others"]["heading"], "itemListElement": more_items}] if more_items else []),
+        ] + ([{"@type": "ItemList", "name": g["others"]["heading"], "itemListElement": more_items}] if more_items else [])
+          + ([{"@type": "ItemList", "name": g["h1"], "itemListElement": read_items}] if read_items else []),
     }
     cards_html = chr(10).join(card(b, why) for b, why in picks)
     if g["slug"] == KOBO_GUIDE_SLUG:  # no link from the Kobo guide to itself
