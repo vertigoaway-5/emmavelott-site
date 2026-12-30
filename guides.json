@@ -1769,57 +1769,54 @@
   },
   {
     "slug": "what-is-kobo",
-    "nav": "What is Kobo?",
+    "nav": "Reading my books on Kobo",
     "icon": "teacup",
     "article_first": true,
-    "og_image": "guide-images/ereader-with-tea-and-rose.jpg",
-    "title": "What Is Kobo? How the App and eReader Work",
-    "h1": "What Is Kobo, and How Do You Use It?",
-    "kicker": "For new readers and old Kobo hands",
-    "desc": "What is Kobo? A plain guide to the free app, the eReaders and Kobo Plus, how to buy your first ebook, and how to add your own EPUB books to a Kobo.",
-    "lead": "Kobo is an online bookshop for ebooks and audiobooks. You can read what you buy in the free Kobo app on your phone, tablet or computer, or on a Kobo eReader. You don't need to own a Kobo device to use it.",
+    "og_image": "guide-images/emma-velott-book-on-kobo-ereader.jpg",
+    "title": "What Is Kobo? How to Read Emma Velott Books on It",
+    "h1": "What Is Kobo, and Can You Read My Books on It?",
+    "kicker": "A little help for my readers",
+    "desc": "What Kobo is, which Emma Velott Regency romances you can read on it, and how to put a book from this website on your Kobo, Kindle, phone or tablet.",
+    "lead": "Kobo is an ebook shop, a reading app and a make of eReader, much as Kindle is for Amazon. You can read every one of my books on a Kobo eReader. You don't need a Kobo to read them, though.",
     "lead_more": [
-      "You may have noticed a Kobo link beside some of my books, so here is the whole business explained. If you have never used Kobo, start at the top. If you already have one on your nightstand, skip down to the part about adding your own books, because that is where the useful tricks are."
+      "Some of my book pages have a small Kobo link under the buy button. This page explains what it is for, so you can pick whichever way suits you and get on with the story."
     ],
     "banner": {
-      "src": "guide-images/ereader-with-tea-and-rose.jpg",
+      "src": "guide-images/emma-velott-book-on-kobo-ereader.jpg",
+      "photo": true,
       "w": 1024,
-      "h": 640,
-      "alt": "An eReader on a linen cloth beside a floral cup of tea, reading glasses and a cream rose",
-      "caption": "Tea, spectacles and somewhere to put three hundred novels."
+      "h": 700,
+      "alt": "A Jilted Bride for the Battle-Scarred Duke by Emma Velott on a Kobo eReader, beside a cup of tea, reading glasses and a cream rose",
+      "caption": "Ariana and her duke, ready for a quiet evening."
     },
     "jump": [
       [
-        "what",
-        "What it is"
-      ],
-      [
-        "new",
-        "New to Kobo"
+        "which",
+        "Which button to press"
       ],
       [
         "own",
-        "Already have a Kobo"
+        "If you have a Kobo"
       ],
       [
-        "plus",
-        "Kobo Plus"
+        "new",
+        "If you don't"
       ],
       [
-        "kindle",
-        "Kobo or Kindle"
+        "books",
+        "Which books are on Kobo"
       ],
       [
         "picks-title",
-        "My books on Kobo"
+        "The three books"
       ],
       [
         "faq",
         "Questions"
       ]
     ],
-    "books_heading": "Clean Regency romances to read on Kobo",
-    "books_intro": "These three are in the Kobo shop. All of them are clean and closed door, with a happy ending, and you can read the first chapter free here before you decide.",
+    "books_heading": "My three books in the Kobo shop",
+    "books_intro": "All three are clean and closed door, and they end happily. The first chapter of each is free to read here, so you can try one before you buy it anywhere.",
     "books": [
       {
         "slug": "a-jilted-bride-for-the-battle-scarred-duke",
@@ -1836,130 +1833,112 @@
     ],
     "sections": [
       {
-        "id": "what",
-        "h2": "What is Kobo?",
+        "id": "which",
+        "h2": "Which button should you press?",
         "paras": [
-          "Kobo is a Canadian company that sells ebooks, audiobooks and its own reading devices. It [began in Toronto in 2009](https://en.wikipedia.org/wiki/Kobo_Inc.) and now belongs to the Japanese company Rakuten, so the logo says Rakuten Kobo. The name is the word book with its letters shuffled, and I am annoyed that I did not think of it.",
-          "People use the one word for three different things. There is the shop at kobo.com, the free reading app, and the eReader, a slim tablet made only for books. One account covers all three, so a novel you buy on your laptop will be waiting on your phone."
+          "It depends on what you read on. When you buy from this website you get the book as two files, an EPUB and a PDF, and they are yours to keep and move between devices."
+        ],
+        "table": {
+          "caption": "The easiest way to read an Emma Velott book on each device.",
+          "head": [
+            "You read on",
+            "Buy it",
+            "Then"
+          ],
+          "rows": [
+            [
+              "A Kobo eReader",
+              "Here, or in the Kobo shop",
+              "Add my EPUB with a cable, or let the Kobo shop send it over"
+            ],
+            [
+              "The Kobo app",
+              "In the Kobo shop",
+              "Open the app and sync"
+            ],
+            [
+              "A Kindle",
+              "Here",
+              "Email yourself the EPUB with Send to Kindle"
+            ],
+            [
+              "An iPhone or iPad",
+              "Here",
+              "Open the EPUB in Apple Books"
+            ],
+            [
+              "An Android phone or tablet",
+              "Here",
+              "Upload the EPUB to Google Play Books"
+            ],
+            [
+              "A computer",
+              "Here",
+              "Open the PDF"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "own",
+        "h2": "If you have a Kobo, here is how to add my books",
+        "paras": [
+          "If you buy from the Kobo shop, the book turns up on your eReader the next time it syncs. If you buy from me, you move the file across yourself. It takes a couple of minutes, and you will need a computer and [the Kobo's USB cable](https://help.kobo.com/hc/en-us/articles/360024775093)."
+        ],
+        "steps": [
+          "Open the email you were sent after buying and download the EPUB to your computer.",
+          "Turn on your Kobo, plug it in and tap Connect on its screen.",
+          "Open the drive called KOBOeReader on your computer.",
+          "Drag the EPUB into it.",
+          "Eject the drive, unplug the cable and look under My Books."
+        ],
+        "after": [
+          "Choose the EPUB over the PDF. With an EPUB you can make the words larger, and [with a PDF you can't](https://help.kobo.com/hc/en-us/articles/360017639913-Adjust-font-size-and-change-the-font-style-on-your-Kobo-eReader). To change the size, tap the middle of the page while you are reading, then tap the text icon and drag the slider.",
+          "No computer to hand? Some Kobo models can collect files from [Google Drive](https://help.kobo.com/hc/en-us/articles/15335985512983-Add-books-to-your-eReader-using-Google-Drive) or [Dropbox](https://help.kobo.com/hc/en-us/articles/360033830114) instead. If you get stuck, [write to me](../contact/) and tell me which Kobo you have."
         ]
       },
       {
         "id": "new",
-        "h2": "New to Kobo? How to read your first book",
-        "img": {
-          "src": "store-logos/kobo-app.png",
-          "w": 128,
-          "h": 128,
-          "alt": "Rakuten Kobo app icon",
-          "cls": "appicon"
-        },
+        "h2": "If you don't have a Kobo, do you need one?",
         "paras": [
-          "You can be reading in a few minutes, and the app costs nothing."
-        ],
-        "steps": [
-          "Go to [kobo.com](https://www.kobo.com/) and create a free account.",
-          "Find a book you like the look of. Many have a free preview, so you can try the opening before you pay.",
-          "Buy the book, or pick one from the [free ebooks page](https://www.kobo.com/us/en/p/free-eBooks).",
-          "Install the Kobo Books app on your phone or tablet and sign in with the same account.",
-          "Tap the sync icon if your book isn't there yet, then open it and make the text as large as you please."
-        ],
-        "after": [
-          "If you use an iPhone or iPad, [buy the book on kobo.com in your browser](https://help.kobo.com/hc/en-us/articles/360017767353) and then open the app and sync. On Android [you can buy inside the app](https://help.kobo.com/hc/en-us/articles/360018108613). On a computer you can read in the [Kobo Web Reader](https://kobo.com/desktop), with nothing to install."
+          "No. If you already read on a Kindle, a phone or a tablet, stay with it and buy the book here. The [first chapter of each book](../books/) is free to read in your browser, with no app or account.",
+          "The Kobo link is there for readers who already keep their library with Kobo, or who would sooner buy from a shop they know. If you want to try it, make an account at kobo.com, buy the book there, then sign in to the Kobo app on your phone or tablet. On an iPhone or iPad you have to [buy on the website](https://help.kobo.com/hc/en-us/articles/360017767353), because the app itself won't sell you a book."
         ]
       },
       {
-        "id": "own",
-        "h2": "Already have a Kobo? How to add your own books",
+        "id": "books",
+        "h2": "Which of my books are on Kobo?",
         "paras": [
-          "Your Kobo eReader will open books from other places too, as long as they are EPUB or PDF files without copy protection. The ebooks I sell on this website are exactly that. Download the EPUB to your computer, then [move it across with a cable](https://help.kobo.com/hc/en-us/articles/360024775093)."
-        ],
-        "steps": [
-          "Turn on your Kobo and plug it into your computer with its USB cable.",
-          "Tap Connect on the Kobo screen.",
-          "Open the drive called KOBOeReader on your computer.",
-          "Drag the EPUB file into it.",
-          "Eject the drive, unplug the cable and look under My Books."
-        ],
-        "after": [
-          "Some models can also fetch files without a cable, through [Google Drive](https://help.kobo.com/hc/en-us/articles/15335985512983-Add-books-to-your-eReader-using-Google-Drive) or [Dropbox](https://help.kobo.com/hc/en-us/articles/360033830114). Look under More on your eReader to see if yours is one of them.",
-          "Your library card may work as well. In the United States, Canada, the United Kingdom, Australia and several other countries, [most recent Kobo eReaders can borrow library ebooks](https://help.kobo.com/hc/en-us/articles/360017677053-Borrow-eBooks-from-the-public-library-using-your-Kobo-eReader) through OverDrive, the company behind Libby. Your library has to offer the service."
+          "Three are in the Kobo shop so far. They are A Jilted Bride for the Battle-Scarred Duke, A Fiery Widow for the Cold Duke and The Rakish Viscount's Pretend Wife.",
+          "The other nine are sold here on this website. Those are the [Whitlock Brothers](../whitlock-brothers-collection/) series and the [Hollybourne Christmas novellas](../hollybourne-christmas-novellas/), and the sets are here too. They come as EPUBs, so you can still read them on a Kobo by following the steps above. If you plan to read several, the [sets](../emma-velott-twelve-book-collection/) cost less than buying the books one at a time.",
+          "Kobo also has a monthly subscription called Kobo Plus, and in the US shop my three books are included in it. It suits people who already subscribe. The books are borrowed, so [you lose them if you cancel](https://help.kobo.com/hc/en-us/articles/360018976173-Cancel-or-renew-your-Kobo-Plus-subscription). If you only want one of mine, just buy that one."
         ]
-      },
-      {
-        "id": "plus",
-        "h2": "What is Kobo Plus?",
-        "paras": [
-          "Kobo Plus is a monthly subscription that lets you read as many of its included books as you like. In the United States the ebook plan is [$7.99 a month after a 14-day free trial](https://www.kobo.com/us/en/plus), as of December 2026. Prices and trials differ from country to country, and it is not offered everywhere.",
-          "You don't need it to use Kobo. If you read a book or two a month, buying them one at a time may suit you better, and those stay in your library. If you get through a novel every other night, the subscription starts to look like good housekeeping. My three books in the Kobo shop are included in it."
-        ]
-      },
-      {
-        "id": "kindle",
-        "h2": "Kobo or Kindle?",
-        "paras": [
-          "Both are comfortable to read on, so the choice mostly comes down to where you like to get your books. If you already have an eReader you love, stay with it."
-        ],
-        "table": {
-          "caption": "Kobo and Kindle compared for everyday reading.",
-          "head": [
-            "",
-            "Kobo",
-            "Kindle"
-          ],
-          "rows": [
-            [
-              "Free app for phone and tablet",
-              "Yes",
-              "Yes"
-            ],
-            [
-              "Main shop",
-              "kobo.com",
-              "Amazon"
-            ],
-            [
-              "Monthly subscription",
-              "Kobo Plus",
-              "Amazon's own monthly plan"
-            ],
-            [
-              "Adding an EPUB you own",
-              "USB cable, or cloud storage on some models",
-              "Send to Kindle"
-            ],
-            [
-              "Emma Velott books",
-              "Three in the Kobo shop, all twelve from this website",
-              "All twelve from this website"
-            ]
-          ]
-        }
       }
     ],
     "faq": [
       {
-        "q": "Is Kobo free to use?",
-        "a": "The account and the app are free. You pay for the books you buy, though Kobo has a page of free ebooks too. Kobo Plus is an optional monthly subscription."
+        "q": "What is Kobo?",
+        "a": "Kobo is a company that sells ebooks and audiobooks, makes a reading app and makes its own eReaders. It is an alternative to Kindle."
       },
       {
-        "q": "Do I need a Kobo eReader to read Kobo books?",
-        "a": "No. You can read them in the free Kobo Books app on an iPhone, iPad, Android phone or tablet, or on a computer."
+        "q": "Can I read Emma Velott books on a Kobo?",
+        "a": "Yes, all twelve. Three are in the Kobo shop, and every book sold on this website comes as a DRM-free EPUB that you can add to a Kobo eReader."
       },
       {
-        "q": "Can I read Kobo books on a Kindle?",
-        "a": "The Kobo app and the Kindle app do not share books, so a Kobo purchase will not appear on your Kindle by itself. If you read on Kindle, buy the EPUB from this website and add it with Amazon's free Send to Kindle service."
+        "q": "Can I read them on a Kindle instead?",
+        "a": "Yes. Buy the book on this website and add the EPUB with Amazon's free Send to Kindle service. A book bought in the Kobo shop won't appear on your Kindle by itself."
       },
       {
-        "q": "Can I read an EPUB from another shop on my Kobo?",
-        "a": "Yes, if the file has no copy protection. Connect the eReader to your computer and drag the EPUB onto it. Every Emma Velott ebook sold on this website comes as a DRM-free EPUB, so it will work."
+        "q": "I added the book to my Kobo and can't see it. What should I do?",
+        "a": "Check that you copied the EPUB file itself and not a zipped folder. Then eject the Kobo properly, unplug it, wait for it to finish importing and look under My Books."
       },
       {
-        "q": "Why can't I buy books in the Kobo app on my iPhone?",
-        "a": "Kobo says this is because of its agreement with Apple. Buy the book on kobo.com in your browser, then open the app and sync, and the book will appear."
+        "q": "Is the Kobo version different from the one sold here?",
+        "a": "The story is the same. From this website you get an EPUB and a PDF by email. From Kobo the book goes into your Kobo library."
       },
       {
-        "q": "Which Emma Velott books are on Kobo?",
-        "a": "A Jilted Bride for the Battle-Scarred Duke, A Fiery Widow for the Cold Duke and The Rakish Viscount's Pretend Wife. The Christmas books and the collections are sold on this website, and their EPUB files can be added to a Kobo eReader."
+        "q": "Are the books clean?",
+        "a": "Yes. Every Emma Velott book is clean and closed door, with a happily ever after, wherever you buy it."
       }
     ]
   }

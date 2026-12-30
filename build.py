@@ -2365,6 +2365,7 @@ GUIDE_CSS = """<style>
 .oimg img{width:100%;height:auto;mix-blend-mode:multiply}
 .gbanner{margin:30px 0 0}
 .gbanner img{width:100%;height:auto;mix-blend-mode:multiply}
+.gbanner.photo img{mix-blend-mode:normal}
 .gbanner figcaption{font-size:15px;line-height:1.45;margin-top:10px;color:var(--ink-soft);font-style:italic}
 .oimg figcaption{font-size:14px;line-height:1.45;margin-top:8px;color:var(--ink-soft);font-style:italic}
 .oimg figcaption a{color:var(--claret)}
@@ -2586,7 +2587,7 @@ def build_guide(g):
     lead_more = "\n".join(f'      <p class="glead2">{esc(p)}</p>' for p in g.get("lead_more", []))
     if g.get("banner"):
         bn = g["banner"]
-        lead_more += (f'\n      <figure class="gbanner"><img src="../{bn["src"]}" width="{bn["w"]}" height="{bn["h"]}" alt="{esc(bn["alt"])}">'
+        lead_more += (f'\n      <figure class="gbanner{" photo" if bn.get("photo") else ""}"><img src="../{bn["src"]}" width="{bn["w"]}" height="{bn["h"]}" alt="{esc(bn["alt"])}">'
                       f'<figcaption>{esc(bn["caption"])}</figcaption></figure>')
     jump = ""
     if g.get("jump"):
@@ -2611,10 +2612,13 @@ def build_guide(g):
                 {"@type": "ListItem", "position": 3, "name": g["h1"], "item": url}]},
         ] + ([{"@type": "ItemList", "name": g["others"]["heading"], "itemListElement": more_items}] if more_items else []),
     }
+    cards_html = chr(10).join(card(b, why) for b, why in picks)
+    if g["slug"] == KOBO_GUIDE_SLUG:  # no link from the Kobo guide to itself
+        cards_html = cards_html.replace(f'<a class="kobo-what" href="/{KOBO_GUIDE_SLUG}/">What is Kobo?</a>', "")
     picks_html = f"""  <section class="section tinted" aria-labelledby="picks-title">
     <div class="wrap">
       <div class="section-head"><h2 id="picks-title">{esc(g['books_heading'])}</h2>{('<p>' + esc(g['books_intro']) + '</p>') if g.get('books_intro') else ''}</div>
-{chr(10).join(card(b, why) for b, why in picks)}
+{cards_html}
     </div>
   </section>"""
     if g.get("cards_inline"):  # every book already has a card in its own section
