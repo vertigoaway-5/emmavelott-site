@@ -2460,6 +2460,10 @@ def build_guide(g):
     url = f"{SITE}/{g['slug']}/"
     by_slug = {b["slug"]: b for b in BOOKS}
     picks = [(by_slug[x["slug"]], x["why"]) for x in g["books"]]
+    if g.get("books_from_kobo"):  # list every book that has a "kobo" link in books.json
+        whys = {x["slug"]: x["why"] for x in g["books"]}
+        order = [b for b, _ in picks] + [b for b in BOOKS if b["slug"] not in whys]
+        picks = [(b, whys.get(b["slug"], b["short"])) for b in order if b.get("kobo")]
 
     def card(b, why):
         return f"""      <article class="book">

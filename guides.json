@@ -1803,20 +1803,16 @@
         "If you don't"
       ],
       [
-        "books",
-        "Which books are on Kobo"
-      ],
-      [
         "picks-title",
-        "The three books"
+        "My books on Kobo"
       ],
       [
         "faq",
         "Questions"
       ]
     ],
-    "books_heading": "My three books in the Kobo shop",
-    "books_intro": "All three are clean and closed door, and they end happily. The first chapter of each is free to read here, so you can try one before you buy it anywhere.",
+    "books_heading": "My books in the Kobo shop",
+    "books_intro": "These are all clean and closed door, and they end happily. The first chapter of each is free to read here, so you can try one before you buy it anywhere.",
     "books": [
       {
         "slug": "a-jilted-bride-for-the-battle-scarred-duke",
@@ -1906,12 +1902,11 @@
         ]
       },
       {
-        "id": "books",
-        "h2": "Which of my books are on Kobo?",
+        "id": "sets",
+        "h2": "Buying a set, or using Kobo Plus",
         "paras": [
-          "Three are in the Kobo shop so far. They are A Jilted Bride for the Battle-Scarred Duke, A Fiery Widow for the Cold Duke and The Rakish Viscount's Pretend Wife.",
-          "The other nine are sold here on this website. Those are the [Whitlock Brothers](../whitlock-brothers-collection/) series and the [Hollybourne Christmas novellas](../hollybourne-christmas-novellas/), and the sets are here too. They come as EPUBs, so you can still read them on a Kobo by following the steps above. If you plan to read several, the [sets](../emma-velott-twelve-book-collection/) cost less than buying the books one at a time.",
-          "Kobo also has a monthly subscription called Kobo Plus, and in the US shop my three books are included in it. It suits people who already subscribe. The books are borrowed, so [you lose them if you cancel](https://help.kobo.com/hc/en-us/articles/360018976173-Cancel-or-renew-your-Kobo-Plus-subscription). If you only want one of mine, just buy that one."
+          "If you plan to read several of my books, the [sets on this website](../emma-velott-twelve-book-collection/) cost less than buying them one at a time. The sets come as EPUBs too, so the steps above will put a whole series on your Kobo.",
+          "Kobo has a monthly subscription called Kobo Plus. If one of my books is in it, you will see the offer on that book's page in the Kobo shop. The books are borrowed, so [you lose them if you cancel](https://help.kobo.com/hc/en-us/articles/360018976173-Cancel-or-renew-your-Kobo-Plus-subscription). If you only want one of mine, just buy that one."
         ]
       }
     ],
@@ -1922,7 +1917,7 @@
       },
       {
         "q": "Can I read Emma Velott books on a Kobo?",
-        "a": "Yes, all twelve. Three are in the Kobo shop, and every book sold on this website comes as a DRM-free EPUB that you can add to a Kobo eReader."
+        "a": "Yes. Every book sold on this website comes as a DRM-free EPUB that you can add to a Kobo eReader. You can also buy my books from the Kobo shop, using the Kobo links on this page."
       },
       {
         "q": "Can I read them on a Kindle instead?",
@@ -1940,6 +1935,7 @@
         "q": "Are the books clean?",
         "a": "Yes. Every Emma Velott book is clean and closed door, with a happily ever after, wherever you buy it."
       }
-    ]
+    ],
+    "books_from_kobo": true
   }
 ]
