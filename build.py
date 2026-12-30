@@ -929,77 +929,134 @@ def build_books_page():
 # ---------- home page ----------
 
 HOME_CSS = """<style>
-.hm .hw{max-width:980px;margin:0 auto;padding:0 20px}
-.hb{display:flex;gap:12px;flex-wrap:wrap}
-.hb .btn{flex:1 1 150px;min-height:56px;font-size:18px;font-weight:700;padding:12px 14px;border-radius:8px;white-space:nowrap}
-.hb-o{background:#fffdf8;border:2px solid var(--green);color:var(--green)}
-.hb-o:hover{background:var(--green);color:#fffdf8}
-.hsec{padding:36px 0 8px}
-.hsec h2{font-family:var(--display);font-size:30px;text-align:center;margin:0 0 6px}
-.hsec .sub{text-align:center;margin:0 0 22px;color:var(--ink-soft);font-size:17px}
-.hsets{display:grid;gap:16px}
-.hs{display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:center;background:var(--card);border-radius:10px;padding:16px}
-.hs img{width:100%;height:auto;border-radius:6px}
-.hs h3,.hk h3{font-family:var(--display);font-size:22px;line-height:1.2;margin:0 0 4px}
-.hs p{margin:0 0 14px;font-size:17px;color:var(--ink-soft)}
-.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:30px 20px}
-.hk{background:var(--card);border-radius:10px;padding:14px}
-.hk img{width:100%;height:auto;border-radius:3px 6px 6px 3px;display:block}
-.hk h3{font-size:18px;margin:12px 0;min-height:2.4em;text-align:center}
-.hk h3 a{color:inherit;text-decoration:none}
-.hk .hb{flex-direction:column;gap:10px}
-.hk .hb .btn{flex:none;width:100%}
-.hq{text-align:center;font-family:var(--display);font-style:italic;font-size:21px;max-width:30em;margin:0 auto;padding:30px 20px 0}
-.hq span{display:block;font:400 15px var(--body);color:var(--ink-soft);margin-top:8px}
-.hhow{max-width:30em;margin:18px auto 30px;font-size:18px;padding-left:24px}
-.hhow li{padding:4px 0}
-.hfeat{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:26px 0 10px}
-.hfeat img{width:100%;height:auto;border-radius:10px}
-.hfeat h1.kicker{margin:0 0 8px}
-.hfeat .hhead{font-family:var(--display);font-size:clamp(28px,4.4vw,42px);line-height:1.15;margin:0 0 10px;font-weight:600}
-.hguides{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.hguides a{display:block;background:var(--card);border-radius:8px;padding:14px 16px;font-size:17px;font-weight:600;color:var(--ink);text-decoration:none}
-.hguides a:hover{text-decoration:underline}
-.hfeat p{font-size:19px;margin:0 0 18px}
-.hfeat .hero-trust{font-size:15px;color:var(--ink-soft);margin:14px 0 0}
-.hmood{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.hmood a{min-height:58px;font-size:17px;font-weight:700;border-radius:8px;padding:8px;text-align:center}
-.hm .nl-band{margin-top:40px}
-.hm .faq{max-width:40em;margin:0 auto 40px}
-.hk-cover{position:relative;display:block}
-.hk-audio{position:absolute;top:10px;left:-6px;background:#2f4a3a;color:#f6efe2;font:600 13px/1 "Open Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:7px 10px;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.3);border-left:3px solid #c9a24a}
-@media(max-width:640px){.hfeat{grid-template-columns:1fr;text-align:center;gap:16px;padding-top:14px}.hfeat img{max-width:280px;margin:0 auto}.hs{grid-template-columns:1fr;text-align:center}.hs img{max-width:200px;margin:0 auto}.hmood,.hguides{grid-template-columns:1fr}.hgrid{grid-template-columns:1fr 1fr;gap:16px 12px}.hk{padding:10px}.hk h3{font-size:16px}.hb .btn{font-size:17px;flex-basis:120px}.hk .hb .btn{min-height:50px}}
+.hm .hw{max-width:1120px;margin:0 auto;padding:0 24px}
+.hm h2{font-size:clamp(28px,3.4vw,40px);font-weight:500;line-height:1.2;text-align:center;text-wrap:balance;margin:0}
+.hsec{padding:clamp(52px,7vw,88px) 0}
+.hsec .sub{text-align:center;margin:10px 0 0;color:var(--ink-soft);font-size:17px}
+.htint{background:#efe6d4}
+.hgold{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:12px 40px;border-radius:6px;background:#e6cd98;color:#1d3129;font-weight:700;font-size:18px;text-decoration:none}
+.hgold:hover{background:#f0dcb0}
+.hhero{position:relative;overflow:hidden;background:#1d3129;color:var(--paper);text-align:center;padding:clamp(44px,6vw,80px) 0 clamp(44px,5vw,72px)}
+.hhero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.1;mix-blend-mode:luminosity}
+.hhero .hw{position:relative}
+.hhero .hset{margin:0 0 14px;font-weight:600;font-size:17px;color:#e6cd98}
+.hhero h1{max-width:900px;margin:0 auto;color:inherit;font-weight:500;font-size:clamp(34px,5vw,60px);text-wrap:balance}
+.hhero h1 em{color:#e6cd98}
+.hhero .hlead{max-width:660px;margin:20px auto 0;font-family:var(--display);font-size:clamp(18px,2vw,22px);line-height:1.55;text-wrap:balance}
+.hwall{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,1.8vw,22px);margin:clamp(32px,4vw,46px) 0 0}
+.hwall img{width:100%;aspect-ratio:5/8;object-fit:cover;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.hprice{font-family:var(--display);font-size:46px;line-height:1.1;margin:0}
+.hhero .hprice{margin-top:40px;color:#e6cd98}
+.hwas{margin:8px 0 22px;font-size:17px;text-wrap:balance}
+.hhero .hmore{margin:16px 0 0;font-size:16px}
+.hhero .hero-trust{margin:12px 0 0;font-size:15px;color:#e9dfc8}
+.hquotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px;max-width:1000px;margin:0 auto}
+.hquotes figure{margin:0;padding:28px;background:#fffdf8;border-radius:10px}
+.hquotes blockquote{margin:0}
+.hquotes.big blockquote{font-family:var(--display);font-size:21px;line-height:1.5}
+.hquotes figcaption{margin-top:14px;font-size:15px;line-height:1.6;color:var(--ink-soft)}
+.htease{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,72px);align-items:center}
+.hm .htease h2{text-align:left;margin-bottom:18px}
+.htease p{margin:0 0 16px}
+.htease img{width:100%;border-radius:10px}
+.htropes{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.htropes li{padding:6px 16px;border-radius:99px;background:#fffdf8;font-size:16px}
+.hshelf{margin-top:clamp(44px,5vw,68px);scroll-margin-top:20px}
+.hshelf>h3{font-weight:500;font-size:clamp(24px,2.6vw,30px);color:var(--green);margin:0 0 6px}
+.hshelf>p{margin:0 0 24px}
+.hbooks{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 32px}
+.hbk{display:flex;flex-direction:column}
+.hbk-c{position:relative;display:block;border-radius:10px;padding:28px}
+.hbk-c img{width:200px;margin:0 auto;border-radius:3px;box-shadow:0 10px 24px rgba(43,38,34,.25)}
+.hbk-a{position:absolute;top:12px;left:12px;background:var(--green);color:#fffdf8;font-size:14px;font-weight:600;line-height:1;padding:7px 10px;border-radius:4px}
+.hbk-t{display:flex;flex-direction:column;flex:1;padding-top:18px}
+.hbk .k{margin:0 0 4px;font-size:15px;font-weight:600;color:var(--claret)}
+.hbk h4{margin:0 0 8px;font-family:var(--display);font-weight:600;font-size:23px;line-height:1.25;text-wrap:balance}
+.hbk h4 a{text-decoration:none}.hbk h4 a:hover{color:var(--claret)}
+.hbk .d{margin:0 0 14px;font-size:17px;line-height:1.6}
+.hbb{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:auto}
+.hbb .btn{padding:10px 26px}
+.hbb .see{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:var(--green);text-underline-offset:4px}
+.hpull{background:var(--claret);color:#fbf3e6;text-align:center;padding:clamp(52px,7vw,88px) 24px}
+.hpull p{margin:0}
+.hpull .q{font-family:var(--display);font-style:italic;font-size:clamp(27px,3.4vw,42px);line-height:1.35}
+.hpull a{display:inline-block;margin-top:14px;font-size:17px;text-underline-offset:4px}
+.hm .hoffer{text-align:center;max-width:608px}
+.hoffer .hprice{margin-top:18px;font-size:58px;color:var(--claret)}
+.hoffer ul{list-style:none;max-width:450px;margin:0 auto 28px;padding:0;text-align:left;display:grid;gap:10px;font-size:17px}
+.hoffer .btn{width:100%;min-height:62px;font-size:18px;font-weight:700}
+.hoffer .fine{margin:14px 0 0;font-size:15px;color:var(--ink-soft)}
+.hsets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px;margin-top:36px}
+.hs{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;background:#fffdf8;border-radius:10px;padding:18px}
+.hs img{width:100%;border-radius:6px}
+.hs h3{font-size:22px;line-height:1.25;margin:0 0 6px}
+.hs p{margin:0 0 12px;font-size:16px;line-height:1.55}
+.hguides{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+.hguides a{display:flex;align-items:center;min-height:64px;background:#fffdf8;border-radius:8px;padding:12px 18px;font-size:17px;font-weight:600;line-height:1.4;text-decoration:none}
+.hguides a:hover{text-decoration:underline;text-underline-offset:4px}
+.hhow{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px 40px}
+.hhow h3{font-size:22px;margin:0 0 6px}
+@media(max-width:860px){.hbooks{grid-template-columns:1fr;gap:32px}.hbk{flex-direction:row;gap:16px;align-items:flex-start}.hbk-c{flex:0 0 128px;padding:14px}.hbk-c img{width:100px}.hbk-a{top:6px;left:6px;font-size:12px;padding:6px 7px}.hbk-t{padding-top:0;min-width:0}.hbk h4{font-size:20px}.hhow,.hguides{grid-template-columns:1fr}}
+@media(max-width:640px){.hwall{grid-template-columns:repeat(4,1fr)}.hhero .hgold{width:100%;max-width:340px}.hs{grid-template-columns:104px 1fr;gap:16px;padding:14px;align-items:start}.hs h3{font-size:19px}}
 </style>"""
 
 
+# Card colour and, where the home page wants something shorter than the book's own hook, the line under the title.
+HOME_CARD = {
+    "a-jilted-bride-for-the-battle-scarred-duke": ("#c3cbd6", "Jilted in front of three hundred people, she takes a post at a house nobody has visited in four years."),
+    "a-fiery-widow-for-the-cold-duke": ("#eccbc3", ""),
+    "the-rakish-viscounts-pretend-wife": ("#ecdcb0", "One snowbound inn, one room, and a governess who agrees to be his wife until the storm lifts."),
+    "twelve-days-to-keep-an-earl": ("#bfcfc0", ""),
+    "twelve-nights-to-trust-a-duke": ("#ecdcb0", "She can spot a forgery from across a room. She has yet to spot the one standing in front of her."),
+    "twelve-days-to-teach-a-marquess": ("#e3c3c0", ""),
+    "the-duke-hates-christmas": ("#f3dcc0", ""),
+    "the-rake-loves-christmas": ("#bfcfc0", ""),
+    "the-captain-comes-home-for-christmas": ("#bcc2d2", ""),
+    "the-major-stops-a-christmas-elopement": ("#cfc0d6", ""),
+    "the-lieutenant-courts-his-wife-for-christmas": ("#eccbc3", "He must court his own wife, who has come home with a deed of separation for him to sign."),
+    "the-surgeon-proposes-by-christmas": ("#ecdcb0", "She is interviewing husbands. He is the man who gets her house if she fails, and the only one who has passed."),
+}
+# Reader quotes on the home page: (Instagram name, book, the words used). Each is cut from reviews.json, never reworded.
+HOME_QUOTES_TOP = [
+    ("@readwithamy84", "the-rakish-viscounts-pretend-wife", "I was sucked in at the first sentence. Laughing by the second and completely hooked by the third."),
+    ("@be_bookish_book_", "a-jilted-bride-for-the-battle-scarred-duke", "This book completely swept me away. … The romance is tender, mature, and beautifully developed."),
+]
+HOME_QUOTES = [
+    ("@the.data.reader", "a-fiery-widow-for-the-cold-duke", "The dialogue is a TREAT. … Their marriage of convenience is gorgeous to watch evolve."),
+    ("@steeped.in.pages", "the-rakish-viscounts-pretend-wife", "A snowed-in inn, a fake marriage, wonderful banter, and two characters I didn't want to leave behind."),
+    ("@cartfullofbooks", "a-jilted-bride-for-the-battle-scarred-duke", "If you love Jane Eyre, Mimi Matthews, and Beauty & the Beast vibes here's your next read!"),
+]
+HOME_SHELF_ORDER = [CORE[2], CORE[1], CORE[0]] if len(CORE) == 3 else CORE
+
+
 def home_header():
-    """Home page header: the name and four plain links, no offer ribbons."""
-    return f"""<header class="masthead">
-  <div class="wrap">
-    <p class="tag">Clean Regency Romance</p>
-    <a class="name" href="./">Emma Velott</a>
-  </div>
-  <nav class="mainnav" aria-label="Main">
-    <ul>
-      <li><a href="#books">Browse</a></li>
-      <li><a href="#sets">Sets</a></li>
-      <li><a href="#newsletter">Free book</a></li>
-      <li><a href="about/">About</a></li>
-    </ul>
-  </nav>
-</header>"""
+    """The home page carries the same ribbons, name and menu as every other page."""
+    return site_header("")
 
 
-def _home_btns(buy, details, label="Buy", preorder=False):
-    return (f'<div class="hb"><a class="btn btn-primary" href="{buy}">{"Pre-order" if preorder else label}</a>'
-            f'<a class="btn hb-o" href="{details}">See details</a></div>')
+def _home_quotes(quotes, extra=""):
+    by_slug = {b["slug"]: b for b in BOOKS}
+    figs = ""
+    for name, slug, words in quotes:
+        source = next(r for r in REVIEWS if r["name"] == name and r["book"] == slug)
+        assert all(part.strip() in source["quote"] for part in words.split("…")), name
+        figs += (f'<figure><blockquote>&#8220;{esc(words)}&#8221;</blockquote><figcaption><a href="{source["url"]}" target="_blank" rel="noopener">{esc(name)}</a>'
+                 f' on {esc(by_slug[slug]["title"])}</figcaption></figure>\n')
+    return f'<div class="hquotes {extra}">\n{figs}</div>'
 
 
 def _home_book(b):
-    return f"""        <article class="hk">
-          <a class="hk-cover" href="{b['slug']}/"><img src="covers/{b['slug']}.jpg" width="500" height="800" loading="lazy" decoding="async" alt="{cover_alt(b)}">{'<span class="hk-audio">Now in audio</span>' if b.get('audiobook') else ''}</a>
-          <h3><a href="{b['slug']}/">{esc(b['title'])}</a></h3>
-          {_home_btns(b['buy'], b['slug'] + '/', preorder=b.get('preorder'))}
+    tint, line = HOME_CARD.get(b["slug"], ("#efe6d4", ""))
+    label = b["subtitle"].split(", ")[-1] if b.get("series") == "whitlock" else b["tropes"][0]
+    audio = '<span class="hbk-a">Audio too</span>' if b.get("audiobook") else ""
+    return f"""        <article class="hbk">
+          <a class="hbk-c" style="background:{tint}" href="{b['slug']}/"><img src="covers/{b['slug']}.jpg" width="500" height="800" loading="lazy" decoding="async" alt="{cover_alt(b)}">{audio}</a>
+          <div class="hbk-t">
+            <p class="k">{esc(label)}</p>
+            <h4><a href="{b['slug']}/">{esc(b['title'])}</a></h4>
+            <p class="d">{esc(line or b['hook'])}</p>
+            <div class="hbb"><a class="btn btn-primary" href="{b['buy']}">{"Pre-order" if b.get("preorder") else "Buy"}</a><a class="see" href="{b['slug']}/">See details</a></div>
+          </div>
         </article>"""
 
 
@@ -1007,15 +1064,13 @@ def _home_shelf(ident, title, sub, books):
     if not books:
         return ""
     cards = "\n".join(_home_book(b) for b in books)
-    return f"""  <section class="hsec" id="{ident}" aria-labelledby="{ident}-title">
-    <div class="hw">
-      <h2 id="{ident}-title">{title}</h2>
-      <p class="sub">{sub}</p>
-      <div class="hgrid">
+    return f"""      <div class="hshelf" id="{ident}">
+      <h3>{title}</h3>
+      <p>{sub}</p>
+      <div class="hbooks">
 {cards}
       </div>
-    </div>
-  </section>"""
+      </div>"""
 
 
 def _home_set(slug, name, desc, bundle):
@@ -1024,54 +1079,95 @@ def _home_set(slug, name, desc, bundle):
           <div>
             <h3>{esc(name)}</h3>
             <p>{desc}</p>
-            {_home_btns(bundle, slug + '/', 'Buy the set')}
+            <div class="hbb"><a class="btn btn-primary" href="{bundle}">Buy the set</a><a class="see" href="{slug}/">See details</a></div>
           </div>
         </article>"""
 
 
 def home_feature():
-    return f"""  <section class="hw hfeat" id="top" aria-labelledby="home-title">
-    <a href="{TWELVE_SLUG}/"><img src="thumbs/{TWELVE_SLUG}.jpg" width="1000" height="1000" {PRIORITY}alt="The twelve books in {TWELVE_NAME}"></a>
-    <div>
-      <h1 class="kicker" id="home-title">Clean Regency Romance Books by Emma Velott</h1>
-      <p class="hhead">Twelve clean Regency romances in one set.</p>
-      <p>Dukes, rakes and officers, with a happy ending every time. ${TWELVE_PRICE:.2f} for all twelve.</p>
-      {_home_btns(TWELVE_BUNDLE, TWELVE_SLUG + '/', 'Buy the set')}
-      <p class="hero-trust">Instant download &#183; Reads on Kindle &#183; <a href="{POLICY_SLUG}/">14-day refund</a></p>
+    wall = "\n".join(
+        f'        <a href="{b["slug"]}/"><img src="covers/small/{b["slug"]}.jpg" width="300" height="480" alt="{cover_alt(b)}"></a>'
+        for b in HOME_SHELF_ORDER + HOLLY + WHIT)
+    return f"""  <section class="hhero" id="top" aria-labelledby="home-title">
+    <img src="home-images/ballroom.jpg" width="1280" height="775" alt="">
+    <div class="hw">
+      <p class="hset">{TWELVE_NAME}</p>
+      <h1 id="home-title">Love <em>clean</em> Regency romance? Take all twelve home.</h1>
+      <p class="hlead">A scarred duke, a cold duke and a duke who has banned Christmas. Add a rakish viscount, a few officers and the women who see straight through them, and that is your winter reading.</p>
+      <div class="hwall">
+{wall}
+      </div>
+      <p class="hprice">${TWELVE_PRICE:.2f}</p>
+      <p class="hwas">All twelve books, <s>${TWELVE_FULL:.2f}</s> bought singly. Save {TWELVE_SAVE}%.</p>
+      <a class="hgold" href="{TWELVE_BUNDLE}">Get all twelve books</a>
+      <p class="hmore"><a href="#books">Or browse the books one by one</a></p>
+      <p class="hero-trust">Instant download. Reads on Kindle, Kobo, iPad or phone. <a href="{POLICY_SLUG}/">14-day refund</a>.</p>
     </div>
   </section>"""
 
 
 def home_body():
-    hq = next((r for r in REVIEWS if r["name"] == "@readwithamy84"), None)
-    quote = (f'  <p class="hq">&#8220;{esc(hq["quote"])}&#8221;<span>{esc(hq["name"])}, on Instagram</span></p>' if hq else "")
-    moods = "".join(f'<a class="btn hb-o" href="#{i}">{t}</a>' for i, t in (
-        ("whitlock", "The Whitlock Brothers"), ("regency", "Regency romances"), ("holly", "Winter novellas")))
     sets = "\n".join([
-        _home_set(WHIT_SLUG, "The Whitlock Brothers", "Six winter romances", WHIT_BUNDLE),
-        _home_set(ALL_SLUG, "The Titled Gentlemen Collection", "Three Regency romances and three winter novellas", ALL_BUNDLE)])
-    return f"""  <section class="hsec" id="browse" aria-labelledby="browse-title">
+        _home_set(WHIT_SLUG, "The Whitlock Brothers", f"Six winter romances for ${WHIT_PRICE:.2f}", WHIT_BUNDLE),
+        _home_set(ALL_SLUG, "The Titled Gentlemen Collection", f"Three Regency romances and three winter novellas for ${ALL_PRICE:.2f}", ALL_BUNDLE)])
+    rakish = CORE[0]
+    tropes = "".join(f"<li>{t}</li>" for t in ("Grumpy duke", "Fake betrothal", "Second chance", "Scarred hero", "Married strangers", "Governess heroine"))
+    return f"""  <section class="hsec" aria-label="What readers say">
+    <div class="hw">{_home_quotes(HOME_QUOTES_TOP, "big")}</div>
+  </section>
+  <section class="hsec htint" aria-labelledby="tease-title">
+    <div class="hw htease">
+      <div>
+        <h2 id="tease-title">Somebody is always snowed in</h2>
+        <p>A governess climbs the stairs of a coaching inn and finds a viscount asleep in her bed. A bluestocking is shut in a duke's library with a stranger who knows too much about the missing books.</p>
+        <p>At Averley the lanes have closed, a cartload of holly has got in anyway, and the duke's brothers are taking sides.</p>
+        <ul class="htropes">{tropes}</ul>
+      </div>
+      <img src="home-images/duke-and-merry.jpg" width="800" height="829" loading="lazy" decoding="async" alt="The Duke of Averley eyes a sprig of mistletoe while Miss Merry Quince, arms full of holly, smiles beside him with a pug at her feet">
+    </div>
+  </section>
+  <section class="hsec" id="books" aria-labelledby="books-title">
     <div class="hw">
-      <h2 id="browse-title">Browse</h2>
-      <p class="sub">Pick a shelf, or scroll down to see everything.</p>
-      <div class="hmood">{moods}</div>
+      <h2 id="books-title">Meet the books</h2>
+      <p class="sub">Every ebook is ${float(rakish['price']):.2f} on its own.</p>
+{_home_shelf("regency", "Regency romances", "Two dukes who have shut the world out, and one viscount who should have locked his door.", HOME_SHELF_ORDER)}
+{_home_shelf("holly", "Hollybourne novellas", "Three love stories from one snowbound Yorkshire village.", HOLLY)}
+{_home_shelf("whitlock", "The Whitlock Brothers", "Three brothers at Averley, then three of the captain's friends.", WHIT)}
+    </div>
+  </section>
+  <section class="hpull" aria-label="From the books">
+    <p class="q">{esc(rakish['hook'])}</p>
+    <p><a href="{rakish['slug']}/">{esc(rakish['title'])}</a></p>
+  </section>
+  <section class="hsec" id="reviews" aria-labelledby="reviews-title">
+    <div class="hw">
+      <h2 id="reviews-title" style="margin-bottom:34px">What readers say about Emma's books</h2>
+      {_home_quotes(HOME_QUOTES)}
+    </div>
+  </section>
+  <section class="hsec htint" id="offer" aria-labelledby="offer-title">
+    <div class="hw hoffer">
+      <h2 id="offer-title">All twelve books in one set</h2>
+      <p class="hprice">${TWELVE_PRICE:.2f}</p>
+      <p class="hwas"><s>${TWELVE_FULL:.2f}</s> Save {TWELVE_SAVE}%, about ${TWELVE_PRICE / len(TWELVE):.2f} a book</p>
+      <ul>
+        <li>Three Regency romances, three Hollybourne novellas and six Whitlock Brothers books</li>
+        <li>EPUB and PDF, sent to your email straight away</li>
+        <li>Clean and closed door, with a happy ending every time</li>
+        <li>Less than the price of six bought singly</li>
+      </ul>
+      <a class="btn btn-green" href="{TWELVE_BUNDLE}">Buy now and start reading</a>
+      <p class="fine">Pay by card or PayPal through Gumroad. <a href="{TWELVE_SLUG}/">See what's inside</a></p>
     </div>
   </section>
   <section class="hsec" id="sets" aria-labelledby="sets-title">
     <div class="hw">
-      <h2 id="sets-title">Six-book sets</h2>
-      <p class="sub">${ALL_PRICE:.2f} each. One download, six books.</p>
+      <h2 id="sets-title">Prefer six at a time?</h2>
       <div class="hsets">
 {sets}
       </div>
     </div>
-  </section>
-{quote}
-  <div id="books"></div>
-{_home_shelf("whitlock", "The Whitlock Brothers", "Six winter romances. Every ebook is $5.99.", WHIT)}
-{_home_shelf("regency", "Regency romances", "Scarred dukes, a fiery widow and a snowbound inn.", CORE)}
-{_home_shelf("holly", "Hollybourne winter novellas", "Three novellas from one snowbound Yorkshire village.", HOLLY)}
-{home_guides()}"""
+  </section>"""
 
 
 HOME_GUIDE_LINKS = [
@@ -1190,6 +1286,7 @@ def build_home():
         "<!-- FOOTER -->": site_footer(""),
         "<!-- HOME_FEATURE -->": home_feature(),
         "<!-- HOME_BODY -->": home_body(),
+        "<!-- HOME_GUIDES -->": home_guides(),
         "<!-- STICKY -->": "",
         "<!-- NEWSLETTER -->": signup_box("home", "", extra_class="band"),
     }.items():
@@ -3148,7 +3245,7 @@ def build_merchant_feed():
 
 
 def fetch_covers():
-    os.makedirs(os.path.join(OUT, "covers"), exist_ok=True)
+    os.makedirs(os.path.join(OUT, "covers", "small"), exist_ok=True)
     for b in BOOKS:
         src = f"/tmp/{b['slug']}.src"
         dst = os.path.join(OUT, "covers", b["slug"] + ".jpg")
@@ -3159,6 +3256,9 @@ def fetch_covers():
             subprocess.run(["curl", "-fsSL", "https://public-files.gumroad.com/" + b["gumroad_cover_id"], "-o", src], check=True)
         subprocess.run(["convert", src, "-resize", "500x800^", "-gravity", "center", "-extent", "500x800",
                         "-strip", "-interlace", "Plane", "-sampling-factor", "4:2:0", "-quality", "80", dst], check=True)
+        # a smaller copy for the wall of covers on the home page
+        subprocess.run(["convert", dst, "-resize", "300x480", "-strip", "-interlace", "Plane", "-quality", "78",
+                        os.path.join(OUT, "covers", "small", b["slug"] + ".jpg")], check=True)
 
 
 def make_thumbs():
@@ -3820,6 +3920,8 @@ def main():
     write(os.path.join(OUT, VALENTINES_SLUG, "index.html"), build_valentines_page())
     if os.path.isdir("pins"):  # Pinterest pin images, served at /pins/
         shutil.copytree("pins", os.path.join(OUT, "pins"), dirs_exist_ok=True)
+    if os.path.isdir("home-images"):  # pictures on the home page
+        shutil.copytree("home-images", os.path.join(OUT, "home-images"), dirs_exist_ok=True)
     if os.path.isdir("guide-images"):  # pictures inside the reading guides
         shutil.copytree("guide-images", os.path.join(OUT, "guide-images"), dirs_exist_ok=True)
     if os.path.isdir("store-logos"):  # official shop logos beside the buy buttons
