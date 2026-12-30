@@ -522,12 +522,12 @@ def sticky_buy(name, price, href, cta, was="", fmt="Kindle-friendly EPUB &amp; P
 
 
 KOBO_GUIDE_SLUG = "what-is-kobo"
-KOBO_LOGO = "store-logos/rakuten-kobo.png"  # official logo from Kobo Writing Life
+KOBO_LOGO = "store-logos/rakuten-kobo-white.png"  # official white logo, shown on Kobo red, from Kobo Writing Life
 
 
 def kobo_link(b):
     """Quiet 'Also on Kobo' line with the official logo, plus a link to the Kobo guide."""
-    mark = (f'<img src="/{KOBO_LOGO}" width="1062" height="254" alt="Rakuten Kobo">' if os.path.exists(KOBO_LOGO) else "Kobo")
+    mark = (f'<img src="/{KOBO_LOGO}" width="692" height="430" alt="Rakuten Kobo">' if os.path.exists(KOBO_LOGO) else "Kobo")
     return (f'\n            <span class="kobo-line"><a class="kobo-link" href="{b["kobo"]}" target="_blank" rel="noopener" '
             f'aria-label="{esc(b["title"])} on Rakuten Kobo"><span>Also on</span> {mark}</a>'
             f'<a class="kobo-what" href="/{KOBO_GUIDE_SLUG}/">What is Kobo?</a></span>')
@@ -2381,8 +2381,9 @@ GUIDE_CSS = """<style>
 .gsec{overflow:hidden}
 .gsteps{padding-left:1.5em;margin:6px 0 18px;font-size:18px}
 .gsteps li{margin:0 0 10px;padding-left:4px}
-.oimg.appicon{width:112px}
-@media (max-width:640px){.oimg.appicon{float:right;width:84px;margin:6px 0 10px 18px}}
+.oimg.appicon{width:150px}
+.oimg.appicon img{mix-blend-mode:normal;background:#bf0000;border-radius:10px;padding:8px;box-sizing:border-box}
+@media (max-width:640px){.oimg.appicon{float:right;width:104px;margin:6px 0 10px 18px}}
 .rcards{clear:both;margin:30px 0 20px;display:grid;gap:34px}
 .rcard{display:grid;grid-template-columns:128px 1fr;gap:26px;align-items:center}
 .rcard img{width:100%;height:auto;display:block;box-shadow:0 16px 26px -16px rgba(43,38,34,.6)}

@@ -1847,10 +1847,10 @@
         "id": "new",
         "h2": "New to Kobo? How to read your first book",
         "img": {
-          "src": "store-logos/kobo-app.png",
-          "w": 128,
-          "h": 128,
-          "alt": "Rakuten Kobo app icon",
+          "src": "store-logos/rakuten-kobo-white.png",
+          "w": 692,
+          "h": 430,
+          "alt": "Rakuten Kobo logo",
           "cls": "appicon"
         },
         "paras": [

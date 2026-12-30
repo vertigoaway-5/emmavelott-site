@@ -79,7 +79,7 @@ em.flourish{font-style:italic;font-weight:500;color:var(--green)}
 .kobo-line{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:15px}
 .kobo-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink-soft);text-decoration:none}
 .kobo-link:hover span{text-decoration:underline;text-underline-offset:4px}
-.kobo-link img{width:auto;height:28px;display:block}
+.kobo-link img{width:auto;height:44px;display:block;background:#bf0000;border-radius:6px;padding:3px 5px;box-sizing:border-box}
 .kobo-what{color:var(--ink-soft);text-underline-offset:4px}
 .more-link,.excerpt-link{font-size:16px;color:var(--green);text-underline-offset:4px}
 @media (max-width:760px){.book{grid-template-columns:1fr;gap:24px}.frame{max-width:240px}}
