@@ -236,6 +236,8 @@ if WHIT:
 #    (1-2 Dec 2026) coincided with Gumroad dropping the UTMs from every ad sale,
 #    so they were removed on 3 Dec 2026. Any fbclid saved by the old version is
 #    cleared from the visitor's browser.
+# 7. Clicks on a Kobo book link send kobo_click to GA4 with the book, the link and
+#    the page. Kobo shares no sales data, so this counts visits to Kobo, never sales.
 TRACKING = """<script>
 (function(){
 var P=__PRODUCTS__,K=['utm_source','utm_medium','utm_campaign','utm_content'],S='ev_utm',DAY=864e5,t=null;
@@ -268,6 +270,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="gumroad.com"]');if(!a)return;tag(a);
 var p=prod(a);if(window.fbq)fbq('track','InitiateCheckout',p?{content_ids:[p.id],content_type:'product',content_name:p.name,value:p.value,currency:'USD',num_items:1}:{content_name:'gumroad_store'});
 if(window.gtag)gtag('event','begin_checkout',p?{currency:'USD',value:p.value,items:[{item_id:p.id,item_name:p.name,price:p.value}]}:{});},true);
+function kobo(e){if(e.type==='auxclick'&&e.button!==1)return;var a=e.target.closest&&e.target.closest('a[href*="kobo.com/"][href*="/ebook/"],a[href*="kobo.com/"][href*="/audiobook/"]');
+if(!a||!window.gtag)return;gtag('event','kobo_click',{book:a.pathname.split('/').pop(),link_url:a.href.split('?')[0],clicked_on:page});}
+document.addEventListener('click',kobo,true);document.addEventListener('auxclick',kobo,true);
 })();
 </script>""".replace("__PRODUCTS__", json.dumps(GUMROAD_PRODUCTS, separators=(",", ":"))).replace("__VIEW__", json.dumps(PAGE_PRODUCTS, separators=(",", ":")))
 PIXEL = PIXEL.replace("{TRACKING}", TRACKING)
