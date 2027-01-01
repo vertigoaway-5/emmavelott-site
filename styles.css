@@ -355,6 +355,7 @@ body.has-sticky{padding-bottom:76px}
 .stores img{display:block;width:auto}
 .store-apple img{height:34px}
 .store-kobo img{height:22px;mix-blend-mode:multiply}
+.store-bn img{height:11px;mix-blend-mode:multiply}
 .store-more summary{display:flex;align-items:center;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;list-style:none}
 .store-more summary::-webkit-details-marker{display:none}
 .store-more[open]{flex-basis:100%}

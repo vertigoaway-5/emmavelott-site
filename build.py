@@ -550,6 +550,8 @@ def store_links(b):
     main = link("store-apple", b["apple"], "Apple Books", '<img src="/store-logos/apple-books.png" width="267" height="101" alt="Get it on Apple Books">')
     if b.get("kobo"):
         main += link("store-kobo", b["kobo"], "Rakuten Kobo", f'<img src="/{KOBO_LOGO}" width="1062" height="254" alt="Rakuten Kobo">')
+    if b.get("bn"):
+        main += link("store-bn", b["bn"], "Barnes & Noble", '<img src="/store-logos/barnes-noble.png" width="568" height="48" alt="Barnes &amp; Noble">')
     more = ""
     if b.get("stores"):
         more = ('<details class="store-more"><summary>More storefronts</summary><div>'

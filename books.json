@@ -32,10 +32,6 @@
     "apple": "https://books.apple.com/us/book/the-rakish-viscounts-pretend-wife/id6854357610",
     "stores": [
       [
-        "Barnes & Noble",
-        "https://www.barnesandnoble.com/w/the-rakish-viscounts-pretend-wife-emma-velott/1152477374"
-      ],
-      [
         "Smashwords",
         "https://www.smashwords.com/books/view/2192790"
       ],
@@ -47,7 +43,8 @@
         "Fable",
         "https://fable.co/book/x-9798239945032"
       ]
-    ]
+    ],
+    "bn": "https://www.barnesandnoble.com/w/the-rakish-viscounts-pretend-wife-emma-velott/1152477374"
   },
   {
     "slug": "a-fiery-widow-for-the-cold-duke",
@@ -82,10 +79,6 @@
     "apple": "https://books.apple.com/us/book/a-fiery-widow-for-the-cold-duke/id6854357177",
     "stores": [
       [
-        "Barnes & Noble",
-        "https://www.barnesandnoble.com/w/a-fiery-widow-for-the-cold-duke-emma-velott/1152477372"
-      ],
-      [
         "Smashwords",
         "https://www.smashwords.com/books/view/2192806"
       ],
@@ -97,7 +90,8 @@
         "Fable",
         "https://fable.co/book/x-9798239931769"
       ]
-    ]
+    ],
+    "bn": "https://www.barnesandnoble.com/w/a-fiery-widow-for-the-cold-duke-emma-velott/1152477372"
   },
   {
     "slug": "a-jilted-bride-for-the-battle-scarred-duke",
@@ -132,10 +126,6 @@
     "apple": "https://books.apple.com/us/book/a-jilted-bride-for-the-battle-scarred-duke/id6854357547",
     "stores": [
       [
-        "Barnes & Noble",
-        "https://www.barnesandnoble.com/w/a-jilted-bride-for-the-battle-scarred-duke-emma-velott/1152477377"
-      ],
-      [
         "Smashwords",
         "https://www.smashwords.com/books/view/2192773"
       ],
@@ -147,7 +137,8 @@
         "Fable",
         "https://fable.co/book/x-9798239348703"
       ]
-    ]
+    ],
+    "bn": "https://www.barnesandnoble.com/w/a-jilted-bride-for-the-battle-scarred-duke-emma-velott/1152477377"
   },
   {
     "slug": "twelve-days-to-keep-an-earl",
