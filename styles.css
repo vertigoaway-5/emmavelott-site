@@ -107,6 +107,12 @@ em.flourish{font-style:italic;font-weight:500;color:var(--green)}
 .review blockquote{margin:0 0 14px;font-family:var(--display);font-style:italic;font-size:19px;line-height:1.55}
 .review figcaption{font-size:15px;color:var(--ink-soft)}
 .review figcaption a{color:var(--green)}
+.review-more{display:block;margin-top:8px;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.review-all{margin:22px 0 0}
+.review-all a{color:var(--green)}
+.more-reviews{margin-top:24px}
+.more-reviews summary{cursor:pointer;color:var(--green);padding:10px 0;font-size:17px}
+.more-reviews .reviews{margin-top:14px}
 .stars{color:var(--claret);letter-spacing:2px;font-size:15px;margin-bottom:8px}
 
 /* why + letter + about */

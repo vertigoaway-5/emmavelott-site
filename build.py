@@ -31,7 +31,14 @@ FONTS = "https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,5
 BOOKS = json.load(open("books.json", encoding="utf-8"))
 # First-chapter samples: {slug: {"heading": "...", "paras": ["...", ...]}}
 SAMPLES = json.load(open("samples.json", encoding="utf-8")) if os.path.exists("samples.json") else {}
-REVIEWS = json.load(open("reviews.json", encoding="utf-8"))
+_ALL_REVIEWS = json.load(open("reviews.json", encoding="utf-8"))
+REVIEWS = [r for r in _ALL_REVIEWS if "book" in r]
+SET_REVIEWS = [r for r in _ALL_REVIEWS if "set" in r]  # reviews of a whole set, shown on that set's page
+GOODREADS_BOOKS = {
+    "a-jilted-bride-for-the-battle-scarred-duke": "267811735", "a-fiery-widow-for-the-cold-duke": "267811541",
+    "the-rakish-viscounts-pretend-wife": "267811564", "twelve-days-to-teach-a-marquess": "267812004",
+    "the-duke-hates-christmas": "271274716",
+}
 # Reading guides (trope/search landing pages): one entry per page, see build_guide()
 GUIDES = json.load(open("guides.json", encoding="utf-8")) if os.path.exists("guides.json") else []
 GUIDES_SLUG = "reading-guides"
@@ -818,19 +825,36 @@ def review_cards(reviews, show_book):
     by_slug = {b["slug"]: b for b in BOOKS}
     for r in reviews:
         who = esc(r["name"])
+        more = ""
         if r.get("url"):
-            who = f'<a href="{esc(r["url"])}" target="_blank" rel="noopener nofollow">{who}</a>'
-        src = f", on {esc(r['source'])}" if r.get("source") else ""
+            label = {"Goodreads": "Read it on Goodreads", "Gumroad": "See it on Gumroad"}.get(r.get("source"), "See it on " + r.get("source", "the web"))
+            more = f'<a class="review-more" href="{esc(r["url"])}" target="_blank" rel="noopener nofollow" aria-label="{esc(label)}, review by {who}">{esc(label)}</a>'
         book = ""
-        if show_book:
+        if show_book and "set" in r:
+            book = ", about the whole set"
+        elif show_book:
             b = by_slug[r["book"]]
             book = f' about <a href="{b["slug"]}/"><em>{esc(b["title"])}</em></a>'
-        stars = f'<div class="stars" aria-label="{int(r["stars"])} out of 5 stars">{"&#9733;" * int(r["stars"])}</div>' if r.get("stars") else ""
+        stars = ""
+        if r.get("stars"):
+            n = r["stars"]
+            stars = f'<div class="stars" role="img" aria-label="{n:g} out of 5 stars">{"&#9733;" * int(n)}{"&#189;" if n % 1 else ""}</div>'
         out.append(f"""<figure class="review">
   {stars}<blockquote>&#8220;{esc(r['quote'])}&#8221;</blockquote>
-  <figcaption>{who}{src}{book}</figcaption>
+  <figcaption>{who}{book}{more}</figcaption>
 </figure>""")
     return "\n".join(out)
+
+
+def set_review_pool(set_slug, book_slugs, limit):
+    """The set's own reviews first, then one per book in turn so no single book fills the page."""
+    picked = [r for r in SET_REVIEWS if r["set"] == set_slug]
+    queues = [[r for r in REVIEWS if r["book"] == s] for s in dict.fromkeys(r["book"] for r in REVIEWS) if s in book_slugs]
+    while any(queues) and len(picked) < limit:
+        for q in queues:
+            if q and len(picked) < limit:
+                picked.append(q.pop(0))
+    return picked
 
 
 def cover_row(books, prefix=""):
@@ -1277,7 +1301,7 @@ def build_home():
         <p>Kind words from readers on Instagram and beyond.</p>
       </div>
       <div class="reviews">
-{review_cards(REVIEWS[:6], show_book=True)}
+{review_cards(set_review_pool("", {b["slug"] for b in BOOKS}, 6), show_book=True)}
       </div>
     </div>
   </section>"""
@@ -1365,12 +1389,19 @@ def build_book(b):
     blurb = "\n".join(f"          <p>{esc(p)}</p>" for p in b["blurb"])
     review_block = ""
     if reviews:
+        extra_reviews = f"""      <details class="more-reviews"><summary>Show {len(reviews) - 6} more</summary>
+      <div class="reviews">
+{review_cards(reviews[6:], show_book=False)}
+      </div></details>""" if len(reviews) > 6 else ""
+        if b["slug"] in GOODREADS_BOOKS:
+            extra_reviews += f'\n      <p class="review-all"><a href="https://www.goodreads.com/book/show/{GOODREADS_BOOKS[b["slug"]]}" target="_blank" rel="noopener">See every review on Goodreads</a></p>'
         review_block = f"""  <section class="section" aria-labelledby="rev-title">
     <div class="wrap">
       <div class="section-head"><h2 id="rev-title">What readers are saying</h2></div>
       <div class="reviews">
-{review_cards(reviews, show_book=False)}
+{review_cards(reviews[:6], show_book=False)}
       </div>
+{extra_reviews}
     </div>
   </section>"""
     more = "\n".join(
@@ -1966,8 +1997,8 @@ def build_set_page(slug, thumb, product_name, title, desc, kicker, h1, lead, cov
         </a>""" for b in [by_slug[x] for x in item_slugs if x in by_slug])
     n_items = len([x for x in item_slugs if x in by_slug])
     n_books = {3: "three", 6: "six", 12: "twelve"}.get(n_items, str(n_items))
-    pool = [r for r in REVIEWS if r["book"] in reviews_from]
-    reviews = review_cards(pool[:3 if lean else 6], show_book=True).replace(' about <a href="', ' about <a href="../')
+    pool = set_review_pool(slug, reviews_from, 6)
+    reviews = review_cards(pool, show_book=True).replace(' about <a href="', ' about <a href="../')
     reviews_html = f"""  <section class="section tinted" aria-labelledby="all-reviews-title">
     <div class="wrap">
       <div class="section-head"><h2 id="all-reviews-title">What readers are saying</h2></div>
