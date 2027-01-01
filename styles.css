@@ -361,3 +361,33 @@ body.has-sticky{padding-bottom:76px}
 .store-more[open]{flex-basis:100%}
 .store-more div{display:flex;flex-wrap:wrap;gap:0 18px}
 .store-text{font-size:14px;text-underline-offset:4px}
+
+/* where to buy (Instagram bio link) */
+.wtb{background:#fdf9ed}
+.wtb-head{background:#d6dfcc url(home-images/sage-floral-band.svg) center top/1280px 240px;padding:30px 20px}
+.wtb-head>div{max-width:420px;margin:0 auto;padding:7px;border-radius:95px;background:#fdf9ed}
+.wtb-head>div>div{border:1.5px solid #6b8c6c;border-radius:88px;padding:24px 22px;text-align:center}
+.wtb-head a{font:italic 500 20px/1.2 "Playfair Display",Georgia,serif;color:#2c4a3e;text-decoration:none}
+.wtb-head h1{margin:8px 0 0;font:500 29px/1.2 "Playfair Display",Georgia,serif;color:#2c4a3e}
+.wtb main{max-width:600px;margin:0 auto;padding:24px 20px 40px;display:flex;flex-direction:column;gap:36px;font-size:17px;line-height:1.55}
+.wtb main p{margin:0}
+.wtb-intro{text-align:center}
+.wtb-book{display:flex;flex-direction:column;gap:16px;padding:0}
+.wtb-top{display:flex;gap:18px;align-items:center}
+.wtb-top>a{flex:none}
+.wtb-top img{width:120px;height:192px}
+.wtb-top h2,.wtb-more h2{margin:0 0 8px;font:600 22px/1.25 "Playfair Display",Georgia,serif}
+.wtb-top h2 a{text-decoration:none}
+.wtb-top p{font-size:16px;color:var(--ink-soft)}
+.wtb-buy{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:6px;background:#2c4a3e;color:#fff;font-size:18px;font-weight:600;text-decoration:none}
+.wtb-buy:hover,.wtb-buy:focus-visible{background:#1d332a}
+.wtb-stores{margin:0;gap:6px;justify-content:center}
+.wtb-stores a{box-sizing:border-box;height:44px}
+.wtb-stores .wtb-apple img{height:40px}
+.wtb-stores .wtb-bn,.wtb-stores .wtb-kobo{justify-content:center;border:1px solid #b9b3a4;border-radius:7px;background:#fff}
+.wtb-stores .wtb-bn{padding:0 7px}.wtb-stores .wtb-bn img{height:9px}
+.wtb-stores .wtb-kobo{padding:0 3px}.wtb-stores .wtb-kobo img{height:24px}
+.wtb-more{display:flex;flex-direction:column;gap:12px;text-align:center;padding:0}
+.wtb-more h2{margin:0;color:#2c4a3e;font-size:24px}
+.wtb-more a{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid #2c4a3e;border-radius:6px;color:#2c4a3e;font-weight:600;text-decoration:none}
+.wtb-note{text-align:center;font-size:15px;color:var(--ink-soft)}

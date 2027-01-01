@@ -3166,6 +3166,71 @@ def build_contact_page():
 """
 
 
+WTB_SLUG = "where-to-buy"
+WTB_LINES = {
+    "a-jilted-bride-for-the-battle-scarred-duke": "A scarred duke and the vicar’s daughter who was jilted at a ball",
+    "a-fiery-widow-for-the-cold-duke": "A grumpy duke and the housekeeper who answers back",
+    "the-rakish-viscounts-pretend-wife": "A fake marriage at a snowbound inn",
+}
+
+
+def build_where_to_buy_page():
+    """Link-in-bio page for Instagram: direct buy button first, then Apple Books, Barnes & Noble and Kobo."""
+    url = f"{SITE}/{WTB_SLUG}/"
+    title = "Where to Buy Emma Velott's Books | Direct, Apple Books, Barnes & Noble, Kobo"
+    desc = "Buy Emma Velott's clean Regency romances directly from the author, or find them on Apple Books, Barnes & Noble and Kobo."
+    cards = ""
+    for slug, line in WTB_LINES.items():
+        b = next(x for x in BOOKS if x["slug"] == slug)
+        name = esc(b["title"])
+        logos = [("wtb-apple", b.get("apple"), "apple-books.png", 267, 101, "Get it on Apple Books"),
+                 ("wtb-bn", b.get("bn"), "barnes-noble.png", 568, 48, "Barnes & Noble"),
+                 ("wtb-kobo", b.get("kobo"), "rakuten-kobo.png", 1062, 254, "Rakuten Kobo")]
+        stores = "".join(f'<a class="{c}" href="{esc(u)}" target="_blank" rel="noopener" aria-label="{name}: {esc(a)}">'
+                         f'<img src="/store-logos/{f}" width="{w}" height="{h}" alt="{esc(a)}"></a>' for c, u, f, w, h, a in logos if u)
+        cards += f"""
+    <section class="wtb-book">
+      <div class="wtb-top">
+        <a href="../{slug}/"><img src="../covers/{slug}.jpg" width="500" height="800" alt="{cover_alt(b)}"></a>
+        <div><h2><a href="../{slug}/">{name}</a></h2><p>{line}</p></div>
+      </div>
+      <a class="wtb-buy" href="{b['buy']}" aria-label="Buy {name} direct from Emma">Buy direct from Emma</a>
+      <div class="stores wtb-stores">{stores}</div>
+    </section>"""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="Where to buy Emma Velott's books">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/covers/a-jilted-bride-for-the-battle-scarred-duke.jpg">
+{head_assets('../')}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+</head>
+<body class="wtb">
+<header class="wtb-head"><div><div>
+  <a href="../">Emma Velott</a>
+  <h1>Where to buy<br>my books</h1>
+</div></div></header>
+<main id="main">
+    <p class="wtb-intro">Buy directly from me, or from the store you already use.</p>{cards}
+    <section class="wtb-more">
+      <h2>My nine winter novellas</h2>
+      <a href="../{WHIT_SLUG}/">The Whitlock Brothers</a>
+      <a href="../{HOLLY_SLUG}/">The Hollybourne novellas</a>
+    </section>
+    <p class="wtb-note">Books bought from me read on Kindle, Kobo, iPad or phone.</p>
+</main>
+</body>
+</html>
+"""
+
+
 PRIVACY_SLUG = "privacy-policy"
 
 
@@ -3934,6 +3999,7 @@ def main():
     write(os.path.join(OUT, POLICY_SLUG, "index.html"), build_policy_page())
     write(os.path.join(OUT, PRIVACY_SLUG, "index.html"), build_privacy_page())
     write(os.path.join(OUT, CONTACT_SLUG, "index.html"), build_contact_page())
+    write(os.path.join(OUT, WTB_SLUG, "index.html"), build_where_to_buy_page())
     write(os.path.join(OUT, ABOUT_SLUG, "index.html"), build_about_page())
     write(os.path.join(OUT, "merchant-feed.tsv"), build_merchant_feed())
     for g in GUIDES:
@@ -4005,7 +4071,7 @@ def main():
     make_icons()
     if not os.environ.get("SKIP_COVERS"):
         make_thumbs()
-    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{ORDER_SLUG}/", f"{SITE}/{QUIZ_SLUG}/", f"{SITE}/{NAMEGEN_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/", f"{SITE}/{FREE_SLUG}/", f"{SITE}/{TRACKER_SLUG}/", f"{SITE}/{VALENTINES_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + [f"{SITE}/{TWELVE_SLUG}/"] + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + ([f"{SITE}/{WHIT_SLUG}/"] if WHIT else []) + [f"{SITE}/{BUNDLE_SLUG}/", f"{SITE}/{ABOUT_SLUG}/", f"{SITE}/{CONTACT_SLUG}/", f"{SITE}/{POLICY_SLUG}/", f"{SITE}/{PRIVACY_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + [f"{SITE}/{b['slug']}/audiobook/" for b in BOOKS if b.get("audiobook")] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
+    urls = [SITE + "/", f"{SITE}/{BOOKS_SLUG}/", f"{SITE}/{ORDER_SLUG}/", f"{SITE}/{QUIZ_SLUG}/", f"{SITE}/{NAMEGEN_SLUG}/", f"{SITE}/{DUKE_SLUG}/", f"{SITE}/{XMAS_SLUG}/", f"{SITE}/{FREE_SLUG}/", f"{SITE}/{TRACKER_SLUG}/", f"{SITE}/{VALENTINES_SLUG}/", f"{SITE}/{WTB_SLUG}/"] + ([f"{SITE}/{HOLLY_SLUG}/"] if HOLLY else []) + [f"{SITE}/{TWELVE_SLUG}/"] + ([f"{SITE}/{ALL_SLUG}/"] if ALL_BUNDLE and HOLLY else []) + ([f"{SITE}/{WHIT_SLUG}/"] if WHIT else []) + [f"{SITE}/{BUNDLE_SLUG}/", f"{SITE}/{ABOUT_SLUG}/", f"{SITE}/{CONTACT_SLUG}/", f"{SITE}/{POLICY_SLUG}/", f"{SITE}/{PRIVACY_SLUG}/"] + [f"{SITE}/{b['slug']}/" for b in BOOKS] + [f"{SITE}/{b['slug']}/sample/" for b in BOOKS if b["slug"] in SAMPLES] + [f"{SITE}/{b['slug']}/audiobook/" for b in BOOKS if b.get("audiobook")] + ([f"{SITE}/{GUIDES_SLUG}/"] if GUIDES else []) + [f"{SITE}/{g['slug']}/" for g in GUIDES]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)
     sm += "</urlset>\n"
