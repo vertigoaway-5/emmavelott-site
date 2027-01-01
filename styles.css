@@ -347,3 +347,16 @@ body.has-sticky{padding-bottom:76px}
 .audio-box.read-box{margin-top:28px}
 .audio-box.read-box img{width:88px;height:auto}
 .bp-cover.sq img{aspect-ratio:1}
+
+/* Other stores under the buy button on single book pages: a quiet second choice */
+.buy-row:has(.stores) .btn-primary{flex:1 1 260px;max-width:380px;min-height:60px;display:inline-flex;align-items:center;justify-content:center;font-size:20px}
+.stores{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:2px;font-size:14px;color:var(--ink-soft)}
+.stores a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-soft)}
+.stores img{display:block;width:auto}
+.store-apple img{height:34px}
+.store-kobo img{height:22px;mix-blend-mode:multiply}
+.store-more summary{display:flex;align-items:center;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;list-style:none}
+.store-more summary::-webkit-details-marker{display:none}
+.store-more[open]{flex-basis:100%}
+.store-more div{display:flex;flex-wrap:wrap;gap:0 18px}
+.store-text{font-size:14px;text-underline-offset:4px}

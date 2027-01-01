@@ -273,6 +273,9 @@ if(window.gtag)gtag('event','begin_checkout',p?{currency:'USD',value:p.value,ite
 function kobo(e){if(e.type==='auxclick'&&e.button!==1)return;var a=e.target.closest&&e.target.closest('a[href*="kobo.com/"][href*="/ebook/"],a[href*="kobo.com/"][href*="/audiobook/"]');
 if(!a||!window.gtag)return;gtag('event','kobo_click',{book:a.pathname.split('/').pop(),link_url:a.href.split('?')[0],clicked_on:page});}
 document.addEventListener('click',kobo,true);document.addEventListener('auxclick',kobo,true);
+function store(e){if(e.type==='auxclick'&&e.button!==1)return;var a=e.target.closest&&e.target.closest('.stores a');
+if(!a||!window.gtag||/kobo\\.com/.test(a.href))return;gtag('event','store_click',{store:a.hostname.replace(/^www\\./,''),link_url:a.href.split('?')[0],clicked_on:page});}
+document.addEventListener('click',store,true);document.addEventListener('auxclick',store,true);
 })();
 </script>""".replace("__PRODUCTS__", json.dumps(GUMROAD_PRODUCTS, separators=(",", ":"))).replace("__VIEW__", json.dumps(PAGE_PRODUCTS, separators=(",", ":")))
 PIXEL = PIXEL.replace("{TRACKING}", TRACKING)
@@ -539,9 +542,26 @@ def kobo_link(b):
             f'{KOBO_WHAT}</span>')
 
 
-def buy_row(b, extra=""):
-    kobo = ""
+def store_links(b):
+    """Single book pages: a quiet second choice under the buy button. Apple asks for its badge to come first."""
+    title = esc(b["title"])
+    link = lambda cls, url, name, inner: (f'<a class="{cls}" href="{esc(url)}" target="_blank" rel="noopener" '
+                                          f'aria-label="{title} on {esc(name)}">{inner}</a>')
+    main = link("store-apple", b["apple"], "Apple Books", '<img src="/store-logos/apple-books.png" width="267" height="101" alt="Get it on Apple Books">')
     if b.get("kobo"):
+        main += link("store-kobo", b["kobo"], "Rakuten Kobo", f'<img src="/{KOBO_LOGO}" width="1062" height="254" alt="Rakuten Kobo">')
+    more = ""
+    if b.get("stores"):
+        more = ('<details class="store-more"><summary>More storefronts</summary><div>'
+                + "".join(link("store-text", u, n, esc(n)) for n, u in b["stores"]) + "</div></details>")
+    return f'\n            <div class="stores"><span class="stores-label">Also on</span>{main}{more}</div>'
+
+
+def buy_row(b, extra="", stores=False):
+    kobo = ""
+    if stores and b.get("apple"):
+        kobo = store_links(b)
+    elif b.get("kobo"):
         kobo = kobo_link(b)
     if b.get("audiobook"):
         kobo += f'\n            <a class="store-link" href="/{b["slug"]}/audiobook/">Also an audiobook</a>'
@@ -1404,7 +1424,7 @@ def build_book(b):
         <h1>{esc(b['title'])}</h1>
         <p class="subtitle">{esc(b['subtitle'])} by Emma Velott</p>
         <p class="tropes">{tropes_html(b['tropes'])}</p>
-        {buy_row(b).replace(KOBO_WHAT, "")}
+        {buy_row(b, stores=True).replace(KOBO_WHAT, "")}
         <p class="reads-on">Reads on Kindle, Kobo, iPhone, iPad and Android. <a href="../{KOBO_GUIDE_SLUG}/#which">See how</a></p>
         {offer}
         {sample_link(b)}
